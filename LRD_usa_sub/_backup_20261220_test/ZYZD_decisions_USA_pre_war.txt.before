@@ -1,0 +1,52 @@
+ZYD_debug_category = {
+
+    ZYD_cw_decision = {
+        icon = generic_decision
+        cost = 0
+        fire_only_once = no
+
+        available = {
+            always = yes
+            original_tag = USA
+        }
+
+        complete_effect = {
+            log = "[GetDateText]: [Root.GetName]: focus USA_executive_order_14066 completion_reward"
+           
+			# 1. Set flags for siding against Trump and Biden winning 2020
+			clr_country_flag = USA_sided_with_trump_flag
+			set_country_flag = USA_sided_with_resistance_flag
+			set_country_flag = USA_biden_2020_inauguration_flag
+			
+			
+			# 3. Fire the Second American Civil War collapse event
+			# Note: Verify the exact collapse event ID in events/TFR_events_USA.txt if your TFR version updated it
+			country_event = {
+                id = usa.5
+            }
+            country_event = {
+                id = usa.16
+            }
+
+            custom_effect_tooltip = USA_civil_war_tooltip
+            
+            CUB = {
+                country_event = {
+                    id = cub.1
+                }
+            }
+            
+
+            CUB = {
+                change_tag_from = USA
+            }
+
+            # Replace NEW_TAG with the tag you want the player to switch TO
+
+		
+        }
+        ai_will_do = {
+            base = 0
+        }
+    }
+}

@@ -1,0 +1,249 @@
+# Existing congress buff formula (approved 2026-12-20):
+# benefit = clamp(support,0,1) * clamp(influence,0,1) * modifier constant.
+# Influence is independent per faction; legislative weights are normalized separately below.
+
+uoa_exp_refresh_congress_buffs = {
+	clamp_variable = { var = USB_support_pro_var min = 0 max = 1 }
+	clamp_variable = { var = USB_influence_pro_var min = 0 max = 1 }
+	clamp_variable = { var = USB_support_neo_var min = 0 max = 1 }
+	clamp_variable = { var = USB_influence_neo_var min = 0 max = 1 }
+	clamp_variable = { var = USB_support_con_var min = 0 max = 1 }
+	clamp_variable = { var = USB_influence_con_var min = 0 max = 1 }
+	clamp_variable = { var = USB_support_ino_var min = 0 max = 1 }
+	clamp_variable = { var = USB_influence_ino_var min = 0 max = 1 }
+
+	set_variable = { var = uoa_exp_pro_product_var value = USB_support_pro_var }
+	multiply_variable = { var = uoa_exp_pro_product_var value = USB_influence_pro_var }
+	set_variable = { var = uoa_exp_pro_consumer_goods_factor_dynamic_var value = uoa_exp_pro_product_var }
+	multiply_variable = { var = uoa_exp_pro_consumer_goods_factor_dynamic_var value = -0.20 }
+	set_variable = { var = uoa_exp_pro_construction_speed_factor_dynamic_var value = uoa_exp_pro_product_var }
+	multiply_variable = { var = uoa_exp_pro_construction_speed_factor_dynamic_var value = 0.30 }
+
+	set_variable = { var = uoa_exp_neo_product_var value = USB_support_neo_var }
+	multiply_variable = { var = uoa_exp_neo_product_var value = USB_influence_neo_var }
+	set_variable = { var = uoa_exp_neo_political_power_gain_dynamic_var value = uoa_exp_neo_product_var }
+	multiply_variable = { var = uoa_exp_neo_political_power_gain_dynamic_var value = 1.0 }
+	set_variable = { var = uoa_exp_neo_stability_factor_dynamic_var value = uoa_exp_neo_product_var }
+	multiply_variable = { var = uoa_exp_neo_stability_factor_dynamic_var value = 0.20 }
+
+	set_variable = { var = uoa_exp_con_product_var value = USB_support_con_var }
+	multiply_variable = { var = uoa_exp_con_product_var value = USB_influence_con_var }
+	set_variable = { var = uoa_exp_con_business_value_factor_dynamic_var value = uoa_exp_con_product_var }
+	multiply_variable = { var = uoa_exp_con_business_value_factor_dynamic_var value = 0.50 }
+	set_variable = { var = uoa_exp_con_local_resources_factor_dynamic_var value = uoa_exp_con_product_var }
+	multiply_variable = { var = uoa_exp_con_local_resources_factor_dynamic_var value = 1.0 }
+
+	set_variable = { var = uoa_exp_ino_product_var value = USB_support_ino_var }
+	multiply_variable = { var = uoa_exp_ino_product_var value = USB_influence_ino_var }
+	set_variable = { var = uoa_exp_ino_industrial_capacity_factory_dynamic_var value = uoa_exp_ino_product_var }
+	multiply_variable = { var = uoa_exp_ino_industrial_capacity_factory_dynamic_var value = 0.50 }
+	set_variable = { var = uoa_exp_ino_research_speed_factor_dynamic_var value = uoa_exp_ino_product_var }
+	multiply_variable = { var = uoa_exp_ino_research_speed_factor_dynamic_var value = 0.30 }
+
+}
+
+# Compatibility override for the inherited USB lobby/event helpers.
+# Existing callers still add to the faction variable first; this no longer takes
+# influence away from the other three factions.
+USB_balance_influence = {
+	clamp_variable = { var = USB_influence_pro_var min = 0 max = 1 }
+	clamp_variable = { var = USB_influence_neo_var min = 0 max = 1 }
+	clamp_variable = { var = USB_influence_con_var min = 0 max = 1 }
+	clamp_variable = { var = USB_influence_ino_var min = 0 max = 1 }
+	uoa_exp_refresh_congress_buffs = yes
+	USB_congress_support_change = yes
+}
+
+# Legislative support remains separate from the buff product. Normalize the
+# four independent influence gauges into voting shares so national support stays 0..1.
+USB_congress_support_change = {
+	set_temp_variable = { var = uoa_exp_influence_sum_temp value = USB_influence_pro_var }
+	add_to_temp_variable = { var = uoa_exp_influence_sum_temp value = USB_influence_neo_var }
+	add_to_temp_variable = { var = uoa_exp_influence_sum_temp value = USB_influence_con_var }
+	add_to_temp_variable = { var = uoa_exp_influence_sum_temp value = USB_influence_ino_var }
+	set_temp_variable = { var = USB_support_congress_total_var_temp value = 0 }
+	set_temp_variable = { var = USB_support_congress_pro_var_temp value = 0 }
+	set_temp_variable = { var = USB_support_congress_neo_var_temp value = 0 }
+	set_temp_variable = { var = USB_support_congress_con_var_temp value = 0 }
+	set_temp_variable = { var = USB_support_congress_ino_var_temp value = 0 }
+	if = {
+		limit = {
+			check_variable = {
+				var = uoa_exp_influence_sum_temp
+				value = 0.000001
+				compare = greater_than
+			}
+		}
+		set_temp_variable = { var = USB_support_congress_pro_var_temp value = USB_influence_pro_var }
+		divide_temp_variable = { var = USB_support_congress_pro_var_temp value = uoa_exp_influence_sum_temp }
+		if = {
+			limit = { check_variable = { var = USB_support_pro_var value = 0.6 compare = less_than } }
+			multiply_temp_variable = { var = USB_support_congress_pro_var_temp value = 0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = USB_support_pro_var value = 0.6 compare = greater_than_or_equals }
+				check_variable = { var = USB_support_pro_var value = 0.8 compare = less_than }
+			}
+			multiply_temp_variable = { var = USB_support_congress_pro_var_temp value = 0.5 }
+		}
+		add_to_temp_variable = { var = USB_support_congress_total_var_temp value = USB_support_congress_pro_var_temp }
+		set_temp_variable = { var = USB_support_congress_neo_var_temp value = USB_influence_neo_var }
+		divide_temp_variable = { var = USB_support_congress_neo_var_temp value = uoa_exp_influence_sum_temp }
+		if = {
+			limit = { check_variable = { var = USB_support_neo_var value = 0.6 compare = less_than } }
+			multiply_temp_variable = { var = USB_support_congress_neo_var_temp value = 0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = USB_support_neo_var value = 0.6 compare = greater_than_or_equals }
+				check_variable = { var = USB_support_neo_var value = 0.8 compare = less_than }
+			}
+			multiply_temp_variable = { var = USB_support_congress_neo_var_temp value = 0.5 }
+		}
+		add_to_temp_variable = { var = USB_support_congress_total_var_temp value = USB_support_congress_neo_var_temp }
+		set_temp_variable = { var = USB_support_congress_con_var_temp value = USB_influence_con_var }
+		divide_temp_variable = { var = USB_support_congress_con_var_temp value = uoa_exp_influence_sum_temp }
+		if = {
+			limit = { check_variable = { var = USB_support_con_var value = 0.6 compare = less_than } }
+			multiply_temp_variable = { var = USB_support_congress_con_var_temp value = 0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = USB_support_con_var value = 0.6 compare = greater_than_or_equals }
+				check_variable = { var = USB_support_con_var value = 0.8 compare = less_than }
+			}
+			multiply_temp_variable = { var = USB_support_congress_con_var_temp value = 0.5 }
+		}
+		add_to_temp_variable = { var = USB_support_congress_total_var_temp value = USB_support_congress_con_var_temp }
+		set_temp_variable = { var = USB_support_congress_ino_var_temp value = USB_influence_ino_var }
+		divide_temp_variable = { var = USB_support_congress_ino_var_temp value = uoa_exp_influence_sum_temp }
+		if = {
+			limit = { check_variable = { var = USB_support_ino_var value = 0.6 compare = less_than } }
+			multiply_temp_variable = { var = USB_support_congress_ino_var_temp value = 0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = USB_support_ino_var value = 0.6 compare = greater_than_or_equals }
+				check_variable = { var = USB_support_ino_var value = 0.8 compare = less_than }
+			}
+			multiply_temp_variable = { var = USB_support_congress_ino_var_temp value = 0.5 }
+		}
+		add_to_temp_variable = { var = USB_support_congress_total_var_temp value = USB_support_congress_ino_var_temp }
+	}
+	set_variable = { var = USB_support_congress_total_var value = USB_support_congress_total_var_temp }
+	uoa_exp_refresh_congress_buffs = yes
+}
+
+uoa_exp_promote_harris = {
+	if = {
+		limit = { NOT = { has_country_leader = { character = USB_kamala_harris_char ruling_only = yes } } }
+		promote_character = USB_kamala_harris_char
+		add_country_leader_role = {
+			character = USB_kamala_harris_char
+			promote_leader = yes
+			country_leader = {
+				ideology = neoliberalism
+				traits = { }
+			}
+		}
+	}
+}
+
+uoa_exp_biden_death_by_health = {
+	if = {
+		limit = {
+			has_country_leader = { character = USB_joe_biden_char ruling_only = yes }
+			NOT = { has_country_flag = USB_biden_died_flag }
+			NOT = { has_country_flag = uoa_exp_route_resolved_flag }
+		}
+		kill_country_leader = yes
+		set_country_flag = USB_biden_died_flag
+		set_country_flag = USB_resigned_biden_flag
+		set_country_flag = uoa_exp_vp_interim_flag
+		set_country_flag = uoa_exp_caligula_after_war_flag
+		set_country_flag = USB_caligula_enabled
+		set_country_flag = uoa_exp_route_resolved_flag
+		remove_mission = USB_biden_health_timer_mission
+		uoa_exp_promote_harris = yes
+	}
+}
+
+uoa_exp_biden_retirement = {
+	if = {
+		limit = {
+			has_country_leader = { character = USB_joe_biden_char ruling_only = yes }
+			NOT = { has_country_flag = USB_resigned_biden_flag }
+			NOT = { has_country_flag = uoa_exp_route_resolved_flag }
+		}
+		remove_country_leader_role = {
+			character = USB_joe_biden_char
+			ideology = neoliberalism
+		}
+		retire_character = USB_joe_biden_char
+		set_country_flag = USB_resigned_biden_flag
+		set_country_flag = uoa_exp_vp_interim_flag
+		set_country_flag = uoa_exp_caligula_after_war_flag
+		set_country_flag = USB_caligula_enabled
+		set_country_flag = uoa_exp_route_resolved_flag
+		remove_mission = USB_biden_health_timer_mission
+		uoa_exp_promote_harris = yes
+	}
+}
+
+uoa_exp_congress_route_daily = {
+	if = {
+		limit = {
+			tag = USB
+			NOT = { has_country_flag = uoa_exp_route_resolved_flag }
+			uoa_exp_biden_alive = yes
+			uoa_exp_usa_unified = yes
+			uoa_exp_political_complete = yes
+			uoa_exp_econ_left_complete = yes
+		}
+		set_country_flag = uoa_exp_route_resolved_flag
+		set_country_flag = uoa_exp_federal_route_flag
+		remove_mission = USB_biden_health_timer_mission
+		# Route selection is by the mutually exclusive economic focus; no event is used.
+	}
+	else_if = {
+		limit = {
+			tag = USB
+			NOT = { has_country_flag = uoa_exp_route_resolved_flag }
+			uoa_exp_biden_alive = yes
+			uoa_exp_trump_defeated = yes
+			uoa_exp_econ_right_complete = yes
+		}
+		set_country_flag = uoa_exp_route_resolved_flag
+		set_country_flag = uoa_exp_omniscient_route_flag
+		set_country_flag = USB_NSS_flag
+		focus_unlock = yes
+		remove_mission = USB_biden_health_timer_mission
+	}
+	else_if = {
+		limit = {
+			tag = USB
+			NOT = { has_country_flag = uoa_exp_route_resolved_flag }
+			uoa_exp_biden_alive = yes
+			uoa_exp_trump_defeated = yes
+			NOT = { AND = { uoa_exp_political_complete = yes uoa_exp_econ_left_complete = yes } }
+		}
+		uoa_exp_biden_retirement = yes
+	}
+	if = {
+		limit = {
+			tag = USB
+			has_country_flag = uoa_exp_caligula_after_war_flag
+			NOT = { has_country_flag = uoa_exp_caligula_event_sent_flag }
+			has_global_flag = USA_american_civil_war_over_global
+		}
+		set_country_flag = uoa_exp_caligula_event_sent_flag
+		country_event = { id = usb.49 days = 6 }
+	}
+}
+
+# Corporate influence threshold ideas are removed by the submod.
+# Keep inherited callers harmless and block the legacy takeover/coup chain.
+USB_add_corporate_influence = { }
+USB_decrease_corporate_influence = { }
+USB_increase_corporate_influence = { }

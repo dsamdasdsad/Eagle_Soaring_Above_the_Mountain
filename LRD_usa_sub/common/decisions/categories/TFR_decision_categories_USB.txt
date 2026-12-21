@@ -1,0 +1,149 @@
+USB_balance_of_power_category = {
+	allowed = {
+		tag = USB
+	}
+}
+
+USB_congressional_factions_category = {
+	icon = USA_capitol_hill
+	visible_when_empty = yes
+	scripted_gui = USB_congress_help_gui
+	allowed = {
+		tag = USB
+	}
+	visible = {
+		has_completed_focus = USB_secure_the_capital
+		NOT = {
+			has_completed_focus = USB_rebirth
+		}
+	}
+	priority = 5
+}
+
+USB_congressional_factions_caligula_category = {
+	icon = USA_capitol_hill
+	visible_when_empty = yes
+	scripted_gui = USB_congress_help_gui
+	allowed = {
+		tag = USB
+	}
+	visible = {
+		has_completed_focus = USB_rebirth
+	}
+	priority = 5
+}
+
+USB_megapolis_category = {
+	icon = usa_congress
+	visible_when_empty = yes
+	allowed = {
+		tag = USB
+	}
+	visible = {
+		has_completed_focus = USB_megapolis_project
+	}
+	priority = 5
+}
+
+USB_wardens_of_the_republic_decision_category = {
+	icon = america_burning_category
+	visible_when_empty = no
+	allowed = {
+		tag = USB
+	}
+	visible = {
+		has_completed_focus = USB_wardens_of_the_republic
+	}
+	priority = 5
+}
+
+USB_presidential_health_category = {
+	icon = GFX_decision_generic_brainwash
+	visible_when_empty = yes
+	allowed = {
+		tag = USB
+	}
+	visible = {
+		has_completed_focus = USB_secure_the_capital
+		has_country_leader = {
+			character = USB_joe_biden_char
+			ruling_only = yes
+		}
+		NOT = {
+			has_country_leader_with_trait = hos_grandfather_of_the_nation
+			has_country_flag = USB_biden_won_the_election_flag
+		}
+	}
+	priority = 5
+}
+
+USB_fighting_for_democracy_category = {
+	icon = army_reform
+	visible_when_empty = no
+	allowed = {
+		tag = USB
+	}
+	visible = {
+		has_completed_focus = USB_fighting_for_democracy
+	}
+	priority = 3
+}
+
+USB_appalachain_insurgency = {
+	icon = army_reform
+	visible_when_empty = no
+	allowed = {
+		tag = USB
+	}
+	visible = {
+		has_country_flag = USB_wv_insurgency
+		USC = {
+			exists = yes
+		}
+	}
+	priority = 4
+}
+
+USB_financial_diplomacy_category = {
+	icon = generic_political_actions
+	visible_when_empty = no
+	allowed = {
+		tag = USB
+	}
+	visible = {
+		#has_completed_focus = USB_financial_diplomacy
+	}
+	priority = 2
+}
+
+USB_treason_punishable_by_death_category = {
+	icon = generic_political_actions
+	visible_when_empty = yes
+	allowed = {
+		tag = USB
+	}
+	visible = {
+		has_completed_focus = USB_begin_the_treason_trials
+	}
+	priority = 5
+}
+
+USB_war_of_the_wards_category = {
+	icon = generic_political_actions
+	visible_when_empty = yes
+	allowed = {
+		OR = {	
+			tag = USB
+			tag = LOU
+			tag = CLM
+			tag = WAS
+			tag = SAT
+			tag = HUM
+			tag = USG
+		}
+	}
+	visible = {
+		has_global_flag = USB_war_of_the_wards_global
+	}
+	priority = 5
+}

@@ -1,0 +1,201 @@
+{
+  "purpose": "Existing USB decision IDs: future change must preserve this inventory, no new decision/category permitted by user request.",
+  "source": "common/decisions/TFR_decisions_USB.txt",
+  "categories": [
+    {
+      "id": "USA_second_american_civil_war_category",
+      "decisions": [
+        "USB_save_georgia_guidestones",
+        "USB_joining_faction_mission",
+        "USB_reunify_america_decision",
+        "USB_nationwide_crack_down_decision",
+        "USB_force_compliance_decision",
+        "USB_unification_campaign_mission",
+        "USB_send_ultimatum_to_FROM_decision",
+        "USB_attack_FROM_decision"
+      ]
+    },
+    {
+      "id": "USB_war_of_the_wards_category",
+      "decisions": [
+        "USB_reunify_america_wards_decision",
+        "USB_barron_save_america_decision"
+      ]
+    },
+    {
+      "id": "USB_wardens_of_the_republic_decision_category",
+      "decisions": [
+        "USA_reign_in_state_decision",
+        "USB_raze_the_trumpies_decision",
+        "USB_retaliate_decision"
+      ]
+    },
+    {
+      "id": "USB_megapolis_category",
+      "decisions": [
+        "USB_west_coast_high_speed_rail_decision",
+        "USB_texas_high_speed_rail_decision",
+        "USB_chicago_high_speed_rail_decision",
+        "USB_atlanta_high_speed_rail_decision",
+        "USB_florida_high_speed_rail_decision",
+        "USB_pack_NYC_tight_decision",
+        "USB_pack_LA_tight_decision",
+        "USB_build_megacities",
+        "USB_rural_relocation_decision"
+      ]
+    },
+    {
+      "id": "USB_presidential_health_category",
+      "decisions": [
+        "USB_biden_health_timer_mission",
+        "USB_biden_falters_timer_mission",
+        "USB_biden_health_timer_caligula_mission",
+        "USB_rebirth_of_a_president_decision",
+        "USB_enjoy_life_decision",
+        "USB_visit_camp_david_decision",
+        "USB_CIA_REDACT_battle_reports_decision",
+        "USB_CIA_forge_progress_reports_decision",
+        "USB_sideline_the_president_decision",
+        "USB_isolate_the_president_decision"
+      ]
+    },
+    {
+      "id": "USB_balance_of_power_category",
+      "decisions": [
+        "USB_add_left_bop_debug_decision",
+        "USB_add_right_bop_debug_decision",
+        "USB_repeal_22_amendment_decision",
+        "USB_hillary_fight_progressives",
+        "USB_hillary_end_the_progressives",
+        "USB_hillary_align_the_press",
+        "USB_bloomberg_wash_out_the_progressives",
+        "USB_bloomberg_buy_the_liberals",
+        "USB_bloomberg_bribe_the_republicans",
+        "USB_entice_the_masses_decision",
+        "USB_for_the_common_man_agenda_decision",
+        "USB_united_democracy_agenda_decision",
+        "USB_bread_and_circuses_agenda_decision",
+        "USB_sacred_endeavor_agenda_decision",
+        "USB_liberty_or_death_agenda_decision",
+        "USB_memories_of_the_past_agenda_decision",
+        "USB_upholding_expectations_agenda_decision",
+        "USB_practical_finances_agenda_decision",
+        "USB_eyes_wide_shut_agenda_decision"
+      ]
+    },
+    {
+      "id": "USB_congressional_factions_caligula_category",
+      "decisions": [
+        "USB_ai_core_breaks_off_mission",
+        "USB_switch_subroutine_decision",
+        "USB_ban_orthodoxy_decision",
+        "USB_neo_marshall_plan_decision",
+        "USB_chinese_exclusion_act_decision",
+        "USB_factories_for_claims_decision",
+        "USB_utilize_the_aid_decision",
+        "USB_claim_the_natural_borders_of_new_england_decision",
+        "USB_put_down_the_rabid_eagle_decision",
+        "USB_secure_our_front_yard_decision",
+        "USB_rule_by_permission_decision",
+        "USB_reclaim_liberia_decision",
+        "USB_party_doctrine_mission",
+        "USB_caligula_rally_against_pro_decision",
+        "USB_caligula_puppet_pro_decision",
+        "USB_caligula_pacify_pro_decision",
+        "USB_caligula_rally_against_con_decision",
+        "USB_caligula_puppet_con_decision",
+        "USB_caligula_pacify_con_decision",
+        "USB_caligula_rally_against_ino_decision",
+        "USB_caligula_puppet_ino_decision",
+        "USB_caligula_pacify_ino_decision",
+        "USB_caligula_rally_against_neo_decision",
+        "USB_caligula_puppet_neo_decision",
+        "USB_caligula_pacify_neo_decision",
+        "USB_NPC_raise_taxes_decision",
+        "USB_NPC_american_levies_decision",
+        "USB_rewrite_american_history_decision",
+        "USB_caligula_world_conquest_mission"
+      ]
+    },
+    {
+      "id": "USB_congressional_factions_category",
+      "decisions": [
+        "USB_congressional_session_mission",
+        "USB_civil_unrest_mission",
+        "USB_corporate_influence_mission",
+        "USB_lobby_for_pro_decision",
+        "USB_lobby_against_pro_decision",
+        "USB_lobby_for_neo_decision",
+        "USB_lobby_against_neo_decision",
+        "USB_lobby_for_con_decision",
+        "USB_lobby_against_con_decision",
+        "USB_lobby_for_ino_decision",
+        "USB_lobby_against_ino_decision",
+        "USB_nationalize_the_railways",
+        "USB_nationalize_higher_education",
+        "USB_nationalize_construction_industries",
+        "USB_build_low_income_housing",
+        "USB_request_un_humanitarian_aid",
+        "USB_construct_refugee_camps",
+        "USB_request_un_peacekeepers",
+        "USB_gun_buyback",
+        "USB_fight_corporate_influence_decision",
+        "USB_spread_corporate_influence_decision",
+        "USB_refresh_liberties_decision",
+        "USB_crush_crime_decision",
+        "USB_promote_corporate_development",
+        "USB_financialized_agriculture",
+        "USB_absorb_small_buisnesses",
+        "USB_subsidize_military_contractors",
+        "USB_release_epx",
+        "USB_expand_epx",
+        "USB_release_nex",
+        "USB_release_apx",
+        "USB_release_pdx"
+      ]
+    },
+    {
+      "id": "USA_recoring_category",
+      "decisions": [
+        "USB_enforce_compliance_decision"
+      ]
+    },
+    {
+      "id": "USB_appalachain_insurgency",
+      "decisions": [
+        "USB_insurgency_recruiting",
+        "USB_insurgency_sabotage",
+        "USB_crackdown_on_insurgency_decision",
+        "USB_foil_the_insurgency_decision",
+        "USB_aid_the_populace_decision",
+        "USB_end_the_insurgency_decision"
+      ]
+    },
+    {
+      "id": "USB_treason_punishable_by_death_category",
+      "decisions": [
+        "USB_sanders_conspiracy_mission",
+        "USB_bloomberg_conspiracy_mission",
+        "USB_fight_bernie_sanders_decision",
+        "USB_fight_corporate_influence_caligula_decision",
+        "USB_kamala_meets_her_maker_decision",
+        "USB_send_bernie_to_the_dungeon_decision",
+        "USB_end_of_the_line_for_mitt_romney_decision",
+        "USB_death_to_micheal_bloomberg_decision",
+        "USB_cut_off_blinken_decision",
+        "USB_shut_down_yellen_decision",
+        "USB_end_haalands_reforms_decision",
+        "USB_kill_off_haines_decision"
+      ]
+    },
+    {
+      "id": "debug_decisions",
+      "decisions": [
+        "USB_decrease_biden_health_debug_decision",
+        "USB_load_corporate",
+        "USB_load_caligula_debug"
+      ]
+    }
+  ],
+  "decisionCount": 134
+}

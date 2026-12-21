@@ -1,0 +1,23 @@
+add_namespace = cub
+country_event = {
+	id = cub.1
+	title = "暂无"
+	desc = "暂无"
+	picture = GFX_report_USA_flag
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = USA
+	}
+	immediate = {
+	}
+	option = {
+		name = "滚木"
+            
+
+		USB = {
+			change_tag_from = CUB
+		}
+
+	}
+}

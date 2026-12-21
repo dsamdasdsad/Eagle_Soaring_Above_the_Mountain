@@ -1,0 +1,315 @@
+		add_country_leader_trait = hos_fit_as_a_fiddle
+		unlock_decision_category_tooltip = USB_presidential_health_category
+		activate_mission = USB_biden_health_timer_mission
+		set_temp_variable = {
+			var = legit_var_temp
+			value = 0.05
+		}
+		add_legit = yes
+		set_temp_variable = {
+			var = USB_support_neo_var_temp
+			value = 0.1
+		}
+
+		#USB_add_support_neo = yes
+		#custom_effect_tooltip = USB_biden_speech_warning_tt
+		#custom_effect_tooltip = USB_unlock_potus_agendas
+		#add_country_leader_trait = USB_biden_1_off
+		#add_country_leader_trait = USB_biden_2_off
+		#add_country_leader_trait = USB_biden_3_off
+
+# secure cpital backup
+		# this this this
+		if = {
+			limit = {
+				has_country_leader = {
+					character = USB_joe_biden_char
+					ruling_only = yes
+				}
+			}
+			country_event = {
+				id = bdnspch.1
+			}
+		}
+
+
+
+
+
+#### reference corportism path
+
+focus = {
+	id = USB_make_a_new_deal
+	icon = GFX_focus_USB_synthesize_the_nation
+	#relative_position_id = USB_technocratic_reforms
+	x = 6
+	y = 4
+	cost = 4
+	available_if_capitulated = yes
+	continue_if_invalid = yes
+	prerequisite = {
+		focus = USB_economic_defense_act
+	}
+	prerequisite = {
+		focus = USB_technocratic_reforms
+	}
+	ai_will_do = {
+		base = 20
+	}
+	available = {
+		set_temp_variable = {
+			var = USB_influence_ino_trigger_temp
+			value = 0.3
+		}
+		USB_has_influence_ino_greater_than_or_equals = yes
+		has_country_flag = USB_innovationist_enable_flag
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: focus USB_make_a_new_deal completion_reward"
+		add_popularity = {
+			ideology = authoritarian_democrat
+			popularity = 0.05
+		}
+		add_ideas = USB_national_synthesis_idea
+		#unlock_decision_tooltip = 
+	}
+}
+focus = {
+	id = USB_work_with_the_innovationists
+	icon = GFX_focus_generic_innovationist_victory
+	relative_position_id = USB_secure_the_capital
+	x = 6
+	y = 1
+	offset = {
+		x = 3
+		y = 0
+		trigger = {
+			OR = {
+				has_country_flag = USB_politics_unlocked_flag
+				has_global_flag = USA_american_civil_war_over_global
+			}
+		}
+	}
+	cost = 3
+	available_if_capitulated = yes
+	allow_branch = {
+		has_country_flag = USB_innovationist_enable_flag
+		NOT = {
+			OR = {
+				has_country_flag = USB_rebirth_flag
+				has_country_flag = USB_NSS_flag
+			}
+		}
+	}
+	prerequisite = {
+		focus = USB_secure_the_capital
+	}
+	ai_will_do = {
+		base = 20
+	}
+	available = {
+		has_country_flag = USB_innovationist_enable_flag
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: focus USB_work_with_the_innovationists completion_reward"
+		set_temp_variable = {
+			var = legit_var_temp
+			value = 0.05
+		}
+		add_legit = yes
+		set_temp_variable = {
+			var = USB_support_ino_var_temp
+			value = 0.025
+		}
+		USB_add_support_ino = yes
+		unlock_decision_tooltip = USB_lobby_for_ino_decision
+		if = {
+			limit = {
+				has_country_leader = {
+					character = USB_joe_biden_char
+					ruling_only = yes
+				}
+			}
+			country_event = {
+				id = bdnspch.20
+			}
+		}
+	}
+}
+focus = {
+	id = USB_concessions_to_companies
+	icon = GFX_focus_USB_corporate_concessions
+	relative_position_id = USB_work_with_the_innovationists
+	x = -1
+	y = 1
+	cost = 4
+	available_if_capitulated = yes
+	continue_if_invalid = yes
+	prerequisite = {
+		focus = USB_work_with_the_innovationists
+	}
+	ai_will_do = {
+		base = 20
+	}
+	available = {
+		OR = {
+			set_temp_variable = {
+				var = USB_support_congress_total_trigger_var_temp
+				value = 0.5
+			}
+			USB_has_congress_support_greater_than = yes
+			set_temp_variable = {
+				var = USB_influence_ino_trigger_temp
+				value = 0.4
+			}
+			USB_has_influence_ino_greater_than_or_equals = yes
+		}
+		has_country_flag = USB_innovationist_enable_flag
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: focus USB_concessions_to_companies completion_reward"
+		set_temp_variable = {
+			var = USB_influence_ino_var_temp
+			value = 0.05
+		}
+		USB_add_influence_ino = yes
+		random_owned_state = {
+			limit = {
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		random_owned_state = {
+			limit = {
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+}
+focus = {
+	id = USB_economic_defense_act
+	icon = GFX_focus_USB_economic_defense_act
+	x = 5
+	y = 3
+	cost = 5
+	available_if_capitulated = yes
+	continue_if_invalid = yes
+	prerequisite = {
+		focus = USB_concessions_to_companies
+	}
+	ai_will_do = {
+		base = 20
+	}
+	available = {
+		OR = {
+			set_temp_variable = {
+				var = USB_support_congress_total_trigger_var_temp
+				value = 0.5
+			}
+			USB_has_congress_support_greater_than = yes
+			set_temp_variable = {
+				var = USB_influence_ino_trigger_temp
+				value = 0.4
+			}
+			USB_has_influence_ino_greater_than_or_equals = yes
+		}
+		has_country_flag = USB_innovationist_enable_flag
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: focus USB_economic_defense_act completion_reward"
+		set_temp_variable = {
+			var = USB_support_ino_var_temp
+			value = 0.1
+		}
+		USB_add_support_ino = yes
+		add_ideas = USB_economic_defense_act_idea
+	}
+}
+focus = {
+	id = USB_appoint_the_experts
+	icon = GFX_focus_USB_appoint_the_experts
+	relative_position_id = USB_work_with_the_innovationists
+	x = 1
+	y = 1
+	cost = 4
+	available_if_capitulated = yes
+	continue_if_invalid = yes
+	prerequisite = {
+		focus = USB_work_with_the_innovationists
+	}
+	ai_will_do = {
+		base = 20
+	}
+	available = {
+		set_temp_variable = {
+			var = USB_influence_ino_trigger_temp
+			value = 0.25
+		}
+		USB_has_influence_ino_greater_than_or_equals = yes
+		has_country_flag = USB_innovationist_enable_flag
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: focus USB_appoint_the_experts completion_reward"
+		set_temp_variable = {
+			var = USB_influence_ino_var_temp
+			value = 0.05
+		}
+		USB_add_influence_ino = yes
+		add_political_power = 75
+		custom_effect_tooltip = unlock_eco_minister_tooltip
+		show_ideas_tooltip = USB_larry_fink_eco
+		custom_effect_tooltip = unlock_sec_minister_tooltip
+		show_ideas_tooltip = USB_anthony_fauci_sec
+	}
+}
+focus = {
+	id = USB_technocratic_reforms
+	icon = GFX_focus_USB_technocratic_reforms
+	x = 7
+	y = 3
+	cost = 5
+	available_if_capitulated = yes
+	continue_if_invalid = yes
+	prerequisite = {
+		focus = USB_appoint_the_experts
+	}
+	ai_will_do = {
+		base = 20
+	}
+	available = {
+		set_temp_variable = {
+			var = USB_influence_ino_trigger_temp
+			value = 0.4
+		}
+		USB_has_influence_ino_greater_than_or_equals = yes
+		has_country_flag = USB_innovationist_enable_flag
+	}
+	completion_reward = {
+		log = "[GetDateText]: [Root.GetName]: focus USB_technocratic_reforms completion_reward"
+		set_temp_variable = {
+			var = USB_support_ino_var_temp
+			value = 0.1
+		}
+		USB_add_support_ino = yes
+		add_ideas = USB_technocractic_reforms_idea
+	}
+}

@@ -1,0 +1,41 @@
+uoa_exp_trump_defeated = {
+	OR = {
+		has_global_flag = USA_american_civil_war_global
+		has_global_flag = USA_american_civil_war_over_global
+	}
+	OR = {
+		NOT = { USC = { exists = yes } }
+		USC = { has_capitulated = yes }
+		USC = { surrender_progress > 0.8 }
+	}
+}
+
+uoa_exp_biden_alive = {
+	has_country_leader = {
+		character = USB_joe_biden_char
+		ruling_only = yes
+	}
+	NOT = { has_country_flag = USB_biden_died_flag }
+	NOT = { has_country_flag = USB_resigned_biden_flag }
+}
+
+uoa_exp_political_complete = {
+	has_completed_focus = USB_emergency_presidential_powers
+}
+
+uoa_exp_econ_right_complete = {
+	has_completed_focus = USB_a_hand_on_our_shoulder
+}
+
+uoa_exp_econ_left_complete = {
+	has_completed_focus = USB_nationalize_the_war_effort
+}
+
+uoa_exp_usa_unified = {
+	has_country_flag = USB_reunified_flag
+}
+
+# Threshold ideas were removed; the inherited trigger must not inspect them.
+USB_has_corporate_influence = {
+	always = no
+}

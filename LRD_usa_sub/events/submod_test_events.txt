@@ -1,0 +1,162 @@
+add_namespace = submod_test
+
+country_event = {
+    id = submod_test.1
+    title = "模组正在运行"
+    desc = "我们忠于宪法，我们自由，我们勇敢。"
+    is_triggered_only = yes
+
+    option = {
+        name = "Sir yes Sir!"
+    }
+}
+
+
+country_event = {
+    id = usb.6767
+    title = "我们的装备"
+    desc = "小伙子们快点拿，我们 要去把叛徒上市了。"
+    is_triggered_only = yes
+	trigger = {
+		tag = USB
+	}
+
+	immediate = {# 释放阶段一秘密囤积的全部武器装备
+        # 释放阶段一秘密囤积的全部武器装备（跨Tag全局读取）
+        if = {
+            limit = { check_variable = { global.USA_cw_infantry_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = infantry_equipment_2
+                amount = global.USA_cw_infantry_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_infantry_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_support_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = support_equipment_1
+                amount = global.USA_cw_support_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_support_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_motorized_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = motorized_equipment_1
+                amount = global.USA_cw_motorized_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_motorized_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_art_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = artillery_equipment_1
+                amount = global.USA_cw_art_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_art_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_sp_art_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = modern_tank_artillery_equipment_1
+                amount = global.USA_cw_sp_art_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_sp_art_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_sp_aa_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = self_propelled_aa_equipment_1
+                amount = global.USA_cw_sp_aa_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_sp_aa_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_light_mech_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = light_mechanized_equipment_1
+                amount = global.USA_cw_light_mech_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_light_mech_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_mech_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = mechanized_equipment_2
+                amount = global.USA_cw_mech_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_mech_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_scout_tank_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = light_tank_chassis_1
+                version_name = "M1128 Stryker"
+                amount = global.USA_cw_scout_tank_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_scout_tank_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_main_battle_tank_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = modern_tank_chassis_1
+                version_name = "M1A2 Abrams"
+                amount = global.USA_cw_main_battle_tank_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_main_battle_tank_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_multi_jet_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = fighter_airframe_2
+                version_name = "F-22A"
+                amount = global.USA_cw_multi_jet_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_multi_jet_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_drone_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = uav_airframe_1
+                version_name = "MQ-9 Reaper"
+                amount = global.USA_cw_drone_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_drone_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_attack_heli_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = attack_helicopter_equipment_1
+                amount = global.USA_cw_attack_heli_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_attack_heli_eq
+        }
+        if = {
+            limit = { check_variable = { global.USA_cw_transport_heli_eq > 0 } }
+            add_equipment_to_stockpile = {
+                type = utility_helicopter_equipment_1
+                amount = global.USA_cw_transport_heli_eq
+                producer = THIS
+            }
+            clear_variable = global.USA_cw_transport_heli_eq
+        }
+
+	}
+
+    option = {
+        name = "Sir yes Sir!"
+    }
+}

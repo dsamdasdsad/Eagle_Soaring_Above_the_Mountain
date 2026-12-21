@@ -1,0 +1,71 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            USA = {
+                limit = { is_ai = no }
+                country_event = { id = submod_test.1 }
+            }
+        }
+
+
+        #add_equipment_to_stockpile = {
+        #    type = infantry_equipment_1
+        #    amount = global.USA_cw_infantry_eq
+        #    producer = USA
+        #}
+        #clear_variable = global.USA_cw_infantry_eq
+
+        # 转移单兵武器
+        set_variable = { global.USA_cw_infantry_eq = 0 }
+        #set_variable = { global.USA_cw_infantry_aa_eq = 0 }
+
+        # 转移支援补
+        set_variable = { global.USA_cw_support_eq = 0 }
+
+        # 转移摩托化
+        set_variable = { global.USA_cw_motorized_eq = 0 }
+
+        # 转移牵引火炮
+        set_variable = { global.USA_cw_art_eq = 0 }
+
+        # 转移自行火炮
+        set_variable = { global.USA_cw_sp_art_eq = 0 }
+
+        # 转移aa
+        set_variable = { global.USA_cw_sp_aa_eq = 0 }
+
+        # 转移轻机械化
+        set_variable = { global.USA_cw_light_mech_eq = 0 }
+
+        # 转移机械化
+        set_variable = { global.USA_cw_mech_eq = 0 }
+
+        # 转移侦查坦克
+        set_variable = { global.USA_cw_scout_tank_eq = 0 }
+
+        # 转移主站坦克
+        set_variable = { global.USA_cw_main_battle_tank_eq = 0 }
+
+        # 转移多功能
+        set_variable = { global.USA_cw_multi_jet_eq = 0 }
+
+        # 转移无人机
+        set_variable = { global.USA_cw_drone_eq = 0 }
+
+        # 转移武直
+        set_variable = { global.USA_cw_attack_heli_eq = 0 }
+
+        # 转移运直
+        set_variable = { global.USA_cw_transport_heli_eq = 0 }
+
+    }
+    on_daily = {
+        effect = {
+            if = {
+                limit = { tag = USB }
+                uoa_exp_refresh_congress_buffs = yes
+                uoa_exp_congress_route_daily = yes
+            }
+        }
+    }
+}

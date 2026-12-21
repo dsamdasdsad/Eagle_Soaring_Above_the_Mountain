@@ -1,0 +1,10 @@
+guiTypes = {
+	# Window targeted by the scripted GUI "no_faction_notice_politics" (common/scripted_guis/TFR_subideologies.txt).
+	# It had no definition, which made the engine log "Undefined GUI_TYPE ... will most likely crash the game".
+	# Intentionally empty: it draws nothing, it only needs to exist.
+	containerWindowType = {
+		name = "factions_container_politics"
+		position = { x = 0 y = 0 }
+		size = { width = 1 height = 1 }
+	}
+}

@@ -1,0 +1,36 @@
+ZYD_debug_category = {
+
+    ZYD_cw_decision = {
+        icon = generic_decision
+        cost = 0
+        fire_only_once = no
+
+        available = {
+            always = yes
+            original_tag = USA
+        }
+
+        complete_effect = {
+            log = "[GetDateText]: [Root.GetName]: debug ZYD_cw_decision"
+
+            clr_country_flag = USA_sided_with_trump_flag
+            set_country_flag = USA_sided_with_resistance_flag
+            set_country_flag = USA_biden_2020_inauguration_flag
+
+            # 用 TFR 官方机制：usa.6 的 USA_civil_war_outbreak_effect 里会读取 play_USB_global
+            # 然后执行 USB = { change_tag_from = USA }，不再走 CUB 换 tag 的野路子
+            set_global_flag = play_USB_global
+
+            country_event = {
+                id = usa.5
+            }
+            country_event = {
+                id = usa.16
+            }
+            custom_effect_tooltip = USA_civil_war_tooltip
+        }
+        ai_will_do = {
+            base = 0
+        }
+    }
+}

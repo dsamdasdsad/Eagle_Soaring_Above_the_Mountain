@@ -1,0 +1,13 @@
+ZYD_debug_category = {
+    # icon = generic_research
+    priority = 67676767676767
+
+    allowed = {
+        always = yes
+    }
+
+    visible = {
+        is_debug = yes
+        is_ai = no
+    }
+}
