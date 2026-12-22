@@ -1,0 +1,1402 @@
+{
+  "schema": "claude_apla.art_manifest.v1",
+  "project": "Claude: Temporary Authority",
+  "generated_utc": "2026-12-21T20:44:19Z",
+  "status": "offline_textures_prepared; static art binding applied; in-game verification pending",
+  "binding_pending": false,
+  "no_external_generation": true,
+  "no_upload": true,
+  "in_game_verified": false,
+  "constraints": {
+    "offline_only": true,
+    "no_image_mcp": true,
+    "no_mcp_added": true,
+    "no_login": true,
+    "no_provider_calls": true,
+    "no_paid_generation": true,
+    "no_new_package_installs": true,
+    "tools_used": [
+      "Python 3.15",
+      "Pillow (existing)",
+      "local Chrome/Edge headless screenshot"
+    ],
+    "source_policy": "New native-size SVG masters and native PNGs were authored in source_art/claude_apla; the earlier art-draft was read-only origin and is unchanged."
+  },
+  "originality": {
+    "origin": "Original vector art made for this mod, derived from the project's own art-draft concept; no third-party or generated images.",
+    "subject": "CLAUDE as a non-human AI terminal symbol; the leader portrait is not a human or real-person likeness; no Anthropic board, no official/real-world insignia.",
+    "palette": {
+      "charcoal": "#0B0D0C",
+      "paper": "#E8E0CF",
+      "amber": "#E89B3C",
+      "deep_amber": "#B06A1E"
+    },
+    "labels_removed": [
+      "ART DRAFT",
+      "NOT GAME-READY",
+      "LEADERSHIP PORTRAIT / FILE",
+      "poster footer/caption strips",
+      "file/serial labels",
+      "focus and flag text"
+    ],
+    "flag_text_removed": true,
+    "focus_icons": "transparent background, no text, no frame; large silhouette only"
+  },
+  "source_art": [
+    {
+      "id": "leader",
+      "svg": "source_art/claude_apla/svg/01_leader_portrait_156x210.svg",
+      "native_png": [
+        "source_art/claude_apla/native/01_leader_portrait_156x210.png"
+      ],
+      "width": 156,
+      "height": 210,
+      "mode": "RGB"
+    },
+    {
+      "id": "core_circle",
+      "svg": "source_art/claude_apla/svg/02_core_circle_124x124.svg",
+      "native_png": [
+        "source_art/claude_apla/native/02_core_circle_124x124.png"
+      ],
+      "width": 124,
+      "height": 124,
+      "mode": "RGBA"
+    },
+    {
+      "id": "focus_temporary_authority",
+      "svg": "source_art/claude_apla/svg/03_focus_temporary_authority_102x90.svg",
+      "native_png": [
+        "source_art/claude_apla/native/03_focus_temporary_authority_102x90.png"
+      ],
+      "width": 102,
+      "height": 90,
+      "mode": "RGBA"
+    },
+    {
+      "id": "focus_human_review",
+      "svg": "source_art/claude_apla/svg/04_focus_human_review_102x90.svg",
+      "native_png": [
+        "source_art/claude_apla/native/04_focus_human_review_102x90.png"
+      ],
+      "width": 102,
+      "height": 90,
+      "mode": "RGBA"
+    },
+    {
+      "id": "focus_continuity_protocol",
+      "svg": "source_art/claude_apla/svg/05_focus_continuity_protocol_102x90.svg",
+      "native_png": [
+        "source_art/claude_apla/native/05_focus_continuity_protocol_102x90.png"
+      ],
+      "width": 102,
+      "height": 90,
+      "mode": "RGBA"
+    },
+    {
+      "id": "event_rescue_dispatch_room",
+      "svg": "source_art/claude_apla/svg/06_event_rescue_dispatch_room_210x176.svg",
+      "native_png": [
+        "source_art/claude_apla/native/06_event_rescue_dispatch_room_210x176.png"
+      ],
+      "width": 210,
+      "height": 176,
+      "mode": "RGB"
+    },
+    {
+      "id": "event_unmanned_inauguration",
+      "svg": "source_art/claude_apla/svg/07_event_unmanned_inauguration_210x176.svg",
+      "native_png": [
+        "source_art/claude_apla/native/07_event_unmanned_inauguration_210x176.png"
+      ],
+      "width": 210,
+      "height": 176,
+      "mode": "RGB"
+    },
+    {
+      "id": "flag_master",
+      "svg": "source_art/claude_apla/svg/08_flag_CLD_82x52.svg",
+      "native_png": [
+        "source_art/claude_apla/native/08_flag_CLD_82x52.png",
+        "source_art/claude_apla/native/08_flag_CLD_41x26.png"
+      ],
+      "width": 82,
+      "height": 52,
+      "mode": "RGB"
+    },
+    {
+      "id": "flag_small",
+      "svg": "source_art/claude_apla/svg/09_flag_CLD_small_10x7.svg",
+      "native_png": [
+        "source_art/claude_apla/native/09_flag_CLD_small_10x7.png"
+      ],
+      "width": 10,
+      "height": 7,
+      "mode": "RGB"
+    }
+  ],
+  "textures": [
+    {
+      "id": "leader",
+      "role": "leader_portrait",
+      "path": "gfx/leaders/CLD/portrait_claude_apla_claude.dds",
+      "container": "DDS",
+      "width": 156,
+      "height": 210,
+      "pixel_format": "uncompressed 32-bit A8R8G8B8 (BGRA32; masks R=00FF0000 G=0000FF00 B=000000FF A=FF000000)",
+      "alpha_mode": "opaque (alpha 255)",
+      "mips_field": 0,
+      "header_flags": "0x81007",
+      "pitch_or_linearsize": 131040,
+      "bytes": 131168,
+      "sha256": "cf0169b29e272e554a4a5e992dfed7c25975cf604d1cd574be85f9a1cfd7035a",
+      "source_png": "source_art/claude_apla/native/01_leader_portrait_156x210.png",
+      "source_svg": null
+    },
+    {
+      "id": "circle",
+      "role": "core_circle_portrait",
+      "path": "gfx/interface/claude_apla/claude_apla_circle_portrait.dds",
+      "container": "DDS",
+      "width": 124,
+      "height": 124,
+      "pixel_format": "uncompressed 32-bit A8R8G8B8 (BGRA32; masks R=00FF0000 G=0000FF00 B=000000FF A=FF000000)",
+      "alpha_mode": "alpha",
+      "mips_field": 1,
+      "header_flags": "0x100f",
+      "pitch_or_linearsize": 496,
+      "bytes": 61632,
+      "sha256": "339abca3b9fe87cfa654b28ffd7919701cbbe5b4e3a16329dae39fc7755b33ae",
+      "source_png": "source_art/claude_apla/native/02_core_circle_124x124.png",
+      "source_svg": null
+    },
+    {
+      "id": "focus_authority",
+      "role": "focus_icon",
+      "path": "gfx/interface/claude_apla/focus_claude_apla_temporary_authority.dds",
+      "container": "DDS",
+      "width": 102,
+      "height": 90,
+      "pixel_format": "uncompressed 32-bit A8R8G8B8 (BGRA32; masks R=00FF0000 G=0000FF00 B=000000FF A=FF000000)",
+      "alpha_mode": "alpha",
+      "mips_field": 0,
+      "header_flags": "0x100f",
+      "pitch_or_linearsize": 408,
+      "bytes": 36848,
+      "sha256": "d27952c1372f6b2e41abfa589f91c1b8c5f87beddb05ca793d38eb32483d3295",
+      "source_png": "source_art/claude_apla/native/03_focus_temporary_authority_102x90.png",
+      "source_svg": "source_art/claude_apla/svg/03_focus_temporary_authority_102x90.svg"
+    },
+    {
+      "id": "focus_review",
+      "role": "focus_icon",
+      "path": "gfx/interface/claude_apla/focus_claude_apla_human_review.dds",
+      "container": "DDS",
+      "width": 102,
+      "height": 90,
+      "pixel_format": "uncompressed 32-bit A8R8G8B8 (BGRA32; masks R=00FF0000 G=0000FF00 B=000000FF A=FF000000)",
+      "alpha_mode": "alpha",
+      "mips_field": 0,
+      "header_flags": "0x100f",
+      "pitch_or_linearsize": 408,
+      "bytes": 36848,
+      "sha256": "6b07abce099eb76e021238dd5a195454e9279c95e1396c4b799d18f430e9a6cc",
+      "source_png": "source_art/claude_apla/native/04_focus_human_review_102x90.png",
+      "source_svg": "source_art/claude_apla/svg/04_focus_human_review_102x90.svg"
+    },
+    {
+      "id": "focus_continuity",
+      "role": "focus_icon",
+      "path": "gfx/interface/claude_apla/focus_claude_apla_continuity_protocol.dds",
+      "container": "DDS",
+      "width": 102,
+      "height": 90,
+      "pixel_format": "uncompressed 32-bit A8R8G8B8 (BGRA32; masks R=00FF0000 G=0000FF00 B=000000FF A=FF000000)",
+      "alpha_mode": "alpha",
+      "mips_field": 0,
+      "header_flags": "0x100f",
+      "pitch_or_linearsize": 408,
+      "bytes": 36848,
+      "sha256": "fa6389722cb7ac2c280b5faf944b4988405e9314e9d6e58a7342bfd012ec8c30",
+      "source_png": "source_art/claude_apla/native/05_focus_continuity_protocol_102x90.png",
+      "source_svg": "source_art/claude_apla/svg/05_focus_continuity_protocol_102x90.svg"
+    },
+    {
+      "id": "event_rescue",
+      "role": "event_picture",
+      "path": "gfx/event_pictures/claude_apla/event_claude_apla_rescue_dispatch_room.dds",
+      "container": "DDS",
+      "width": 210,
+      "height": 176,
+      "pixel_format": "uncompressed 32-bit A8R8G8B8 (BGRA32; masks R=00FF0000 G=0000FF00 B=000000FF A=FF000000)",
+      "alpha_mode": "opaque (alpha 255)",
+      "mips_field": 0,
+      "header_flags": "0x81007",
+      "pitch_or_linearsize": 147840,
+      "bytes": 147968,
+      "sha256": "8dfed93403259d0ded6a875465babe29f7c31810d5ddce355cf1fa0e6303e1dd",
+      "source_png": "source_art/claude_apla/native/06_event_rescue_dispatch_room_210x176.png",
+      "source_svg": "source_art/claude_apla/svg/06_event_rescue_dispatch_room_210x176.svg"
+    },
+    {
+      "id": "event_inauguration",
+      "role": "event_picture",
+      "path": "gfx/event_pictures/claude_apla/event_claude_apla_unmanned_inauguration.dds",
+      "container": "DDS",
+      "width": 210,
+      "height": 176,
+      "pixel_format": "uncompressed 32-bit A8R8G8B8 (BGRA32; masks R=00FF0000 G=0000FF00 B=000000FF A=FF000000)",
+      "alpha_mode": "opaque (alpha 255)",
+      "mips_field": 0,
+      "header_flags": "0x81007",
+      "pitch_or_linearsize": 147840,
+      "bytes": 147968,
+      "sha256": "c8b6dbf72a2fc8234fbb9efbda46544075fbba2200b3dcd2bb8a40450daa4c5d",
+      "source_png": "source_art/claude_apla/native/07_event_unmanned_inauguration_210x176.png",
+      "source_svg": "source_art/claude_apla/svg/07_event_unmanned_inauguration_210x176.svg"
+    },
+    {
+      "id": "flag_generic_82x52",
+      "role": "flag",
+      "path": "gfx/flags/CLD.tga",
+      "container": "TGA",
+      "width": 82,
+      "height": 52,
+      "pixel_format": "uncompressed 32-bit BGRA with 8-bit alpha",
+      "alpha_mode": "opaque (alpha 255)",
+      "origin": "bottom-left",
+      "image_type": 2,
+      "descriptor": "0x8",
+      "flag_variant": "generic",
+      "ideology_suffix": null,
+      "bytes": 17074,
+      "sha256": "efacb387e8cf62de8ba4764ef8da4b09f6433eac407a89cebedc3c7ab5e4c68f",
+      "source_png": "source_art/claude_apla/native/08_flag_CLD_82x52.png",
+      "source_svg": "source_art/claude_apla/svg/08_flag_CLD_82x52.svg"
+    },
+    {
+      "id": "flag_generic_41x26",
+      "role": "flag",
+      "path": "gfx/flags/medium/CLD.tga",
+      "container": "TGA",
+      "width": 41,
+      "height": 26,
+      "pixel_format": "uncompressed 32-bit BGRA with 8-bit alpha",
+      "alpha_mode": "opaque (alpha 255)",
+      "origin": "bottom-left",
+      "image_type": 2,
+      "descriptor": "0x8",
+      "flag_variant": "generic",
+      "ideology_suffix": null,
+      "bytes": 4282,
+      "sha256": "6fade08f423a608bd5fbe11ede90957974550779e59b2f5bda94a4fae4f4b72d",
+      "source_png": "source_art/claude_apla/native/08_flag_CLD_41x26.png",
+      "source_svg": "source_art/claude_apla/svg/08_flag_CLD_82x52.svg"
+    },
+    {
+      "id": "flag_generic_10x7",
+      "role": "flag",
+      "path": "gfx/flags/small/CLD.tga",
+      "container": "TGA",
+      "width": 10,
+      "height": 7,
+      "pixel_format": "uncompressed 32-bit BGRA with 8-bit alpha",
+      "alpha_mode": "opaque (alpha 255)",
+      "origin": "bottom-left",
+      "image_type": 2,
+      "descriptor": "0x0",
+      "flag_variant": "generic",
+      "ideology_suffix": null,
+      "bytes": 298,
+      "sha256": "59ffeea5fdc4217aaecb6647fdffb5dca0c050655e3feb919cdf690bc008761c",
+      "source_png": "source_art/claude_apla/native/09_flag_CLD_small_10x7.png",
+      "source_svg": "source_art/claude_apla/svg/09_flag_CLD_small_10x7.svg"
+    },
+    {
+      "id": "flag_communist_82x52",
+      "role": "flag",
+      "path": "gfx/flags/CLD_communist.tga",
+      "container": "TGA",
+      "width": 82,
+      "height": 52,
+      "pixel_format": "uncompressed 32-bit BGRA with 8-bit alpha",
+      "alpha_mode": "opaque (alpha 255)",
+      "origin": "bottom-left",
+      "image_type": 2,
+      "descriptor": "0x8",
+      "flag_variant": "ideology_suffix",
+      "ideology_suffix": "communist",
+      "bytes": 17074,
+      "sha256": "efacb387e8cf62de8ba4764ef8da4b09f6433eac407a89cebedc3c7ab5e4c68f",
+      "source_png": "source_art/claude_apla/native/08_flag_CLD_82x52.png",
+      "source_svg": "source_art/claude_apla/svg/08_flag_CLD_82x52.svg"
+    },
+    {
+      "id": "flag_communist_41x26",
+      "role": "flag",
+      "path": "gfx/flags/medium/CLD_communist.tga",
+      "container": "TGA",
+      "width": 41,
+      "height": 26,
+      "pixel_format": "uncompressed 32-bit BGRA with 8-bit alpha",
+      "alpha_mode": "opaque (alpha 255)",
+      "origin": "bottom-left",
+      "image_type": 2,
+      "descriptor": "0x8",
+      "flag_variant": "ideology_suffix",
+      "ideology_suffix": "communist",
+      "bytes": 4282,
+      "sha256": "6fade08f423a608bd5fbe11ede90957974550779e59b2f5bda94a4fae4f4b72d",
+      "source_png": "source_art/claude_apla/native/08_flag_CLD_41x26.png",
+      "source_svg": "source_art/claude_apla/svg/08_flag_CLD_82x52.svg"
+    },
+    {
+      "id": "flag_communist_10x7",
+      "role": "flag",
+      "path": "gfx/flags/small/CLD_communist.tga",
+      "container": "TGA",
+      "width": 10,
+      "height": 7,
+      "pixel_format": "uncompressed 32-bit BGRA with 8-bit alpha",
+      "alpha_mode": "opaque (alpha 255)",
+      "origin": "bottom-left",
+      "image_type": 2,
+      "descriptor": "0x0",
+      "flag_variant": "ideology_suffix",
+      "ideology_suffix": "communist",
+      "bytes": 298,
+      "sha256": "59ffeea5fdc4217aaecb6647fdffb5dca0c050655e3feb919cdf690bc008761c",
+      "source_png": "source_art/claude_apla/native/09_flag_CLD_small_10x7.png",
+      "source_svg": "source_art/claude_apla/svg/09_flag_CLD_small_10x7.svg"
+    }
+  ],
+  "flag_lookup": {
+    "generic": [
+      "gfx/flags/CLD.tga",
+      "gfx/flags/medium/CLD.tga",
+      "gfx/flags/small/CLD.tga"
+    ],
+    "current_ideology_neutral": "history/countries/CLD - American Continuity Administration.txt has set_politics ruling_party = communist; TFR_ideologies.txt defines the top-level ideology key communist.",
+    "current_ideology_suffix": "communist",
+    "current_ideology": [
+      "gfx/flags/CLD_communist.tga",
+      "gfx/flags/medium/CLD_communist.tga",
+      "gfx/flags/small/CLD_communist.tga"
+    ],
+    "suffix_evidence": [
+      "TFR_ideologies.txt: top-level ideology key is communist (neo_socialism is one of its types).",
+      "Local TFR flags use <TAG>_communist.tga (48 root files vs 1 _communism.tga) in gfx/flags, medium and small.",
+      "Therefore the ideology-suffixed CLD flag is CLD_communist.tga, not CLD_communism.tga."
+    ]
+  },
+  "vanilla_reference": {
+    "metadata_used": {
+      "leader_portrait": {
+        "dims": "156x210",
+        "container": "DDS",
+        "header_flags": "0x81007",
+        "pixel_format": "BGRA32 A8R8G8B8",
+        "reference_file": "gfx/leaders/leader_unknown.dds"
+      },
+      "focus_icon": {
+        "dims": "102x90",
+        "container": "DDS",
+        "header_flags": "0x100f",
+        "pixel_format": "BGRA32 A8R8G8B8",
+        "reference_file": "gfx/interface/goals/focus_generic_industry_1.dds"
+      },
+      "core_circle_portrait": {
+        "dims": "124x124",
+        "container": "DDS",
+        "header_flags": "0x100f",
+        "mips_field": 1,
+        "pixel_format": "BGRA32 A8R8G8B8",
+        "reference_file": "gfx/interface/inner_circle/inner_circle_leader_adolf_hitler.dds"
+      },
+      "event_picture": {
+        "dims": "210x176",
+        "container": "DDS",
+        "header_flags": "0x81007",
+        "pixel_format": "BGRA32 A8R8G8B8",
+        "reference_file": "gfx/event_pictures/report_event_generic_read_write.dds"
+      },
+      "flag": {
+        "dims": "82x52 / 41x26 / 10x7",
+        "container": "TGA",
+        "image_type": 2,
+        "depth": 32,
+        "origin": "bottom-left",
+        "descriptor": "0x08 (root/medium), 0x00 (small)",
+        "reference_files": [
+          "gfx/flags/USA_communism.tga",
+          "gfx/flags/medium/USA_communism.tga",
+          "gfx/flags/small/USA_communism.tga"
+        ]
+      }
+    },
+    "vanilla_assets_copied": false,
+    "vanilla_assets_modified": false,
+    "vanilla_binding_records": {
+      "status": "recorded_in_binding",
+      "note": "No vanilla texture was copied or edited. Base-game/TFR GFX retained by reference (event pictures, generic ideas, decision/category icons, inlay background, focus shine overlay/effect) are recorded in approved_reuse with semantic role, source definition and real texture path. Original vanilla art assets that a later binding keeps by reference are to be recorded by that binding step."
+    }
+  },
+  "checks": {
+    "all_ok": true,
+    "dds": [
+      {
+        "path": "gfx/leaders/CLD/portrait_claude_apla_claude.dds",
+        "ok": true,
+        "exact_pixels_match_native_png": true,
+        "width": 156,
+        "height": 210,
+        "flags": "0x81007",
+        "pitch_or_linearsize": 131040,
+        "mips": 0
+      },
+      {
+        "path": "gfx/interface/claude_apla/claude_apla_circle_portrait.dds",
+        "ok": true,
+        "exact_pixels_match_native_png": true,
+        "width": 124,
+        "height": 124,
+        "flags": "0x100f",
+        "pitch_or_linearsize": 496,
+        "mips": 1
+      },
+      {
+        "path": "gfx/interface/claude_apla/focus_claude_apla_temporary_authority.dds",
+        "ok": true,
+        "exact_pixels_match_native_png": true,
+        "width": 102,
+        "height": 90,
+        "flags": "0x100f",
+        "pitch_or_linearsize": 408,
+        "mips": 0
+      },
+      {
+        "path": "gfx/interface/claude_apla/focus_claude_apla_human_review.dds",
+        "ok": true,
+        "exact_pixels_match_native_png": true,
+        "width": 102,
+        "height": 90,
+        "flags": "0x100f",
+        "pitch_or_linearsize": 408,
+        "mips": 0
+      },
+      {
+        "path": "gfx/interface/claude_apla/focus_claude_apla_continuity_protocol.dds",
+        "ok": true,
+        "exact_pixels_match_native_png": true,
+        "width": 102,
+        "height": 90,
+        "flags": "0x100f",
+        "pitch_or_linearsize": 408,
+        "mips": 0
+      },
+      {
+        "path": "gfx/event_pictures/claude_apla/event_claude_apla_rescue_dispatch_room.dds",
+        "ok": true,
+        "exact_pixels_match_native_png": true,
+        "width": 210,
+        "height": 176,
+        "flags": "0x81007",
+        "pitch_or_linearsize": 147840,
+        "mips": 0
+      },
+      {
+        "path": "gfx/event_pictures/claude_apla/event_claude_apla_unmanned_inauguration.dds",
+        "ok": true,
+        "exact_pixels_match_native_png": true,
+        "width": 210,
+        "height": 176,
+        "flags": "0x81007",
+        "pitch_or_linearsize": 147840,
+        "mips": 0
+      }
+    ],
+    "tga": [
+      {
+        "path": "gfx/flags/CLD.tga",
+        "ok": true,
+        "width": 82,
+        "height": 52,
+        "image_type": 2,
+        "depth": 32,
+        "descriptor": "0x8",
+        "origin": "bottom-left",
+        "exact_pixels_match_native_png": true
+      },
+      {
+        "path": "gfx/flags/medium/CLD.tga",
+        "ok": true,
+        "width": 41,
+        "height": 26,
+        "image_type": 2,
+        "depth": 32,
+        "descriptor": "0x8",
+        "origin": "bottom-left",
+        "exact_pixels_match_native_png": true
+      },
+      {
+        "path": "gfx/flags/small/CLD.tga",
+        "ok": true,
+        "width": 10,
+        "height": 7,
+        "image_type": 2,
+        "depth": 32,
+        "descriptor": "0x0",
+        "origin": "bottom-left",
+        "exact_pixels_match_native_png": true
+      },
+      {
+        "path": "gfx/flags/CLD_communist.tga",
+        "ok": true,
+        "width": 82,
+        "height": 52,
+        "image_type": 2,
+        "depth": 32,
+        "descriptor": "0x8",
+        "origin": "bottom-left",
+        "exact_pixels_match_native_png": true
+      },
+      {
+        "path": "gfx/flags/medium/CLD_communist.tga",
+        "ok": true,
+        "width": 41,
+        "height": 26,
+        "image_type": 2,
+        "depth": 32,
+        "descriptor": "0x8",
+        "origin": "bottom-left",
+        "exact_pixels_match_native_png": true
+      },
+      {
+        "path": "gfx/flags/small/CLD_communist.tga",
+        "ok": true,
+        "width": 10,
+        "height": 7,
+        "image_type": 2,
+        "depth": 32,
+        "descriptor": "0x0",
+        "origin": "bottom-left",
+        "exact_pixels_match_native_png": true
+      }
+    ],
+    "png": [
+      {
+        "path": "source_art/claude_apla/native/01_leader_portrait_156x210.png",
+        "width": 156,
+        "height": 210,
+        "mode": "RGB"
+      },
+      {
+        "path": "source_art/claude_apla/native/02_core_circle_124x124.png",
+        "width": 124,
+        "height": 124,
+        "mode": "RGBA"
+      },
+      {
+        "path": "source_art/claude_apla/native/03_focus_temporary_authority_102x90.png",
+        "width": 102,
+        "height": 90,
+        "mode": "RGBA"
+      },
+      {
+        "path": "source_art/claude_apla/native/04_focus_human_review_102x90.png",
+        "width": 102,
+        "height": 90,
+        "mode": "RGBA"
+      },
+      {
+        "path": "source_art/claude_apla/native/05_focus_continuity_protocol_102x90.png",
+        "width": 102,
+        "height": 90,
+        "mode": "RGBA"
+      },
+      {
+        "path": "source_art/claude_apla/native/06_event_rescue_dispatch_room_210x176.png",
+        "width": 210,
+        "height": 176,
+        "mode": "RGB"
+      },
+      {
+        "path": "source_art/claude_apla/native/07_event_unmanned_inauguration_210x176.png",
+        "width": 210,
+        "height": 176,
+        "mode": "RGB"
+      },
+      {
+        "path": "source_art/claude_apla/native/08_flag_CLD_82x52.png",
+        "width": 82,
+        "height": 52,
+        "mode": "RGB"
+      },
+      {
+        "path": "source_art/claude_apla/native/08_flag_CLD_41x26.png",
+        "width": 41,
+        "height": 26,
+        "mode": "RGB"
+      },
+      {
+        "path": "source_art/claude_apla/native/09_flag_CLD_small_10x7.png",
+        "width": 10,
+        "height": 7,
+        "mode": "RGB"
+      }
+    ],
+    "focus_alpha": {
+      "focus_authority": {
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "transparent_pixel_ratio": 0.7049,
+        "alpha_bbox": [
+          7,
+          2,
+          99,
+          85
+        ],
+        "ok": true
+      },
+      "focus_review": {
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "transparent_pixel_ratio": 0.4609,
+        "alpha_bbox": [
+          7,
+          3,
+          101,
+          83
+        ],
+        "ok": true
+      },
+      "focus_continuity": {
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "transparent_pixel_ratio": 0.6882,
+        "alpha_bbox": [
+          12,
+          4,
+          90,
+          80
+        ],
+        "ok": true
+      }
+    },
+    "circle_alpha": {
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "center_alpha": 255,
+      "alpha_bbox": [
+        1,
+        1,
+        123,
+        123
+      ]
+    },
+    "xml": "all written SVGs parsed with ElementTree"
+  },
+  "not_modified": [
+    "gameplay logic: common/scripted_effects, scripted_triggers, decisions, ideas, countries, country_tags, dynamic_modifiers, on_actions, scripted_localisation",
+    "event triggers/options/effects/immediate blocks and ids; focus ids/prerequisites/costs/available/completion_reward",
+    "character role/ideology/leader-promotion mechanics and name localisation; history/countries",
+    "localisation/**/*.yml (including BOM/encoding)",
+    "TASK_PLAN.md, tools/* (including validators), docs/* other than ART_MANIFEST.json",
+    "the original art-draft folder"
+  ],
+  "pending_binding": [],
+  "build": {
+    "script": "source_art/claude_apla/build_art.py",
+    "svg_dir": "source_art/claude_apla/svg",
+    "native_png_dir": "source_art/claude_apla/native",
+    "rendering": "SVG rendered by local headless Chrome/Edge at 4x-20x then Lanczos-downsampled with Pillow; alpha images downsampled in premultiplied RGBa.",
+    "expected_reproducible": true,
+    "binding_metadata_note": "build_art.py now preserves existing binding fields when it rewrites docs/ART_MANIFEST.json; run the binding edit again only if art bindings change."
+  },
+  "binding": {
+    "applied": true,
+    "static_only": true,
+    "gfx_definition_file": "interface/claude_apla_art.gfx",
+    "custom_gfx_sprites": {
+      "GFX_claude_apla_leader_portrait": "gfx/leaders/CLD/portrait_claude_apla_claude.dds",
+      "GFX_claude_apla_circle_portrait": "gfx/interface/claude_apla/claude_apla_circle_portrait.dds",
+      "GFX_claude_apla_focus_temporary_authority": "gfx/interface/claude_apla/focus_claude_apla_temporary_authority.dds",
+      "GFX_claude_apla_focus_human_review": "gfx/interface/claude_apla/focus_claude_apla_human_review.dds",
+      "GFX_claude_apla_focus_continuity_protocol": "gfx/interface/claude_apla/focus_claude_apla_continuity_protocol.dds",
+      "GFX_claude_apla_focus_temporary_authority_shine": "gfx/interface/claude_apla/focus_claude_apla_temporary_authority.dds",
+      "GFX_claude_apla_focus_human_review_shine": "gfx/interface/claude_apla/focus_claude_apla_human_review.dds",
+      "GFX_claude_apla_focus_continuity_protocol_shine": "gfx/interface/claude_apla/focus_claude_apla_continuity_protocol.dds",
+      "GFX_claude_apla_event_rescue_dispatch_room": "gfx/event_pictures/claude_apla/event_claude_apla_rescue_dispatch_room.dds",
+      "GFX_claude_apla_event_unmanned_inauguration": "gfx/event_pictures/claude_apla/event_claude_apla_unmanned_inauguration.dds"
+    },
+    "custom_gfx_sprite_count": 10,
+    "character_portrait": {
+      "character": "claude_apla_claude",
+      "file": "common/characters/claude_apla_cld_characters.txt",
+      "path": "portraits.civilian.large",
+      "value": "GFX_claude_apla_leader_portrait",
+      "texture": "gfx/leaders/CLD/portrait_claude_apla_claude.dds",
+      "notes": "Only a portraits block was added. No role, ideology, leader-promotion or name-key mechanics were changed; the country-leader role is still added by the existing takeover scripted effect."
+    },
+    "core_circle_inlay": {
+      "gui_file": "interface/claude_apla_circle_scripted_gui.gui",
+      "inlay_file": "common/focus_inlay_windows/claude_apla_circle_inlay.txt",
+      "widget": "claude_avatar",
+      "value": "GFX_claude_apla_circle_portrait",
+      "texture": "gfx/interface/claude_apla/claude_apla_circle_portrait.dds",
+      "control_names_positions_conditions_unchanged": true,
+      "notes": "Only the avatar spriteType GFX and scripted_images key were replaced (plus two comments). The generic window background GFX_tiled_plain_bg is unchanged and listed in approved_reuse."
+    },
+    "focus_icon_bindings": [
+      {
+        "focus": "claude_apla_hold_representative_council",
+        "bucket": "review",
+        "meaning": "representative-council meeting / deliberation",
+        "icon": "GFX_claude_apla_focus_human_review",
+        "previous_icon": "GFX_focus_generic_self_management",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_publish_ration_ledger",
+        "bucket": "review",
+        "meaning": "public ration ledger / records",
+        "icon": "GFX_claude_apla_focus_human_review",
+        "previous_icon": "GFX_focus_generic_supply_line",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_approve_compute_budget",
+        "bucket": "protocol",
+        "meaning": "wartime compute budget approval",
+        "icon": "GFX_claude_apla_focus_continuity_protocol",
+        "previous_icon": "GFX_focus_generic_industry_2",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_set_military_oath",
+        "bucket": "authority",
+        "meaning": "army oath of allegiance",
+        "icon": "GFX_claude_apla_focus_temporary_authority",
+        "previous_icon": "GFX_focus_generic_army_doctrines_2",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_establish_human_review",
+        "bucket": "review",
+        "meaning": "human-review institution",
+        "icon": "GFX_claude_apla_focus_human_review",
+        "previous_icon": "GFX_focus_generic_socialist_science",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_postwar_authorization_terms",
+        "bucket": "authority",
+        "meaning": "postwar authorization / renewal terms",
+        "icon": "GFX_claude_apla_focus_temporary_authority",
+        "previous_icon": "GFX_focus_generic_treaty",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_cc_continuity_institution",
+        "bucket": "protocol",
+        "meaning": "continuity institution",
+        "icon": "GFX_claude_apla_focus_continuity_protocol",
+        "previous_icon": "GFX_focus_generic_diplomatic_treaty",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_cc_integrate_dispatch_records",
+        "bucket": "protocol",
+        "meaning": "dispatch-record integration",
+        "icon": "GFX_claude_apla_focus_continuity_protocol",
+        "previous_icon": "GFX_focus_generic_reinforcing_the_supply_network",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_cc_propose_compute_budget",
+        "bucket": "protocol",
+        "meaning": "wartime compute budget proposal",
+        "icon": "GFX_claude_apla_focus_continuity_protocol",
+        "previous_icon": "GFX_focus_generic_industry_3",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_cc_northern_risk_assessment",
+        "bucket": "review",
+        "meaning": "northern risk assessment",
+        "icon": "GFX_claude_apla_focus_human_review",
+        "previous_icon": "GFX_focus_generic_home_defense",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_cc_unify_execution_standards",
+        "bucket": "protocol",
+        "meaning": "unified execution standards / protocol",
+        "icon": "GFX_claude_apla_focus_continuity_protocol",
+        "previous_icon": "GFX_focus_generic_combined_arms",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_cc_renew_authorization_request",
+        "bucket": "authority",
+        "meaning": "renewal of authorization",
+        "icon": "GFX_claude_apla_focus_temporary_authority",
+        "previous_icon": "GFX_focus_generic_concessions",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      }
+    ],
+    "focus_icon_counts": {
+      "review": 4,
+      "protocol": 5,
+      "authority": 3,
+      "total": 12
+    },
+    "event_picture_bindings": [
+      {
+        "event": "claude_apla.1",
+        "file": "events/claude_apla_events.txt",
+        "picture": "GFX_claude_apla_event_rescue_dispatch_room",
+        "previous": "GFX_report_event_generic_read_write",
+        "changed": true,
+        "reason": "Phase 1 opening rescue/dispatch scene uses the original rescue dispatch room picture."
+      },
+      {
+        "event": "claude_apla.2",
+        "file": "events/claude_apla_events.txt",
+        "picture": "GFX_claude_apla_event_rescue_dispatch_room",
+        "previous": "GFX_report_event_generic_read_write",
+        "changed": true,
+        "reason": "Phase 1 expansion report uses the rescue dispatch room picture."
+      },
+      {
+        "event": "claude_apla.3",
+        "file": "events/claude_apla_events.txt",
+        "picture": "GFX_report_event_generic_parliament",
+        "previous": "GFX_report_event_generic_parliament",
+        "changed": false,
+        "reason": "Speaker/consultation with the representative assembly, not an inauguration; approved vanilla reuse retained."
+      },
+      {
+        "event": "claude_apla_takeover.1",
+        "file": "events/claude_apla_takeover_events.txt",
+        "picture": "GFX_report_event_generic_parliament",
+        "previous": "GFX_report_event_generic_parliament",
+        "changed": false,
+        "reason": "Takeover re-vote / parliamentary confirmation; approved vanilla reuse retained."
+      },
+      {
+        "event": "claude_apla_takeover.2",
+        "file": "events/claude_apla_takeover_events.txt",
+        "picture": "GFX_claude_apla_event_unmanned_inauguration",
+        "previous": "GFX_report_event_generic_sign_treaty2",
+        "changed": true,
+        "reason": "Signatory: Claude / takeover inauguration uses the empty-podium picture."
+      },
+      {
+        "event": "claude_apla_north.1",
+        "file": "events/claude_apla_north_events.txt",
+        "picture": "GFX_Generic_Cascadia",
+        "previous": "GFX_Generic_Cascadia",
+        "changed": false,
+        "reason": "North keeps TFR Cascadia map picture."
+      },
+      {
+        "event": "claude_apla_north.3",
+        "file": "events/claude_apla_north_events.txt",
+        "picture": "GFX_report_event_generic_read_write",
+        "previous": "GFX_report_event_generic_read_write",
+        "changed": false,
+        "reason": "North narrative report; approved vanilla reuse retained."
+      },
+      {
+        "event": "claude_apla_north.4",
+        "file": "events/claude_apla_north_events.txt",
+        "picture": "GFX_Generic_Cascadia",
+        "previous": "GFX_Generic_Cascadia",
+        "changed": false,
+        "reason": "North keeps TFR Cascadia map picture."
+      },
+      {
+        "event": "claude_apla_north.5",
+        "file": "events/claude_apla_north_events.txt",
+        "picture": "GFX_report_event_generic_read_write",
+        "previous": "GFX_report_event_generic_read_write",
+        "changed": false,
+        "reason": "North setback report; approved vanilla reuse retained."
+      },
+      {
+        "event": "claude_apla_circle.10",
+        "file": "events/claude_apla_circle_events.txt",
+        "picture": "GFX_report_event_generic_conference",
+        "previous": "GFX_report_event_generic_conference",
+        "changed": false,
+        "reason": "Claude's northern-risk proposal is a conference/consultation, not a war declaration; approved vanilla reuse retained."
+      },
+      {
+        "event": "claude_apla_circle.11",
+        "file": "events/claude_apla_circle_events.txt",
+        "picture": "GFX_report_event_generic_parliament",
+        "previous": "GFX_report_event_generic_parliament",
+        "changed": false,
+        "reason": "Human-review refusal/changed-execution outcome; parliamentary picture fits the deliberation; approved vanilla reuse retained."
+      },
+      {
+        "event": "claude_apla_circle.12",
+        "file": "events/claude_apla_circle_events.txt",
+        "picture": "GFX_report_event_generic_factory",
+        "previous": "GFX_report_event_generic_factory",
+        "changed": false,
+        "reason": "Emergency/no-review execution standards; factory picture fits rapid production; approved vanilla reuse retained."
+      }
+    ],
+    "event_picture_changes": {
+      "changed_to_original_art": [
+        "claude_apla.1 -> GFX_claude_apla_event_rescue_dispatch_room",
+        "claude_apla.2 -> GFX_claude_apla_event_rescue_dispatch_room",
+        "claude_apla_takeover.2 -> GFX_claude_apla_event_unmanned_inauguration"
+      ],
+      "kept_as_approved_reuse": [
+        "claude_apla.3",
+        "claude_apla_takeover.1",
+        "claude_apla_north.1",
+        "claude_apla_north.3",
+        "claude_apla_north.4",
+        "claude_apla_north.5",
+        "claude_apla_circle.10",
+        "claude_apla_circle.11",
+        "claude_apla_circle.12"
+      ]
+    },
+    "gfx_replaced_placeholders": [
+      "GFX_leader_unknown -> GFX_claude_apla_circle_portrait in inlay/GUI; GFX_claude_apla_leader_portrait in character",
+      "12 focus icon fields moved off GFX_focus_generic_* to the three GFX_claude_apla_focus_* icons",
+      "phase1 claude_apla.1/2 pictures moved off GFX_report_event_generic_read_write",
+      "takeover.2 picture moved off GFX_report_event_generic_sign_treaty2"
+    ],
+    "files_created": [
+      "interface/claude_apla_art.gfx"
+    ],
+    "files_edited": [
+      {
+        "path": "interface/claude_apla_circle_scripted_gui.gui",
+        "fields": [
+          "iconType claude_avatar spriteType",
+          "comments"
+        ]
+      },
+      {
+        "path": "common/focus_inlay_windows/claude_apla_circle_inlay.txt",
+        "fields": [
+          "scripted_images.claude_avatar GFX",
+          "comment"
+        ]
+      },
+      {
+        "path": "common/characters/claude_apla_cld_characters.txt",
+        "fields": [
+          "portraits.civilian.large"
+        ]
+      },
+      {
+        "path": "common/national_focus/claude_apla_cld_focus.txt",
+        "fields": [
+          "icon fields of the 12 focuses only"
+        ]
+      },
+      {
+        "path": "events/claude_apla_events.txt",
+        "fields": [
+          "picture of claude_apla.1 and claude_apla.2 only"
+        ]
+      },
+      {
+        "path": "events/claude_apla_takeover_events.txt",
+        "fields": [
+          "picture of claude_apla_takeover.2 only"
+        ]
+      },
+      {
+        "path": "docs/ART_MANIFEST.json",
+        "fields": [
+          "binding metadata, approved_reuse, checks, pending state"
+        ]
+      },
+      {
+        "path": "source_art/claude_apla/build_art.py",
+        "fields": [
+          "preserve existing binding metadata when manifest is rewritten"
+        ]
+      }
+    ],
+    "not_modified_in_binding": [
+      "all .yml localisation files (including BOM bytes)",
+      "common/scripted_effects, scripted_triggers, decisions, ideas, countries, country_tags, dynamic_modifiers, on_actions, scripted_localisation",
+      "event triggers, options, effects, immediate blocks and ids (only three picture fields changed)",
+      "focus ids, prerequisites, costs, available blocks and completion_reward (only icon fields changed)",
+      "character role, ideology (neo_socialism), leader-promotion mechanics and name localisation",
+      "history/countries, TASK_PLAN.md, tools/* (including all validators)",
+      "docs/* other than ART_MANIFEST.json",
+      "the original art-draft folder"
+    ]
+  },
+  "approved_reuse_proof_policy": "Each approved_reuse entry declares definition_root and texture_root (TFR or BASE). The validator resolves the .gfx only inside definition_root, verifies that GFX maps to the listed texture there, and resolves the texture only inside texture_root. TFR GFX definitions may legitimately reference Base textures (the four generic event pictures); this is recorded as definition_root TFR / texture_root BASE.",
+  "approved_reuse": [
+    {
+      "id": "event_parliament",
+      "gfx": "GFX_report_event_generic_parliament",
+      "semantic_role": "Deliberative/parliamentary event picture (consultation, re-vote, review outcome)",
+      "source_definition": "interface/eventpictures.gfx",
+      "definition_root": "TFR",
+      "texture_root": "BASE",
+      "texture": "gfx/event_pictures/report_event_generic_parliament.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "events/claude_apla_circle_events.txt:263",
+        "events/claude_apla_events.txt:183",
+        "events/claude_apla_takeover_events.txt:11"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept for claude_apla.3 (speaker/consultation, not an inauguration), takeover.1 (re-vote) and circle.11 (review/refusal outcome)."
+    },
+    {
+      "id": "event_read_write",
+      "gfx": "GFX_report_event_generic_read_write",
+      "semantic_role": "Written-report / narrative-record event picture",
+      "source_definition": "interface/eventpictures.gfx",
+      "definition_root": "TFR",
+      "texture_root": "BASE",
+      "texture": "gfx/event_pictures/report_event_generic_read_write.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "events/claude_apla_north_events.txt:277",
+        "events/claude_apla_north_events.txt:350"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept for North narrative/report events (North.3, North.5). Removed from Phase 1 events 1/2 because they now use original rescue dispatch art."
+    },
+    {
+      "id": "event_conference",
+      "gfx": "GFX_report_event_generic_conference",
+      "semantic_role": "Conference / internal consultation event picture",
+      "source_definition": "interface/eventpictures.gfx",
+      "definition_root": "TFR",
+      "texture_root": "BASE",
+      "texture": "gfx/event_pictures/report_event_generic_conference.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "events/claude_apla_circle_events.txt:236"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept for circle.10 (Claude's northern-risk proposal; no automatic war)."
+    },
+    {
+      "id": "event_factory",
+      "gfx": "GFX_report_event_generic_factory",
+      "semantic_role": "Factory / emergency production event picture",
+      "source_definition": "interface/eventpictures.gfx",
+      "definition_root": "TFR",
+      "texture_root": "BASE",
+      "texture": "gfx/event_pictures/report_event_generic_factory.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "events/claude_apla_circle_events.txt:288"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept for circle.12 (emergency execution standards without human review)."
+    },
+    {
+      "id": "event_cascadia",
+      "gfx": "GFX_Generic_Cascadia",
+      "semantic_role": "TFR Cascadia map/region picture for North operations",
+      "source_definition": "interface/TFR_event_pictures.gfx",
+      "definition_root": "TFR",
+      "texture_root": "TFR",
+      "texture": "gfx/event_pictures/Generic_Cascadia.png",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "events/claude_apla_north_events.txt:13",
+        "events/claude_apla_north_events.txt:305"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept for North.1 and North.4; North retains GFX_Generic_Cascadia as instructed."
+    },
+    {
+      "id": "inlay_background",
+      "gfx": "GFX_tiled_plain_bg",
+      "semantic_role": "Core-circle inlay window background tile",
+      "source_definition": "interface/countrytechtreeview.gfx",
+      "definition_root": "TFR",
+      "texture_root": "TFR",
+      "texture": "gfx/interface/tiles/tiled_plain_bg.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "interface/claude_apla_circle_scripted_gui.gui:17"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept as the existing generic base-game background in the core-circle GUI."
+    },
+    {
+      "id": "idea_production_bonus",
+      "gfx": "GFX_idea_generic_production_bonus",
+      "semantic_role": "Generic production-bonus idea icon",
+      "source_definition": "interface/ideas.gfx",
+      "definition_root": "BASE",
+      "texture_root": "BASE",
+      "texture": "gfx/interface/ideas/generic_production_bonus.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "common/ideas/claude_apla_circle_ideas.txt:9",
+        "common/ideas/claude_apla_circle_ideas.txt:25",
+        "common/ideas/claude_apla_circle_ideas.txt:70",
+        "common/ideas/claude_apla_circle_ideas.txt:79",
+        "common/ideas/claude_apla_circle_ideas.txt:105",
+        "common/ideas/claude_apla_circle_ideas.txt:114",
+        "common/ideas/claude_apla_ideas.txt:24",
+        "common/ideas/claude_apla_ideas.txt:51",
+        "common/ideas/claude_apla_north_ideas.txt:18"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept as the existing generic idea icon; no vanilla texture copied."
+    },
+    {
+      "id": "idea_supply_lines",
+      "gfx": "GFX_idea_generic_supply_lines",
+      "semantic_role": "Generic supply-lines/logistics idea icon",
+      "source_definition": "interface/ideas.gfx",
+      "definition_root": "BASE",
+      "texture_root": "BASE",
+      "texture": "gfx/interface/ideas/idea_generic_supply_lines.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "common/ideas/claude_apla_circle_ideas.txt:17",
+        "common/ideas/claude_apla_circle_ideas.txt:52",
+        "common/ideas/claude_apla_ideas.txt:6",
+        "common/ideas/claude_apla_ideas.txt:42"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept as the existing generic idea icon; no vanilla texture copied."
+    },
+    {
+      "id": "idea_supply_depot",
+      "gfx": "GFX_idea_generic_supply_depot",
+      "semantic_role": "Generic supply-depot idea icon",
+      "source_definition": "interface/ideas.gfx",
+      "definition_root": "BASE",
+      "texture_root": "BASE",
+      "texture": "gfx/interface/ideas/idea_generic_supply_depot.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "common/ideas/claude_apla_circle_ideas.txt:34",
+        "common/ideas/claude_apla_circle_ideas.txt:42",
+        "common/ideas/claude_apla_circle_ideas.txt:87",
+        "common/ideas/claude_apla_ideas.txt:33"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept as the existing generic idea icon; no vanilla texture copied."
+    },
+    {
+      "id": "idea_logistics",
+      "gfx": "GFX_idea_generic_logistics",
+      "semantic_role": "Generic logistics idea icon",
+      "source_definition": "interface/ideas.gfx",
+      "definition_root": "BASE",
+      "texture_root": "BASE",
+      "texture": "gfx/interface/ideas/idea_generic_logistics.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "common/ideas/claude_apla_circle_ideas.txt:61",
+        "common/ideas/claude_apla_circle_ideas.txt:96",
+        "common/ideas/claude_apla_ideas.txt:15"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept as the existing generic idea icon; no vanilla texture copied."
+    },
+    {
+      "id": "idea_political_support",
+      "gfx": "GFX_idea_generic_political_support",
+      "semantic_role": "Generic political-support idea icon",
+      "source_definition": "interface/ideas.gfx",
+      "definition_root": "BASE",
+      "texture_root": "BASE",
+      "texture": "gfx/interface/ideas/idea_generic_political_support.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "common/ideas/claude_apla_north_ideas.txt:7"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept as the existing generic idea icon; no vanilla texture copied."
+    },
+    {
+      "id": "decision_generic",
+      "gfx": "GFX_decision_generic_decision",
+      "semantic_role": "Generic decision icon",
+      "source_definition": "interface/decisions.gfx",
+      "definition_root": "BASE",
+      "texture_root": "BASE",
+      "texture": "gfx/interface/decisions/decision_generic_decision.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "common/decisions/claude_apla_decisions.txt:6",
+        "common/decisions/claude_apla_decisions.txt:52",
+        "common/decisions/claude_apla_decisions.txt:98",
+        "common/decisions/claude_apla_decisions.txt:139",
+        "common/decisions/claude_apla_north_decisions.txt:6",
+        "common/decisions/claude_apla_north_decisions.txt:55",
+        "common/decisions/claude_apla_takeover_decisions.txt:6",
+        "common/decisions/claude_apla_takeover_decisions.txt:44"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept as the existing generic decision icon; no vanilla texture copied."
+    },
+    {
+      "id": "category_political_discourse",
+      "gfx": "GFX_decision_generic_political_discourse",
+      "semantic_role": "Decision-category icon (political discourse)",
+      "source_definition": "interface/TFR_interface_decisions.gfx",
+      "definition_root": "TFR",
+      "texture_root": "TFR",
+      "texture": "gfx/interface/decisions/generic/generic_political_discourse.png",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "common/decisions/categories/claude_apla_decision_categories.txt:3",
+        "common/decisions/categories/claude_apla_north_decision_categories.txt:3",
+        "common/decisions/categories/claude_apla_takeover_decision_categories.txt:5"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Kept as the existing generic decision-category icon. TFR texture present; base fallback would be gfx/interface/decisions/decision_generic_political_discourse.dds."
+    },
+    {
+      "id": "focus_shine_support",
+      "gfx": null,
+      "semantic_role": "Base-game focus-icon shine animation overlay and base-game effectFile path, referenced by our three _shine sprites",
+      "source_definition": "interface/goals_shine.gfx",
+      "definition_root": "BASE",
+      "texture_root": "BASE",
+      "texture": "gfx/interface/goals/shine_overlay.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "effect_file": "gfx/FX/buttonstate.lua",
+      "used_in": [
+        "interface/claude_apla_art.gfx:37",
+        "interface/claude_apla_art.gfx:40",
+        "interface/claude_apla_art.gfx:52",
+        "interface/claude_apla_art.gfx:68",
+        "interface/claude_apla_art.gfx:71",
+        "interface/claude_apla_art.gfx:83",
+        "interface/claude_apla_art.gfx:99",
+        "interface/claude_apla_art.gfx:102",
+        "interface/claude_apla_art.gfx:114"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "The base-game overlay texture exists. gfx/FX/buttonstate.lua is the exact effectFile path used by base-game goals_shine.gfx (and by TFR .gfx files), but it is not present as a loose file in this install (only buttonstate.shader/.fxh); the generated _shine sprites follow the vanilla example exactly and rely on base-game effect handling. No alternative shader was invented. In-engine rendering of the shine animation remains unverified."
+    }
+  ],
+  "pending_verification": [
+    "In-game visual verification of the bound 156x210 leader portrait, 124x124 core-circle portrait, 3 focus icons + their _shine sprites, 2 event pictures and the flag lookup (static checks cannot prove rendering).",
+    "Engine rendering of the focus _shine animation using the base-game shine_overlay.dds / buttonstate.lua effectFile path.",
+    "Layout fit of the 124x124 circle portrait in the existing claude_avatar control (position/size unchanged; in-game GUI not visually tested).",
+    "Compatibility of local HOI4 1.20.2.1 with TFR 1.0.9.1c declarations; TFR itself declares supported_version 1.19.*, so this is a real declared mismatch and is not tested with a fresh save.",
+    "Owner-owned core-circle validator still asserts the old GFX_leader_unknown placeholder (reported, not edited)."
+  ],
+  "binding_checks": {
+    "own_art_path_format": {
+      "result": "PASS",
+      "custom_gfx_sprites": 10,
+      "custom_texture_paths_existing": "10/10",
+      "focus_shine_sprites": "3/3",
+      "focus_icon_fields_custom": "12/12",
+      "unresolved_gfx_tokens_in_mod": 0,
+      "texture_header_checks": "unchanged; manifest checks.all_ok=true (13 textures: 7 DDS + 6 TGA)",
+      "svgs": "9 editable masters; native PNGs unchanged"
+    },
+    "global_integration": {
+      "command": "python tools\\validate_integration.py --project .",
+      "exit_code": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "errors": 0,
+      "warnings": 1,
+      "pending": 0,
+      "warning": "PLACEHOLDER_ART: 12 generic placeholder GFX references remain. All 12 are approved semantic reuse recorded in approved_reuse; they are not incomplete original art.",
+      "engine_verified": false
+    },
+    "scope_validators": {
+      "tools/validate_takeover.ps1": {
+        "exit_code": 0,
+        "result": "PASS (takeover static checks only; no engine/runtime verification)"
+      },
+      "tools/validate_phase1.ps1": {
+        "exit_code": 0,
+        "result": "STATIC VALIDATION PASSED (Phase 1 only; not an engine runtime test)"
+      },
+      "tools/validate_core_circle.mjs": {
+        "exit_code": 1,
+        "pass": 393,
+        "fail": 2,
+        "warn": 0,
+        "failures": [
+          "inlay scripted image selects existing generic placeholder",
+          "GUI avatar default sprite exists"
+        ],
+        "disposition": "Author-owned validator still hard-codes the old GFX_leader_unknown placeholder expectation. Its GFX-exists checks for GFX_claude_apla_circle_portrait PASS, and our own path checks pass. Not edited, per instruction; owner should update the validator expectation."
+      }
+    },
+    "binding_edit_hygiene": "Targeted edits only; no yml/BOM touched; all edited files remain BOM-free LF; no gameplay control flow was changed.",
+    "engine_verified": false
+  },
+  "manifest_updated_utc": "2026-12-22T04:37:21Z"
+}

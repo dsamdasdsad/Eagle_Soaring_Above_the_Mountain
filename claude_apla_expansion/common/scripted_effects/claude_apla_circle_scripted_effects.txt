@@ -1,0 +1,163 @@
+# Claude: Temporary Authority - core circle effects.
+# Single entry point for the takeover: claude_apla_start_core_circle_effect.
+# The chains are driven only by engine-queued country events; there is no
+# on_load re-scheduling anywhere in this mod.
+#
+# HOI4 scripted effects take no parameters, so each of the six Claude focuses
+# has its own small start effect below. They all follow the same guarded path
+# and are only called from events/claude_apla_circle_events.txt.
+#
+# Durations (days) MUST mirror the focus cost weeks in the focus tree:
+#   14 days == 2 weeks, 21 days == 3 weeks, 28 days == 4 weeks.
+# Adjust these @days constants together with the @weeks constants in
+# common/national_focus/claude_apla_cld_focus.txt. The timed flag (UI countdown)
+# and the queued completion event share the same constant.
+#
+# State (kept in sync by events/claude_apla_circle_events.txt):
+#   claude_apla_circle_running_flag : a Claude focus is being worked on / queued
+#   claude_apla_circle_active_flag  : timed flag, days == current focus duration
+#   claude_apla_circle_step_var     : 1..6 = which Claude focus is current
+#   claude_apla_circle_finished_flag: all six Claude focuses completed
+#   claude_apla_circle_paused_flag  : chain stopped safely (nothing to pick / no shine)
+
+@claude_apla_circle_days_14 = 14
+@claude_apla_circle_days_21 = 21
+@claude_apla_circle_days_28 = 28
+
+# --- six start helpers (parameters are fixed per focus) ---------------------
+
+claude_apla_circle_start_continuity_effect = {
+	activate_shine_on_focus = claude_apla_cc_continuity_institution
+	set_country_flag = {
+		flag = claude_apla_circle_active_flag
+		days = @claude_apla_circle_days_14
+		value = 1
+	}
+	set_variable = {
+		var = claude_apla_circle_step_var
+		value = 1
+	}
+	set_country_flag = claude_apla_circle_running_flag
+	country_event = {
+		id = claude_apla_circle.2
+		days = @claude_apla_circle_days_14
+	}
+}
+
+claude_apla_circle_start_dispatch_effect = {
+	activate_shine_on_focus = claude_apla_cc_integrate_dispatch_records
+	set_country_flag = {
+		flag = claude_apla_circle_active_flag
+		days = @claude_apla_circle_days_21
+		value = 1
+	}
+	set_variable = {
+		var = claude_apla_circle_step_var
+		value = 2
+	}
+	set_country_flag = claude_apla_circle_running_flag
+	country_event = {
+		id = claude_apla_circle.2
+		days = @claude_apla_circle_days_21
+	}
+}
+
+claude_apla_circle_start_budget_effect = {
+	activate_shine_on_focus = claude_apla_cc_propose_compute_budget
+	set_country_flag = {
+		flag = claude_apla_circle_active_flag
+		days = @claude_apla_circle_days_21
+		value = 1
+	}
+	set_variable = {
+		var = claude_apla_circle_step_var
+		value = 3
+	}
+	set_country_flag = claude_apla_circle_running_flag
+	country_event = {
+		id = claude_apla_circle.2
+		days = @claude_apla_circle_days_21
+	}
+}
+
+claude_apla_circle_start_north_effect = {
+	activate_shine_on_focus = claude_apla_cc_northern_risk_assessment
+	set_country_flag = {
+		flag = claude_apla_circle_active_flag
+		days = @claude_apla_circle_days_21
+		value = 1
+	}
+	set_variable = {
+		var = claude_apla_circle_step_var
+		value = 4
+	}
+	set_country_flag = claude_apla_circle_running_flag
+	country_event = {
+		id = claude_apla_circle.2
+		days = @claude_apla_circle_days_21
+	}
+}
+
+claude_apla_circle_start_execution_effect = {
+	activate_shine_on_focus = claude_apla_cc_unify_execution_standards
+	set_country_flag = {
+		flag = claude_apla_circle_active_flag
+		days = @claude_apla_circle_days_28
+		value = 1
+	}
+	set_variable = {
+		var = claude_apla_circle_step_var
+		value = 5
+	}
+	set_country_flag = claude_apla_circle_running_flag
+	country_event = {
+		id = claude_apla_circle.2
+		days = @claude_apla_circle_days_28
+	}
+}
+
+claude_apla_circle_start_renewal_effect = {
+	activate_shine_on_focus = claude_apla_cc_renew_authorization_request
+	set_country_flag = {
+		flag = claude_apla_circle_active_flag
+		days = @claude_apla_circle_days_14
+		value = 1
+	}
+	set_variable = {
+		var = claude_apla_circle_step_var
+		value = 6
+	}
+	set_country_flag = claude_apla_circle_running_flag
+	country_event = {
+		id = claude_apla_circle.2
+		days = @claude_apla_circle_days_14
+	}
+}
+
+# The one and only way the core circle starts. Called by the takeover event
+# after it has set claude_apla_takeover_complete_flag.
+claude_apla_start_core_circle_effect = {
+	if = {
+		limit = {
+			tag = CLD
+			has_country_flag = claude_apla_takeover_complete_flag
+			NOT = { has_country_flag = claude_apla_circle_running_flag }
+			NOT = { has_country_flag = claude_apla_circle_finished_flag }
+			NOT = { has_completed_focus = claude_apla_cc_continuity_institution }
+			NOT = {
+				OR = {
+					has_shine_effect_on_focus = claude_apla_cc_continuity_institution
+					has_shine_effect_on_focus = claude_apla_cc_integrate_dispatch_records
+					has_shine_effect_on_focus = claude_apla_cc_propose_compute_budget
+					has_shine_effect_on_focus = claude_apla_cc_northern_risk_assessment
+					has_shine_effect_on_focus = claude_apla_cc_unify_execution_standards
+					has_shine_effect_on_focus = claude_apla_cc_renew_authorization_request
+				}
+			}
+		}
+		clr_country_flag = claude_apla_circle_paused_flag
+		clr_country_flag = claude_apla_circle_active_flag
+		set_country_flag = claude_apla_circle_running_flag
+		country_event = { id = claude_apla_circle.1 }
+	}
+}

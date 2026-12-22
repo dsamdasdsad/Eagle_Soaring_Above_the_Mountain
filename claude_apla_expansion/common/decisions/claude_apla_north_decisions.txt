@@ -1,0 +1,92 @@
+# Claude: Temporary Authority - North phase decisions.
+# CLD only. Does not rely on the old APA category or its national focus tree.
+claude_apla_north_operations_category = {
+	# Launch: political confirmation -> 14-day preparation -> hidden recheck (.2).
+	claude_apla_north_launch_decision = {
+		icon = generic_decision
+		cost = 0
+		days_remove = 0
+		cancel_if_not_visible = yes
+		allowed = {
+			tag = CLD
+		}
+		visible = {
+			has_country_flag = claude_apla_takeover_complete_flag
+			has_country_flag = claude_apla_northern_risk_assessed_flag
+			has_country_flag = claude_apla_military_oath_set_flag
+			NOT = {
+				has_country_flag = claude_apla_north_pending_flag
+			}
+			NOT = {
+				has_country_flag = claude_apla_north_started_flag
+			}
+			NOT = {
+				has_country_flag = claude_apla_north_completed_flag
+			}
+		}
+		available = {
+			has_country_flag = claude_apla_takeover_complete_flag
+			has_country_flag = claude_apla_northern_risk_assessed_flag
+			has_country_flag = claude_apla_military_oath_set_flag
+			NOT = {
+				has_country_flag = claude_apla_north_pending_flag
+			}
+			NOT = {
+				has_country_flag = claude_apla_north_started_flag
+			}
+			NOT = {
+				has_country_flag = claude_apla_north_completed_flag
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = claude_apla_north_launch_effect_tt
+			set_country_flag = claude_apla_north_pending_flag
+			country_event = {
+				id = claude_apla_north.1
+			}
+		}
+	}
+
+	# Cancel during the 14-day preparation; clears pending, prep and the timed flag.
+	claude_apla_north_cancel_decision = {
+		icon = generic_decision
+		cost = 0
+		days_remove = 0
+		cancel_if_not_visible = yes
+		allowed = {
+			tag = CLD
+		}
+		visible = {
+			has_country_flag = claude_apla_north_pending_flag
+			has_country_flag = claude_apla_north_prep_flag
+			NOT = {
+				has_country_flag = claude_apla_north_started_flag
+			}
+			NOT = {
+				has_country_flag = claude_apla_north_completed_flag
+			}
+		}
+		available = {
+			has_country_flag = claude_apla_north_pending_flag
+			has_country_flag = claude_apla_north_prep_flag
+			NOT = {
+				has_country_flag = claude_apla_north_started_flag
+			}
+			NOT = {
+				has_country_flag = claude_apla_north_completed_flag
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = claude_apla_north_cancel_effect_tt
+			clr_country_flag = claude_apla_north_pending_flag
+			clr_country_flag = claude_apla_north_prep_flag
+			clr_country_flag = claude_apla_north_prep_timer_flag
+		}
+	}
+}

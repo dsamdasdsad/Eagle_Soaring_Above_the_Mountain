@@ -1,0 +1,62 @@
+# Claude: Temporary Authority - DEBUG-only test fixtures (TFR build).
+# New test saves only. AI never uses these fixtures. Triggers here never change
+# the world; effects run only after a debug decision is clicked and confirmed.
+
+claude_apla_debug_a_target_trigger = {
+	is_ai = no
+	NOT = { country_exists = CLD }
+	NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+	NOT = { has_global_flag = USA_american_civil_war_over_global }
+	OR = {
+		AND = {
+			tag = USA
+			NOT = { country_exists = APA }
+			NOT = { has_global_flag = USA_american_civil_war_global }
+			NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global }
+		}
+		AND = {
+			tag = USA
+			country_exists = APA
+		}
+		AND = {
+			tag = APA
+			NOT = { has_country_flag = claude_apla_intro_fired_flag }
+		}
+	}
+}
+
+claude_apla_debug_b_target_trigger = {
+	is_ai = no
+	NOT = { country_exists = CLD }
+	NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+	NOT = { has_country_flag = claude_apla_debug_prepared_flag }
+	NOT = { has_country_flag = claude_apla_debug_prepare_failed_flag }
+	NOT = { has_global_flag = claude_apla_debug_session_prepared_global }
+	NOT = { has_global_flag = USA_american_civil_war_over_global }
+	OR = {
+		AND = {
+			tag = USA
+			NOT = { country_exists = APA }
+			NOT = { has_global_flag = USA_american_civil_war_global }
+			NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global }
+		}
+		AND = {
+			tag = USA
+			country_exists = APA
+		}
+		tag = APA
+	}
+}
+
+claude_apla_debug_north_target_trigger = {
+	is_ai = no
+	tag = CLD
+	has_country_flag = claude_apla_takeover_complete_flag
+	NOT = { has_country_flag = claude_apla_north_started_flag }
+	NOT = { has_country_flag = claude_apla_north_completed_flag }
+	NOT = { has_country_flag = claude_apla_north_pending_flag }
+	OR = {
+		NOT = { has_country_flag = claude_apla_northern_risk_assessed_flag }
+		NOT = { has_country_flag = claude_apla_military_oath_set_flag }
+	}
+}

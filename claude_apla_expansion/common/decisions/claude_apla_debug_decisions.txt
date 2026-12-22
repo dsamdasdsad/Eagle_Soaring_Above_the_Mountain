@@ -1,0 +1,91 @@
+# Claude: Temporary Authority - DEBUG-only test fixtures (TFR build).
+# New test saves only. These decisions are visible to a human from the first
+# day (no USA civil-war, APA, console or debug flag prerequisite), cost 0 and
+# have zero AI weight. Nothing changes until a decision is clicked and the
+# follow-up confirmation event is accepted.
+
+claude_apla_debug_category = {
+	claude_apla_debug_start_phase1_decision = {
+		icon = generic_decision
+		cost = 0
+		days_remove = 0
+		cancel_if_not_visible = yes
+		allowed = {
+			OR = {
+				original_tag = USA
+				original_tag = APA
+			}
+		}
+		visible = {
+			OR = {
+				claude_apla_debug_a_target_trigger = yes
+				is_debug = true
+			}
+		}
+		available = {
+			claude_apla_debug_a_target_trigger = yes
+			NOT = { has_country_flag = claude_apla_debug_pending_flag }
+		}
+		ai_will_do = {
+			base = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = claude_apla_debug_start_phase1_effect_tt
+			set_country_flag = claude_apla_debug_pending_flag
+			country_event = { id = claude_apla_debug.1 }
+		}
+	}
+
+	claude_apla_debug_prepare_takeover_decision = {
+		icon = generic_decision
+		cost = 0
+		days_remove = 0
+		cancel_if_not_visible = yes
+		allowed = {
+			OR = {
+				original_tag = USA
+				original_tag = APA
+			}
+		}
+		visible = {
+			claude_apla_debug_b_target_trigger = yes
+		}
+		available = {
+			claude_apla_debug_b_target_trigger = yes
+			NOT = { has_country_flag = claude_apla_debug_pending_flag }
+		}
+		ai_will_do = {
+			base = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = claude_apla_debug_prepare_takeover_effect_tt
+			set_country_flag = claude_apla_debug_pending_flag
+			country_event = { id = claude_apla_debug.2 }
+		}
+	}
+
+	claude_apla_debug_prepare_north_decision = {
+		icon = generic_decision
+		cost = 0
+		days_remove = 0
+		cancel_if_not_visible = yes
+		allowed = {
+			original_tag = CLD
+		}
+		visible = {
+			claude_apla_debug_north_target_trigger = yes
+		}
+		available = {
+			claude_apla_debug_north_target_trigger = yes
+			NOT = { has_country_flag = claude_apla_debug_pending_flag }
+		}
+		ai_will_do = {
+			base = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = claude_apla_debug_prepare_north_effect_tt
+			set_country_flag = claude_apla_debug_pending_flag
+			country_event = { id = claude_apla_debug.3 }
+		}
+	}
+}

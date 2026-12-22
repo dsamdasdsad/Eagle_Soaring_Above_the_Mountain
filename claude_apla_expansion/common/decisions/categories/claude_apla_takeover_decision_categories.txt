@@ -1,0 +1,17 @@
+# Claude: Temporary Authority - takeover decision category.
+# Appears as soon as California is re-unified (does NOT hide behind influence 60)
+# and disappears for the player after the switch because original_tag is no longer APA.
+claude_apla_takeover_category = {
+	icon = generic_political_discourse
+	priority = 31
+	visible_when_empty = yes
+	allowed = {
+		original_tag = APA
+	}
+	visible = {
+		OR = {
+			has_country_flag = APA_politics_unlocked_flag
+			is_debug = true
+		}
+	}
+}

@@ -1,0 +1,280 @@
+# Claude: Temporary Authority - DEBUG-only test fixture events (TFR build).
+# New test saves only. Every event here is is_triggered_only and is fired only
+# by an explicitly clicked debug decision, by its confirmed continuation, or by
+# the debug-only on_daily_APA callback while a confirmed continuation flag is
+# set. No normal route and no AI country calls these events.
+add_namespace = claude_apla_debug
+
+# ---------------------------------------------------------------------------
+# Confirmation events. The debug decision only opens these; nothing changes
+# until the confirm option is chosen. The cancel option always exists and only
+# clears the pending flag.
+# ---------------------------------------------------------------------------
+
+country_event = {
+	id = claude_apla_debug.1
+	title = claude_apla_debug.1.t
+	desc = claude_apla_debug.1.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	is_triggered_only = yes
+	option = {
+		name = claude_apla_debug.1.a
+		trigger = { claude_apla_debug_a_target_trigger = yes }
+		custom_effect_tooltip = claude_apla_debug_start_phase1_confirm_tt
+		hidden_effect = {
+			clr_country_flag = claude_apla_debug_pending_flag
+			claude_apla_debug_start_phase1_effect = yes
+		}
+	}
+	option = {
+		name = claude_apla_debug.1.b
+		custom_effect_tooltip = claude_apla_debug_cancel_tt
+		hidden_effect = {
+			clr_country_flag = claude_apla_debug_pending_flag
+		}
+	}
+}
+
+country_event = {
+	id = claude_apla_debug.2
+	title = claude_apla_debug.2.t
+	desc = claude_apla_debug.2.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	is_triggered_only = yes
+	option = {
+		name = claude_apla_debug.2.a
+		trigger = { claude_apla_debug_b_target_trigger = yes }
+		custom_effect_tooltip = claude_apla_debug_prepare_takeover_confirm_tt
+		hidden_effect = {
+			clr_country_flag = claude_apla_debug_pending_flag
+			claude_apla_debug_prepare_takeover_effect = yes
+		}
+	}
+	option = {
+		name = claude_apla_debug.2.b
+		custom_effect_tooltip = claude_apla_debug_cancel_tt
+		hidden_effect = {
+			clr_country_flag = claude_apla_debug_pending_flag
+		}
+	}
+}
+
+country_event = {
+	id = claude_apla_debug.3
+	title = claude_apla_debug.3.t
+	desc = claude_apla_debug.3.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	is_triggered_only = yes
+	option = {
+		name = claude_apla_debug.3.a
+		trigger = { claude_apla_debug_north_target_trigger = yes }
+		custom_effect_tooltip = claude_apla_debug_prepare_north_confirm_tt
+		hidden_effect = {
+			clr_country_flag = claude_apla_debug_pending_flag
+			set_country_flag = claude_apla_northern_risk_assessed_flag
+			set_country_flag = claude_apla_military_oath_set_flag
+		}
+	}
+	option = {
+		name = claude_apla_debug.3.b
+		custom_effect_tooltip = claude_apla_debug_cancel_tt
+		hidden_effect = {
+			clr_country_flag = claude_apla_debug_pending_flag
+		}
+	}
+}
+
+# Reminder shown after a fresh bootstrap confirmation: TFR's own four-day usa.6
+# queue is left intact, and the debug-only APA callback will continue.
+country_event = {
+	id = claude_apla_debug.4
+	title = claude_apla_debug.4.t
+	desc = claude_apla_debug.4.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	is_triggered_only = yes
+	option = {
+		name = claude_apla_debug.4.a
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Hidden continuations, rooted in APA by APA = { country_event = ... } or by
+# the debug-only on_daily_APA callback.
+# ---------------------------------------------------------------------------
+
+# A continuation: TFR's queued usa.6 has created APA and switched the player;
+# make TFR's real war-begins chain set the global civil-war flag (usa.104 on
+# USC sets it through USA_civil_war_begins), record the Phase-1 intro step
+# exactly as the normal hook does and fire the real opening event
+# claude_apla.1. This avoids depending on the normal on_daily_APA hook timing.
+country_event = {
+	id = claude_apla_debug.10
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				tag = APA
+				is_ai = no
+			}
+			clr_global_flag = claude_apla_debug_continue_a_pending_global
+			if = {
+				limit = {
+					NOT = { has_global_flag = USA_american_civil_war_global }
+					country_exists = USC
+				}
+				USC = { country_event = { id = usa.104 } }
+			}
+			if = {
+				limit = {
+					has_global_flag = USA_american_civil_war_global
+					NOT = { has_global_flag = USA_american_civil_war_over_global }
+					NOT = { has_country_flag = claude_apla_intro_fired_flag }
+				}
+				set_global_flag = claude_apla_intro_fired_global
+				set_country_flag = claude_apla_intro_fired_flag
+				set_global_flag = claude_apla_debug_session_started_global
+				set_country_flag = claude_apla_debug_bootstrap_done_flag
+				country_event = { id = claude_apla.1 }
+			}
+		}
+	}
+}
+
+# B continuation: real California handover (TFR's own California state list,
+# restricted to California states) -> real apla.22 -> controlled prerequisites.
+# It stops before the real hearing decision. It never sets takeover flags or
+# starts the core circle.
+country_event = {
+	id = claude_apla_debug.11
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				tag = APA
+				is_ai = no
+			}
+			clr_global_flag = claude_apla_debug_continue_b_pending_global
+			if = {
+				limit = {
+					NOT = { country_exists = CLD }
+					NOT = { has_country_flag = claude_apla_debug_prepared_flag }
+					NOT = { has_country_flag = claude_apla_debug_prepare_failed_flag }
+					NOT = { has_global_flag = claude_apla_debug_session_prepared_global }
+				}
+				clr_country_flag = claude_apla_debug_california_secured_flag
+				if = {
+					limit = {
+						NOT = { has_global_flag = USA_american_civil_war_global }
+						country_exists = USC
+					}
+					USC = { country_event = { id = usa.104 } }
+				}
+				if = {
+					limit = { has_country_flag = APA_politics_unlocked_flag }
+					set_country_flag = claude_apla_debug_california_secured_flag
+				}
+				else = {
+					every_other_country = {
+						limit = {
+							exists = yes
+							NOT = { tag = ROOT }
+							OR = {
+								tag = CAL
+								tag = CLM
+								tag = AYB
+								tag = APA
+								tag = WLF
+								tag = HLA
+								tag = BGF
+								tag = NRT
+								tag = SRN
+								tag = RGA
+								tag = RPP
+							}
+						}
+						every_controlled_state = {
+							limit = {
+								OR = {
+									USA_is_southern_california_state = yes
+									USA_is_northern_california_state = yes
+								}
+							}
+							transfer_state_to = ROOT
+						}
+					}
+					if = {
+						limit = {
+							owns_state = 941
+							controls_state = 941
+						}
+						set_country_flag = claude_apla_debug_california_secured_flag
+						country_event = { id = apla.22 }
+					}
+				}
+				if = {
+					limit = { has_country_flag = claude_apla_debug_california_secured_flag }
+					if = {
+						limit = { NOT = { has_country_flag = claude_apla_intro_fired_flag } }
+						set_global_flag = claude_apla_intro_fired_global
+						set_country_flag = claude_apla_intro_fired_flag
+					}
+					if = {
+						limit = { NOT = { has_variable = claude_apla_influence_var } }
+						set_variable = { var = claude_apla_influence_var value = 60 }
+					}
+					else_if = {
+						limit = {
+							check_variable = {
+								var = claude_apla_influence_var
+								value = 60
+								compare = less_than
+							}
+						}
+						set_variable = { var = claude_apla_influence_var value = 60 }
+					}
+					clamp_variable = { var = claude_apla_influence_var min = 0 max = 100 }
+					set_country_flag = claude_apla_ledger_published_flag
+					set_global_flag = claude_apla_event3_fired_global
+					set_country_flag = claude_apla_event3_fired_flag
+					set_global_flag = claude_apla_debug_session_started_global
+					set_global_flag = claude_apla_debug_session_prepared_global
+					set_country_flag = claude_apla_debug_bootstrap_done_flag
+					set_country_flag = claude_apla_debug_prepared_flag
+					country_event = { id = claude_apla_debug.20 }
+				}
+				else = {
+					set_country_flag = claude_apla_debug_prepare_failed_flag
+					country_event = { id = claude_apla_debug.21 }
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Result events.
+# ---------------------------------------------------------------------------
+
+country_event = {
+	id = claude_apla_debug.20
+	title = claude_apla_debug.20.t
+	desc = claude_apla_debug.20.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	option = {
+		name = claude_apla_debug.20.a
+	}
+}
+
+country_event = {
+	id = claude_apla_debug.21
+	title = claude_apla_debug.21.t
+	desc = claude_apla_debug.21.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	is_triggered_only = yes
+	option = {
+		name = claude_apla_debug.21.a
+	}
+}

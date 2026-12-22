@@ -1,0 +1,31 @@
+# Claude: Temporary Authority - DEBUG-only continuation callback (TFR build).
+# New test saves only. This is a separate additive on_daily_APA block in its
+# own file; it does not modify the normal Phase-1 hook or any TFR hook. It is
+# inert unless a confirmed debug fixture set a continuation flag. No debug
+# button is clicked and no world change happens automatically from this file.
+on_actions = {
+	on_daily_APA = {
+		effect = {
+			if = {
+				limit = {
+					tag = APA
+					is_ai = no
+					country_exists = APA
+					NOT = { country_exists = CLD }
+					OR = {
+						has_global_flag = claude_apla_debug_continue_a_pending_global
+						has_global_flag = claude_apla_debug_continue_b_pending_global
+					}
+				}
+				if = {
+					limit = { has_global_flag = claude_apla_debug_continue_a_pending_global }
+					country_event = { id = claude_apla_debug.10 }
+				}
+				else_if = {
+					limit = { has_global_flag = claude_apla_debug_continue_b_pending_global }
+					country_event = { id = claude_apla_debug.11 }
+				}
+			}
+		}
+	}
+}

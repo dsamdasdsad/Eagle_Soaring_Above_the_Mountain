@@ -1,0 +1,19 @@
+# Claude: Temporary Authority - DEBUG-only test fixture category (TFR build).
+# Allowed on USA/APA/CLD with original_tag so it remains available after the
+# debug switch to APA and after CLD exists. Visibility has no civil-war, APA,
+# console or debug-flag prerequisite: a human USA sees it from the first day.
+claude_apla_debug_category = {
+	icon = generic_political_discourse
+	priority = 40
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = APA
+			original_tag = CLD
+		}
+	}
+	visible = {
+		is_ai = no
+		is_debug = yes
+	}
+}

@@ -1,0 +1,380 @@
+# Claude: Temporary Authority - North phase loop events.
+# Namespace claude_apla_north. North owns only claude_apla_north_* files.
+# Event 8 of the main story ("The First Agenda After the War") is used for the
+# post-war settlement in .4 (success) and .5 (setback). Events 6 and 7 are owned
+# by the core-circle DP and are not duplicated here.
+add_namespace = claude_apla_north
+
+# .1 Political confirmation triggered by claude_apla_north_launch_decision.
+country_event = {
+	id = claude_apla_north.1
+	title = claude_apla_north.1.t
+	desc = claude_apla_north.1.d
+	picture = GFX_Generic_Cascadia
+	is_triggered_only = yes
+	trigger = {
+		tag = CLD
+		has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_northern_risk_assessed_flag
+		has_country_flag = claude_apla_military_oath_set_flag
+		has_country_flag = claude_apla_north_pending_flag
+		NOT = {
+			has_country_flag = claude_apla_north_started_flag
+		}
+		NOT = {
+			has_country_flag = claude_apla_north_completed_flag
+		}
+	}
+	option = {
+		name = claude_apla_north.1.a
+		custom_effect_tooltip = claude_apla_north.1.a_effect_tt
+		set_country_flag = claude_apla_north_prep_flag
+		set_country_flag = {
+			flag = claude_apla_north_prep_timer_flag
+			days = 14
+			value = 1
+		}
+		
+	}
+	option = {
+		name = claude_apla_north.1.b
+		custom_effect_tooltip = claude_apla_north.1.b_effect_tt
+		clr_country_flag = claude_apla_north_pending_flag
+		clr_country_flag = claude_apla_north_prep_flag
+		clr_country_flag = claude_apla_north_prep_timer_flag
+		
+	}
+}
+
+# .2 Hidden execution event, fired by on_daily_CLD after the 14-day timed flag
+# expires. It rechecks prerequisites, pending state, and every target. It only
+# marks this operation's valid targets, then uses war_with_PREV on target-flagged
+# countries not already at war with CLD. It never annexes anyone.
+country_event = {
+	id = claude_apla_north.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				tag = CLD
+				has_country_flag = claude_apla_north_pending_flag
+				has_country_flag = claude_apla_north_prep_flag
+				NOT = {
+					has_country_flag = claude_apla_north_started_flag
+				}
+				NOT = {
+					has_country_flag = claude_apla_north_completed_flag
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = claude_apla_takeover_complete_flag
+					has_country_flag = claude_apla_northern_risk_assessed_flag
+					has_country_flag = claude_apla_military_oath_set_flag
+				}
+				clr_country_flag = claude_apla_north_has_targets_flag
+
+				# Base northern targets: CAC, ORE, WAS, BBC, PDX.
+				if = {
+					limit = {
+						country_exists = CAC
+						CAC = {
+							NOT = { is_in_faction_with = CLD }
+							NOT = { is_subject_of = CLD }
+							NOT = { is_puppet_of = CLD }
+						}
+						any_state = {
+							is_owned_by = CAC
+						}
+					}
+					CAC = {
+						set_country_flag = claude_apla_north_target_flag
+					}
+					every_state = {
+						limit = {
+							is_owned_by = CAC
+						}
+						set_state_flag = claude_apla_north_objective_state_flag
+					}
+					set_country_flag = claude_apla_north_has_targets_flag
+				}
+				if = {
+					limit = {
+						country_exists = ORE
+						ORE = {
+							NOT = { is_in_faction_with = CLD }
+							NOT = { is_subject_of = CLD }
+							NOT = { is_puppet_of = CLD }
+						}
+						any_state = {
+							is_owned_by = ORE
+						}
+					}
+					ORE = {
+						set_country_flag = claude_apla_north_target_flag
+					}
+					every_state = {
+						limit = {
+							is_owned_by = ORE
+						}
+						set_state_flag = claude_apla_north_objective_state_flag
+					}
+					set_country_flag = claude_apla_north_has_targets_flag
+				}
+				if = {
+					limit = {
+						country_exists = WAS
+						WAS = {
+							NOT = { is_in_faction_with = CLD }
+							NOT = { is_subject_of = CLD }
+							NOT = { is_puppet_of = CLD }
+						}
+						any_state = {
+							is_owned_by = WAS
+						}
+					}
+					WAS = {
+						set_country_flag = claude_apla_north_target_flag
+					}
+					every_state = {
+						limit = {
+							is_owned_by = WAS
+						}
+						set_state_flag = claude_apla_north_objective_state_flag
+					}
+					set_country_flag = claude_apla_north_has_targets_flag
+				}
+				if = {
+					limit = {
+						country_exists = BBC
+						BBC = {
+							NOT = { is_in_faction_with = CLD }
+							NOT = { is_subject_of = CLD }
+							NOT = { is_puppet_of = CLD }
+						}
+						any_state = {
+							is_owned_by = BBC
+						}
+					}
+					BBC = {
+						set_country_flag = claude_apla_north_target_flag
+					}
+					every_state = {
+						limit = {
+							is_owned_by = BBC
+						}
+						set_state_flag = claude_apla_north_objective_state_flag
+					}
+					set_country_flag = claude_apla_north_has_targets_flag
+				}
+				if = {
+					limit = {
+						country_exists = PDX
+						PDX = {
+							NOT = { is_in_faction_with = CLD }
+							NOT = { is_subject_of = CLD }
+							NOT = { is_puppet_of = CLD }
+						}
+						any_state = {
+							is_owned_by = PDX
+						}
+					}
+					PDX = {
+						set_country_flag = claude_apla_north_target_flag
+					}
+					every_state = {
+						limit = {
+							is_owned_by = PDX
+						}
+						set_state_flag = claude_apla_north_objective_state_flag
+					}
+					set_country_flag = claude_apla_north_has_targets_flag
+				}
+
+				# RCA unified-Cascadia branch: only when the upstream global flag is
+				# set, RCA exists, and RCA is not our faction/subject/puppet. No
+				# non-unified RCA target and no forced annexation.
+				if = {
+					limit = {
+						has_global_flag = RCA_northwest_republic_cascadia_flag
+						country_exists = RCA
+						RCA = {
+							NOT = { is_in_faction_with = CLD }
+							NOT = { is_subject_of = CLD }
+							NOT = { is_puppet_of = CLD }
+						}
+						any_state = {
+							is_owned_by = RCA
+						}
+					}
+					RCA = {
+						set_country_flag = claude_apla_north_target_flag
+					}
+					every_state = {
+						limit = {
+							is_owned_by = RCA
+						}
+						set_state_flag = claude_apla_north_objective_state_flag
+					}
+					set_country_flag = claude_apla_north_has_targets_flag
+				}
+
+				if = {
+					limit = {
+						has_country_flag = claude_apla_north_has_targets_flag
+						any_state = {
+							has_state_flag = claude_apla_north_objective_state_flag
+						}
+					}
+					# Only this operation's marked targets; already-at-war targets are
+					# recorded but not declared on again. Same war pattern as the
+					# verified APA Operation Chocolate Mint (war_with_PREV inside
+					# every_other_country).
+					every_other_country = {
+						limit = {
+							has_country_flag = claude_apla_north_target_flag
+							NOT = { has_war_with = ROOT }
+							NOT = { is_in_faction_with = ROOT }
+							NOT = { is_subject_of = ROOT }
+							NOT = { is_puppet_of = ROOT }
+						}
+						war_with_PREV = yes
+					}
+					clr_country_flag = claude_apla_north_pending_flag
+					clr_country_flag = claude_apla_north_prep_flag
+					clr_country_flag = claude_apla_north_prep_timer_flag
+					set_country_flag = claude_apla_north_started_flag
+				}
+				else = {
+					clr_country_flag = claude_apla_north_pending_flag
+					clr_country_flag = claude_apla_north_prep_flag
+					clr_country_flag = claude_apla_north_prep_timer_flag
+					country_event = {
+						id = claude_apla_north.3
+					}
+				}
+			}
+			else = {
+				clr_country_flag = claude_apla_north_pending_flag
+				clr_country_flag = claude_apla_north_prep_flag
+				clr_country_flag = claude_apla_north_prep_timer_flag
+				country_event = {
+					id = claude_apla_north.3
+				}
+			}
+		}
+	}
+}
+
+# .3 The 14-day preparation ended with no lawful target, or prerequisites lapsed.
+country_event = {
+	id = claude_apla_north.3
+	title = claude_apla_north.3.t
+	desc = claude_apla_north.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	trigger = {
+		tag = CLD
+	}
+	option = {
+		name = claude_apla_north.3.a
+	}
+}
+
+# .4 Victory: either formal ownership of all marked objective states, or
+# all marked states controlled + every still-existing marked opponent capitulated.
+# These are distinct evidence types; do not treat control/capitulation as ownership.
+country_event = {
+	id = claude_apla_north.4
+	title = claude_apla_north.4.t
+	desc = {
+		text = claude_apla_north.4.d.formal
+		trigger = {
+			has_country_flag = claude_apla_north_outcome_success_flag
+		}
+	}
+	desc = {
+		text = claude_apla_north.4.d.military
+		trigger = {
+			has_country_flag = claude_apla_north_outcome_military_victory_flag
+		}
+	}
+	picture = GFX_Generic_Cascadia
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = CLD
+		has_country_flag = claude_apla_north_completed_flag
+		OR = {
+			has_country_flag = claude_apla_north_outcome_success_flag
+			has_country_flag = claude_apla_north_outcome_military_victory_flag
+		}
+	}
+	option = {
+		name = claude_apla_north.4.a
+		if = {
+			limit = {
+				has_country_flag = claude_apla_human_review_enabled_flag
+			}
+			custom_effect_tooltip = claude_apla_north_settlement_review_tt
+			add_ideas = claude_apla_north_constrained_government_idea
+		}
+		else = {
+			custom_effect_tooltip = claude_apla_north_settlement_emergency_tt
+			add_ideas = claude_apla_north_expanding_authority_idea
+		}
+		if = {
+			limit = {
+				has_country_flag = claude_apla_compute_budget_approved_flag
+			}
+			custom_effect_tooltip = claude_apla_north_settlement_budget_tt
+			add_dynamic_modifier = {
+				modifier = claude_apla_north_compute_budget_dynamic
+				days = 365
+			}
+		}
+		
+	}
+}
+
+# .5 Setback: target wars ended, but not all marked objective states are owned
+# by CLD (partial or failed). State ownership, not target disappearance, decides.
+country_event = {
+	id = claude_apla_north.5
+	title = claude_apla_north.5.t
+	desc = claude_apla_north.5.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = CLD
+		has_country_flag = claude_apla_north_completed_flag
+		has_country_flag = claude_apla_north_outcome_setback_flag
+	}
+	option = {
+		name = claude_apla_north.5.a
+		if = {
+			limit = {
+				has_country_flag = claude_apla_human_review_enabled_flag
+			}
+			custom_effect_tooltip = claude_apla_north_settlement_review_tt
+			add_ideas = claude_apla_north_constrained_government_idea
+		}
+		else = {
+			custom_effect_tooltip = claude_apla_north_settlement_emergency_tt
+			add_ideas = claude_apla_north_expanding_authority_idea
+		}
+		if = {
+			limit = {
+				has_country_flag = claude_apla_compute_budget_approved_flag
+			}
+			custom_effect_tooltip = claude_apla_north_settlement_budget_tt
+			add_dynamic_modifier = {
+				modifier = claude_apla_north_compute_budget_dynamic
+				days = 365
+			}
+		}
+		
+	}
+}

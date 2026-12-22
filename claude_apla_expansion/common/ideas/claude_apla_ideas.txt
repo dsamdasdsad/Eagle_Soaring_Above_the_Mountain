@@ -1,0 +1,61 @@
+# Claude: Temporary Authority - Phase 1 timed ideas.
+# Pictures use existing vanilla generic idea sprites; original art is not converted yet.
+ideas = {
+	country = {
+		claude_apla_limited_authority_idea = {
+			picture = generic_supply_lines
+			allowed = {
+				tag = APA
+			}
+			modifier = {
+				supply_consumption_factor = -0.04
+			}
+		}
+		claude_apla_pilot_rescue_idea = {
+			picture = generic_logistics
+			allowed = {
+				tag = APA
+			}
+			modifier = {
+				supply_consumption_factor = -0.02
+			}
+		}
+		claude_apla_automation_efficiency_idea = {
+			picture = generic_production_bonus
+			allowed = {
+				tag = APA
+			}
+			modifier = {
+				supply_consumption_factor = -0.05
+			}
+		}
+		claude_apla_limited_automation_idea = {
+			picture = generic_supply_depot
+			allowed = {
+				tag = APA
+			}
+			modifier = {
+				supply_consumption_factor = -0.02
+			}
+		}
+		claude_apla_ration_schedule_idea = {
+			picture = generic_supply_lines
+			allowed = {
+				tag = APA
+			}
+			modifier = {
+				supply_consumption_factor = -0.05
+			}
+		}
+		claude_apla_infrastructure_cost_idea = {
+			picture = generic_production_bonus
+			allowed = {
+				tag = APA
+			}
+			modifier = {
+				production_speed_infrastructure_factor = 0.10
+				consumer_goods_factor = 0.05
+			}
+		}
+	}
+}

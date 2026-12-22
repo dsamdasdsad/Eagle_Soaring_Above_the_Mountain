@@ -1,0 +1,22 @@
+# Claude: Temporary Authority - Phase 1 helpers.
+
+# Queue the "first expansion authorization" report event (claude_apla.2) once.
+# Called by the ration-dispatch and infrastructure-dispatch decisions.
+claude_apla_queue_event2 = {
+	if = {
+		limit = {
+			has_country_flag = claude_apla_cooperation_open_flag
+			NOT = {
+				has_country_flag = claude_apla_event2_queued_flag
+			}
+			NOT = {
+				has_country_flag = claude_apla_event2_fired_flag
+			}
+		}
+		set_country_flag = claude_apla_event2_queued_flag
+		country_event = {
+			id = claude_apla.2
+			days = 7
+		}
+	}
+}

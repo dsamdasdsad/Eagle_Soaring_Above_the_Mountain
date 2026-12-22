@@ -1,0 +1,72 @@
+# Claude: Temporary Authority - national takeover events.
+# Event 1 = event 4 of the story ("Expiring Temporary Authority").
+# Event 2 = event 5 of the story ("Signatory: Claude").
+# California re-unification triggers the re-vote; the wider American war may continue.
+add_namespace = claude_apla_takeover
+
+country_event = {
+	id = claude_apla_takeover.1
+	title = claude_apla_takeover.1.t
+	desc = claude_apla_takeover.1.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	trigger = {
+		tag = APA
+		is_ai = no
+		has_country_flag = claude_apla_takeover_started_flag
+	}
+	option = {
+		name = claude_apla_takeover.1.a
+		trigger = {
+			tag = APA
+			is_ai = no
+			has_country_flag = APA_politics_unlocked_flag
+			has_country_flag = claude_apla_ledger_published_flag
+			has_country_flag = claude_apla_event3_fired_flag
+			check_variable = {
+				var = claude_apla_influence_var
+				value = 60
+				compare = greater_than_or_equals
+			}
+			NOT = { country_exists = CLD }
+			NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+			any_owned_state = { is_controlled_by = APA }
+		}
+		custom_effect_tooltip = claude_apla_takeover_confirm_tt
+			hidden_effect = {
+			claude_apla_takeover_execute_effect = yes
+		}
+		
+	}
+	#option = {
+		#name = claude_apla_takeover.1.b
+		#effect = {
+			#custom_effect_tooltip = claude_apla_takeover_refuse_tt
+			#hidden_effect = {
+			#	claude_apla_takeover_refuse_effect = yes
+			#}
+		#}
+	#}
+}
+
+country_event = {
+	id = claude_apla_takeover.2
+	title = claude_apla_takeover.2.t
+	desc = claude_apla_takeover.2.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = CLD
+		has_country_flag = claude_apla_takeover_complete_flag
+	}
+	immediate = {
+		# Core circle owns this effect; the takeover owns the call and the flag.
+		claude_apla_start_core_circle_effect = yes
+	}
+	option = {
+		name = claude_apla_takeover.2.a
+		custom_effect_tooltip = claude_apla_takeover_signer_tt
+		
+	}
+}

@@ -1,0 +1,451 @@
+# Claude: Temporary Authority - national takeover helpers.
+# All effects run in APA country scope unless a scope switch is inside the block.
+# Contract: CLD is a real country; change_tag_from only moves the player.
+
+claude_apla_takeover_refuse_effect = {
+	clr_country_flag = claude_apla_takeover_started_flag
+	set_country_flag = claude_apla_takeover_refused_flag
+	add_to_variable = { var = claude_apla_influence_var value = -5 }
+	clamp_variable = { var = claude_apla_influence_var min = 0 max = 100 }
+}
+
+claude_apla_takeover_copy_valid_laws_effect = {
+	# Generated from The Fire Rises 1.0.9.1c laws: every law idea below exists in
+	# TFR 1.0.9.1c and defines no 'allowed' block. Copied only if APA holds it.
+	# Laws with an allowed block, APA national spirits, ZZZ_* government ideas
+	# and all phase 1 ideas (allowed = { tag = APA }) are NOT copied.
+	if = { limit = { has_idea = FAF_NMD_racial_law } CLD = { add_ideas = FAF_NMD_racial_law } }
+	if = { limit = { has_idea = FAF_latin_military_integration_law } CLD = { add_ideas = FAF_latin_military_integration_law } }
+	if = { limit = { has_idea = GER_consumerist_education_law } CLD = { add_ideas = GER_consumerist_education_law } }
+	if = { limit = { has_idea = GER_gotterdammerung_society } CLD = { add_ideas = GER_gotterdammerung_society } }
+	if = { limit = { has_idea = GER_gotterdammerung_society2 } CLD = { add_ideas = GER_gotterdammerung_society2 } }
+	if = { limit = { has_idea = GER_gotterdammerung_society3 } CLD = { add_ideas = GER_gotterdammerung_society3 } }
+	if = { limit = { has_idea = GER_gunther_social_media_dominance } CLD = { add_ideas = GER_gunther_social_media_dominance } }
+	if = { limit = { has_idea = GER_gunther_taxes } CLD = { add_ideas = GER_gunther_taxes } }
+	if = { limit = { has_idea = GER_national_socialist_state_law } CLD = { add_ideas = GER_national_socialist_state_law } }
+	if = { limit = { has_idea = GER_totalitarian_party_state_law } CLD = { add_ideas = GER_totalitarian_party_state_law } }
+	if = { limit = { has_idea = GER_transhumanist_education_law } CLD = { add_ideas = GER_transhumanist_education_law } }
+	if = { limit = { has_idea = GER_two_class_society_welfare } CLD = { add_ideas = GER_two_class_society_welfare } }
+	if = { limit = { has_idea = PRC_militarized_society } CLD = { add_ideas = PRC_militarized_society } }
+	if = { limit = { has_idea = SOV_new_oprichnina_law } CLD = { add_ideas = SOV_new_oprichnina_law } }
+	if = { limit = { has_idea = SOV_rosgvardia_supervision_law } CLD = { add_ideas = SOV_rosgvardia_supervision_law } }
+	if = { limit = { has_idea = SOV_sovereign_internet_law } CLD = { add_ideas = SOV_sovereign_internet_law } }
+	if = { limit = { has_idea = USB_all_american_recruitment_female_service } CLD = { add_ideas = USB_all_american_recruitment_female_service } }
+	if = { limit = { has_idea = USB_all_american_recruitment_racial_integration } CLD = { add_ideas = USB_all_american_recruitment_racial_integration } }
+	if = { limit = { has_idea = USB_department_of_information_education_law } CLD = { add_ideas = USB_department_of_information_education_law } }
+	if = { limit = { has_idea = USB_indiscriminate_violence_law } CLD = { add_ideas = USB_indiscriminate_violence_law } }
+	if = { limit = { has_idea = business_as_usual_law } CLD = { add_ideas = business_as_usual_law } }
+	if = { limit = { has_idea = civil_service_exemptions } CLD = { add_ideas = civil_service_exemptions } }
+	if = { limit = { has_idea = civilian_mobilization } CLD = { add_ideas = civilian_mobilization } }
+	if = { limit = { has_idea = early_mobilization } CLD = { add_ideas = early_mobilization } }
+	if = { limit = { has_idea = education_exemptions } CLD = { add_ideas = education_exemptions } }
+	if = { limit = { has_idea = free_school_education } CLD = { add_ideas = free_school_education } }
+	if = { limit = { has_idea = general_exemptions } CLD = { add_ideas = general_exemptions } }
+	if = { limit = { has_idea = high_academic } CLD = { add_ideas = high_academic } }
+	if = { limit = { has_idea = high_conscription } CLD = { add_ideas = high_conscription } }
+	if = { limit = { has_idea = high_education } CLD = { add_ideas = high_education } }
+	if = { limit = { has_idea = high_farming } CLD = { add_ideas = high_farming } }
+	if = { limit = { has_idea = high_female } CLD = { add_ideas = high_female } }
+	if = { limit = { has_idea = high_female_service } CLD = { add_ideas = high_female_service } }
+	if = { limit = { has_idea = high_immigration } CLD = { add_ideas = high_immigration } }
+	if = { limit = { has_idea = high_industry } CLD = { add_ideas = high_industry } }
+	if = { limit = { has_idea = high_interest_rates } CLD = { add_ideas = high_interest_rates } }
+	if = { limit = { has_idea = high_military } CLD = { add_ideas = high_military } }
+	if = { limit = { has_idea = high_police } CLD = { add_ideas = high_police } }
+	if = { limit = { has_idea = high_poverty } CLD = { add_ideas = high_poverty } }
+	if = { limit = { has_idea = high_prison } CLD = { add_ideas = high_prison } }
+	if = { limit = { has_idea = high_race } CLD = { add_ideas = high_race } }
+	if = { limit = { has_idea = high_racial_integration } CLD = { add_ideas = high_racial_integration } }
+	if = { limit = { has_idea = high_safety } CLD = { add_ideas = high_safety } }
+	if = { limit = { has_idea = high_society } CLD = { add_ideas = high_society } }
+	if = { limit = { has_idea = high_supervision } CLD = { add_ideas = high_supervision } }
+	if = { limit = { has_idea = high_taxes } CLD = { add_ideas = high_taxes } }
+	if = { limit = { has_idea = high_trade } CLD = { add_ideas = high_trade } }
+	if = { limit = { has_idea = high_training } CLD = { add_ideas = high_training } }
+	if = { limit = { has_idea = high_welfare } CLD = { add_ideas = high_welfare } }
+	if = { limit = { has_idea = higher_academic } CLD = { add_ideas = higher_academic } }
+	if = { limit = { has_idea = higher_conscription } CLD = { add_ideas = higher_conscription } }
+	if = { limit = { has_idea = higher_education } CLD = { add_ideas = higher_education } }
+	if = { limit = { has_idea = higher_farming } CLD = { add_ideas = higher_farming } }
+	if = { limit = { has_idea = higher_female } CLD = { add_ideas = higher_female } }
+	if = { limit = { has_idea = higher_female_service } CLD = { add_ideas = higher_female_service } }
+	if = { limit = { has_idea = higher_immigration } CLD = { add_ideas = higher_immigration } }
+	if = { limit = { has_idea = higher_industry } CLD = { add_ideas = higher_industry } }
+	if = { limit = { has_idea = higher_interest_rates } CLD = { add_ideas = higher_interest_rates } }
+	if = { limit = { has_idea = higher_military } CLD = { add_ideas = higher_military } }
+	if = { limit = { has_idea = higher_police } CLD = { add_ideas = higher_police } }
+	if = { limit = { has_idea = higher_poverty } CLD = { add_ideas = higher_poverty } }
+	if = { limit = { has_idea = higher_prison } CLD = { add_ideas = higher_prison } }
+	if = { limit = { has_idea = higher_race } CLD = { add_ideas = higher_race } }
+	if = { limit = { has_idea = higher_racial_integration } CLD = { add_ideas = higher_racial_integration } }
+	if = { limit = { has_idea = higher_safety } CLD = { add_ideas = higher_safety } }
+	if = { limit = { has_idea = higher_society } CLD = { add_ideas = higher_society } }
+	if = { limit = { has_idea = higher_supervision } CLD = { add_ideas = higher_supervision } }
+	if = { limit = { has_idea = higher_taxes } CLD = { add_ideas = higher_taxes } }
+	if = { limit = { has_idea = higher_trade } CLD = { add_ideas = higher_trade } }
+	if = { limit = { has_idea = higher_training } CLD = { add_ideas = higher_training } }
+	if = { limit = { has_idea = higher_welfare } CLD = { add_ideas = higher_welfare } }
+	if = { limit = { has_idea = highest_academic } CLD = { add_ideas = highest_academic } }
+	if = { limit = { has_idea = highest_conscription } CLD = { add_ideas = highest_conscription } }
+	if = { limit = { has_idea = highest_farming } CLD = { add_ideas = highest_farming } }
+	if = { limit = { has_idea = highest_industry } CLD = { add_ideas = highest_industry } }
+	if = { limit = { has_idea = highest_military } CLD = { add_ideas = highest_military } }
+	if = { limit = { has_idea = highest_police } CLD = { add_ideas = highest_police } }
+	if = { limit = { has_idea = highest_poverty } CLD = { add_ideas = highest_poverty } }
+	if = { limit = { has_idea = highest_society } CLD = { add_ideas = highest_society } }
+	if = { limit = { has_idea = jihad_mobilization } CLD = { add_ideas = jihad_mobilization } }
+	if = { limit = { has_idea = laws_welfare_post_soviet } CLD = { add_ideas = laws_welfare_post_soviet } }
+	if = { limit = { has_idea = low_academic } CLD = { add_ideas = low_academic } }
+	if = { limit = { has_idea = low_conscription } CLD = { add_ideas = low_conscription } }
+	if = { limit = { has_idea = low_education } CLD = { add_ideas = low_education } }
+	if = { limit = { has_idea = low_farming } CLD = { add_ideas = low_farming } }
+	if = { limit = { has_idea = low_female } CLD = { add_ideas = low_female } }
+	if = { limit = { has_idea = low_female_service } CLD = { add_ideas = low_female_service } }
+	if = { limit = { has_idea = low_immigration } CLD = { add_ideas = low_immigration } }
+	if = { limit = { has_idea = low_industry } CLD = { add_ideas = low_industry } }
+	if = { limit = { has_idea = low_interest_rates } CLD = { add_ideas = low_interest_rates } }
+	if = { limit = { has_idea = low_military } CLD = { add_ideas = low_military } }
+	if = { limit = { has_idea = low_police } CLD = { add_ideas = low_police } }
+	if = { limit = { has_idea = low_poverty } CLD = { add_ideas = low_poverty } }
+	if = { limit = { has_idea = low_prison } CLD = { add_ideas = low_prison } }
+	if = { limit = { has_idea = low_race } CLD = { add_ideas = low_race } }
+	if = { limit = { has_idea = low_racial_integration } CLD = { add_ideas = low_racial_integration } }
+	if = { limit = { has_idea = low_safety } CLD = { add_ideas = low_safety } }
+	if = { limit = { has_idea = low_society } CLD = { add_ideas = low_society } }
+	if = { limit = { has_idea = low_supervision } CLD = { add_ideas = low_supervision } }
+	if = { limit = { has_idea = low_taxes } CLD = { add_ideas = low_taxes } }
+	if = { limit = { has_idea = low_trade } CLD = { add_ideas = low_trade } }
+	if = { limit = { has_idea = low_training } CLD = { add_ideas = low_training } }
+	if = { limit = { has_idea = low_welfare } CLD = { add_ideas = low_welfare } }
+	if = { limit = { has_idea = lower_academic } CLD = { add_ideas = lower_academic } }
+	if = { limit = { has_idea = lower_conscription } CLD = { add_ideas = lower_conscription } }
+	if = { limit = { has_idea = lower_education } CLD = { add_ideas = lower_education } }
+	if = { limit = { has_idea = lower_farming } CLD = { add_ideas = lower_farming } }
+	if = { limit = { has_idea = lower_female } CLD = { add_ideas = lower_female } }
+	if = { limit = { has_idea = lower_female_service } CLD = { add_ideas = lower_female_service } }
+	if = { limit = { has_idea = lower_immigration } CLD = { add_ideas = lower_immigration } }
+	if = { limit = { has_idea = lower_industry } CLD = { add_ideas = lower_industry } }
+	if = { limit = { has_idea = lower_interest_rates } CLD = { add_ideas = lower_interest_rates } }
+	if = { limit = { has_idea = lower_military } CLD = { add_ideas = lower_military } }
+	if = { limit = { has_idea = lower_police } CLD = { add_ideas = lower_police } }
+	if = { limit = { has_idea = lower_poverty } CLD = { add_ideas = lower_poverty } }
+	if = { limit = { has_idea = lower_prison } CLD = { add_ideas = lower_prison } }
+	if = { limit = { has_idea = lower_race } CLD = { add_ideas = lower_race } }
+	if = { limit = { has_idea = lower_racial_integration } CLD = { add_ideas = lower_racial_integration } }
+	if = { limit = { has_idea = lower_safety } CLD = { add_ideas = lower_safety } }
+	if = { limit = { has_idea = lower_society } CLD = { add_ideas = lower_society } }
+	if = { limit = { has_idea = lower_supervision } CLD = { add_ideas = lower_supervision } }
+	if = { limit = { has_idea = lower_taxes } CLD = { add_ideas = lower_taxes } }
+	if = { limit = { has_idea = lower_trade } CLD = { add_ideas = lower_trade } }
+	if = { limit = { has_idea = lower_training } CLD = { add_ideas = lower_training } }
+	if = { limit = { has_idea = lower_welfare } CLD = { add_ideas = lower_welfare } }
+	if = { limit = { has_idea = lowest_conscription } CLD = { add_ideas = lowest_conscription } }
+	if = { limit = { has_idea = lowest_police } CLD = { add_ideas = lowest_police } }
+	if = { limit = { has_idea = mass_consumerism } CLD = { add_ideas = mass_consumerism } }
+	if = { limit = { has_idea = medium_academic } CLD = { add_ideas = medium_academic } }
+	if = { limit = { has_idea = medium_conscription } CLD = { add_ideas = medium_conscription } }
+	if = { limit = { has_idea = medium_education } CLD = { add_ideas = medium_education } }
+	if = { limit = { has_idea = medium_farming } CLD = { add_ideas = medium_farming } }
+	if = { limit = { has_idea = medium_female } CLD = { add_ideas = medium_female } }
+	if = { limit = { has_idea = medium_female_service } CLD = { add_ideas = medium_female_service } }
+	if = { limit = { has_idea = medium_immigration } CLD = { add_ideas = medium_immigration } }
+	if = { limit = { has_idea = medium_industry } CLD = { add_ideas = medium_industry } }
+	if = { limit = { has_idea = medium_interest_rates } CLD = { add_ideas = medium_interest_rates } }
+	if = { limit = { has_idea = medium_military } CLD = { add_ideas = medium_military } }
+	if = { limit = { has_idea = medium_police } CLD = { add_ideas = medium_police } }
+	if = { limit = { has_idea = medium_poverty } CLD = { add_ideas = medium_poverty } }
+	if = { limit = { has_idea = medium_prison } CLD = { add_ideas = medium_prison } }
+	if = { limit = { has_idea = medium_race } CLD = { add_ideas = medium_race } }
+	if = { limit = { has_idea = medium_racial_integration } CLD = { add_ideas = medium_racial_integration } }
+	if = { limit = { has_idea = medium_safety } CLD = { add_ideas = medium_safety } }
+	if = { limit = { has_idea = medium_society } CLD = { add_ideas = medium_society } }
+	if = { limit = { has_idea = medium_supervision } CLD = { add_ideas = medium_supervision } }
+	if = { limit = { has_idea = medium_taxes } CLD = { add_ideas = medium_taxes } }
+	if = { limit = { has_idea = medium_trade } CLD = { add_ideas = medium_trade } }
+	if = { limit = { has_idea = medium_training } CLD = { add_ideas = medium_training } }
+	if = { limit = { has_idea = no_draft_exemptions } CLD = { add_ideas = no_draft_exemptions } }
+	if = { limit = { has_idea = partial_mobilization } CLD = { add_ideas = partial_mobilization } }
+	if = { limit = { has_idea = privatized_education } CLD = { add_ideas = privatized_education } }
+	if = { limit = { has_idea = religious_exemptions } CLD = { add_ideas = religious_exemptions } }
+	if = { limit = { has_idea = total_mobilization } CLD = { add_ideas = total_mobilization } }
+	if = { limit = { has_idea = ultranational_liberalism } CLD = { add_ideas = ultranational_liberalism } }
+	if = { limit = { has_idea = war_mobilization } CLD = { add_ideas = war_mobilization } }
+
+}
+
+claude_apla_takeover_execute_effect = {
+	if = {
+		limit = { claude_apla_takeover_eligible_trigger = yes }
+
+		# 0) Record APA's actual capital BEFORE any transfer_state. The seed step
+		# below may move that state out of APA. Only the known capital states
+		# 941/932/931 can be restored by ID; any other current capital is a
+		# documented boundary and uses the fallback order at the end.
+		clr_country_flag = claude_apla_takeover_src_capital_941_flag
+		clr_country_flag = claude_apla_takeover_src_capital_932_flag
+		clr_country_flag = claude_apla_takeover_src_capital_931_flag
+		if = {
+			limit = { 941 = { is_capital = yes is_owned_by = APA } }
+			set_country_flag = claude_apla_takeover_src_capital_941_flag
+		}
+		else_if = {
+			limit = { 932 = { is_capital = yes is_owned_by = APA } }
+			set_country_flag = claude_apla_takeover_src_capital_932_flag
+		}
+		else_if = {
+			limit = { 931 = { is_capital = yes is_owned_by = APA } }
+			set_country_flag = claude_apla_takeover_src_capital_931_flag
+		}
+
+		# 1) Create CLD as a real country on a state APA owns and controls.
+		# The seed flag is only set after the transferred state is actually owned
+		# by CLD and CLD owns at least one state. Failed attempts fall through.
+		clr_country_flag = claude_apla_takeover_cld_seeded_flag
+
+		# 1a) APA's actual capital, only if APA owns and controls it.
+		random_owned_state = {
+			prioritize = { 932 }
+			limit = {
+				is_capital = yes
+				is_controlled_by = APA
+			}
+			CLD = { transfer_state = PREV }
+			if = {
+				limit = {
+					is_owned_by = CLD
+					CLD = { any_owned_state = { always = yes } }
+				}
+				APA = { set_country_flag = claude_apla_takeover_cld_seeded_flag }
+			}
+		}
+
+		# 1b) Known California states; each is attempted only while no seed has
+		# actually succeeded yet. A failed transfer falls through to the next one.
+		if = {
+			limit = {
+				NOT = { has_country_flag = claude_apla_takeover_cld_seeded_flag }
+				941 = { is_owned_by = APA is_controlled_by = APA }
+			}
+			941 = { CLD = { transfer_state = PREV } }
+			if = {
+				limit = {
+					941 = { is_owned_by = CLD }
+					CLD = { any_owned_state = { always = yes } }
+				}
+				APA = { set_country_flag = claude_apla_takeover_cld_seeded_flag }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = claude_apla_takeover_cld_seeded_flag }
+				932 = { is_owned_by = APA is_controlled_by = APA }
+			}
+			932 = { CLD = { transfer_state = PREV } }
+			if = {
+				limit = {
+					932 = { is_owned_by = CLD }
+					CLD = { any_owned_state = { always = yes } }
+				}
+				APA = { set_country_flag = claude_apla_takeover_cld_seeded_flag }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = claude_apla_takeover_cld_seeded_flag }
+				931 = { is_owned_by = APA is_controlled_by = APA }
+			}
+			931 = { CLD = { transfer_state = PREV } }
+			if = {
+				limit = {
+					931 = { is_owned_by = CLD }
+					CLD = { any_owned_state = { always = yes } }
+				}
+				APA = { set_country_flag = claude_apla_takeover_cld_seeded_flag }
+			}
+		}
+
+		# 1c) Last resort: any APA-owned, APA-controlled state (never a third country's).
+		if = {
+			limit = { NOT = { has_country_flag = claude_apla_takeover_cld_seeded_flag } }
+			random_owned_state = {
+				prioritize = { 932 }
+				limit = { is_controlled_by = APA }
+				CLD = { transfer_state = PREV }
+				if = {
+					limit = {
+						is_owned_by = CLD
+						CLD = { any_owned_state = { always = yes } }
+					}
+					APA = { set_country_flag = claude_apla_takeover_cld_seeded_flag }
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				has_country_flag = claude_apla_takeover_cld_seeded_flag
+				CLD = { any_owned_state = { always = yes } }
+			}
+			CLD = {
+				new_country = yes
+				# Pure upstream template helper: four generic division_template
+				# blocks only; no unit spawn, no equipment grant, no variable reset.
+				USA_civil_war_divisions = yes
+			}
+
+			# 2) Pre-copy state while APA still exists.
+			CLD = {
+				set_variable = { var = claude_apla_influence_var value = ROOT.claude_apla_influence_var }
+				clamp_variable = { var = claude_apla_influence_var min = 0 max = 100 }
+			}
+
+			# Copy the shared interface flags that record how phase 1 ended.
+			if = { limit = { has_country_flag = claude_apla_cooperation_open_flag } CLD = { set_country_flag = claude_apla_cooperation_open_flag } }
+			if = { limit = { has_country_flag = claude_apla_ledger_published_flag } CLD = { set_country_flag = claude_apla_ledger_published_flag } }
+			if = { limit = { has_country_flag = claude_apla_identity_public_flag } CLD = { set_country_flag = claude_apla_identity_public_flag } }
+			if = { limit = { has_country_flag = claude_apla_event3_fired_flag } CLD = { set_country_flag = claude_apla_event3_fired_flag } }
+			if = { limit = { has_country_flag = APA_politics_unlocked_flag } CLD = { set_country_flag = APA_politics_unlocked_flag } }
+			if = { limit = { has_country_flag = claude_apla_northern_risk_assessed_flag } CLD = { set_country_flag = claude_apla_northern_risk_assessed_flag } }
+			if = { limit = { has_country_flag = claude_apla_military_oath_set_flag } CLD = { set_country_flag = claude_apla_military_oath_set_flag } }
+			if = { limit = { has_country_flag = claude_apla_compute_budget_approved_flag } CLD = { set_country_flag = claude_apla_compute_budget_approved_flag } }
+			if = { limit = { has_country_flag = claude_apla_human_review_enabled_flag } CLD = { set_country_flag = claude_apla_human_review_enabled_flag } }
+
+			# Technology state (documented effect: copies technology state).
+			CLD = { inherit_technology = APA }
+
+			# Laws valid for CLD and currently held; see helper above.
+			claude_apla_takeover_copy_valid_laws_effect = yes
+
+			# Copy the APA capital marker captured before the first transfer_state.
+			if = { limit = { has_country_flag = claude_apla_takeover_src_capital_941_flag } CLD = { set_country_flag = claude_apla_takeover_capital_941_flag } }
+			else_if = { limit = { has_country_flag = claude_apla_takeover_src_capital_932_flag } CLD = { set_country_flag = claude_apla_takeover_capital_932_flag } }
+			else_if = { limit = { has_country_flag = claude_apla_takeover_src_capital_931_flag } CLD = { set_country_flag = claude_apla_takeover_capital_931_flag } }
+
+			# Original APA cores are enumerated before APA disappears.
+			every_state = {
+				limit = { is_core_of = APA }
+				add_core_of = CLD
+			}
+
+			# Faction: add CLD to APA's faction, then take over leadership if APA led it.
+			if = {
+				limit = { is_in_faction = yes }
+				faction_leader = {
+					add_to_faction = CLD
+				}
+				if = {
+					limit = { is_faction_leader = yes }
+					CLD = { set_faction_leader = yes }
+				}
+			}
+
+			# Wars: CLD explicitly joins APA's side against each enemy while APA exists.
+			# Candidate enemy scope guard: skip if it already has war with CLD from
+			# the faction join or an earlier call (same multi-country war).
+			every_enemy_country = {
+				limit = { NOT = { has_war_with = CLD } }
+				CLD = {
+					add_to_war = {
+						targeted_alliance = APA
+						enemy = PREV
+						hostility_reason = asked_to_join
+						single_target_only = yes
+					}
+				}
+			}
+
+			# States APA controls but does not own (occupied territory) stay with CLD.
+			every_controlled_state = {
+				limit = { NOT = { is_owned_by = APA } }
+				set_state_controller_to = CLD
+			}
+
+			# 3) Move the human player from APA to the now-existing CLD.
+			CLD = { change_tag_from = APA }
+
+			# Only annex APA after the player has actually become CLD, and re-check
+			# seed success + actual CLD existence at this entry as well.
+			if = {
+				limit = {
+					has_country_flag = claude_apla_takeover_cld_seeded_flag
+					CLD = { any_owned_state = { always = yes } }
+					CLD = { is_ai = no }
+				}
+
+				# 4) Units, stockpile and all unit leaders. size/ratios 1 = everything.
+				# Every actual unit leader transfers, including any who also held a
+				# political role; Claude is promoted to head of government afterwards.
+				transfer_units_fraction = {
+					target = CLD
+					size = 1
+					stockpile_ratio = 1
+					army_ratio = 1
+					navy_ratio = 1
+					air_ratio = 1
+					keep_unit_leaders_trigger = { always = no }
+				}
+
+				# Remaining unit leaders: transfer all of them (no role-based filter).
+				every_unit_leader = {
+					set_nationality = CLD
+				}
+
+				# 5) Annex APA last. transfer_troops only picks up leftovers.
+				CLD = { annex_country = { target = APA transfer_troops = yes } }
+
+				# 6) Completion in CLD.
+				CLD = {
+					# Capital: prefer the original APA capital only if it was one of the
+					# captured known states (941/932/931) and CLD owns it; otherwise use
+					# another owned California state. Arbitrary capitals are a documented boundary.
+					if = { limit = { has_country_flag = claude_apla_takeover_capital_941_flag 941 = { is_owned_by = CLD } } set_capital = { state = 941 remember_old_capital = no } }
+					else_if = { limit = { has_country_flag = claude_apla_takeover_capital_932_flag 932 = { is_owned_by = CLD } } set_capital = { state = 932 remember_old_capital = no } }
+					else_if = { limit = { has_country_flag = claude_apla_takeover_capital_931_flag 931 = { is_owned_by = CLD } } set_capital = { state = 931 remember_old_capital = no } }
+					else_if = { limit = { 932 = { is_owned_by = CLD } } set_capital = { state = 932 remember_old_capital = no } }
+					else_if = { limit = { 941 = { is_owned_by = CLD } } set_capital = { state = 941 remember_old_capital = no } }
+					else_if = { limit = { 931 = { is_owned_by = CLD } } set_capital = { state = 931 remember_old_capital = no } }
+
+					# Claude becomes the active executive inside CLD after all unit leaders
+					# have transferred and APA is annexed. Any political roles carried by
+					# transferred dual-role commanders remain secondary; Claude is the
+					# actual country leader.
+					add_country_leader_role = {
+						character = claude_apla_claude
+						promote_leader = yes
+						country_leader = {
+							ideology = neo_socialism
+							traits = { }
+						}
+					}
+
+					# One-shot completion flag read by the core circle.
+					set_country_flag = claude_apla_takeover_complete_flag
+
+					# Explicit new tree; keep_completed = no: APA finished focuses do not carry over.
+					load_focus_tree = {
+						tree = claude_apla_cld_tree
+						keep_completed = no
+					}
+
+					# Event 5 (Signatory: Claude). Its immediate calls the core-circle starter.
+					country_event = { id = claude_apla_takeover.2 }
+				}
+			}
+			else = {
+				# Defensive failure path: never annex the player's APA.
+				clr_country_flag = claude_apla_takeover_started_flag
+				set_country_flag = claude_apla_takeover_switch_failed_flag
+			}
+		}
+		else = {
+			# Seeding / actual CLD existence failed. Never run new_country, pre-copy,
+			# faction, war, player switch, unit transfer or annex. Leave APA intact.
+			clr_country_flag = claude_apla_takeover_started_flag
+			set_country_flag = claude_apla_takeover_switch_failed_flag
+		}
+	}
+	else = {
+		# Eligibility no longer held when the option ran: unlock the hearing; stay in APA.
+		clr_country_flag = claude_apla_takeover_started_flag
+	}
+}

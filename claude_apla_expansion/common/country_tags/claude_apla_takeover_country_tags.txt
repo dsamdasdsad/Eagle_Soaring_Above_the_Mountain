@@ -1,0 +1,3 @@
+# Claude: Temporary Authority - real successor country tag.
+# CLD is not defined in any vanilla 1.20.2.1 or The Fire Rises 1.0.9.1c country_tags file.
+CLD = "countries/claude_apla_cld_country.txt"

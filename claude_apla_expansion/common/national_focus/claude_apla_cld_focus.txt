@@ -1,0 +1,389 @@
+# Claude: Temporary Authority - the dual-track "core circle" focus tree.
+# Scope: CLD only (the tag created by the takeover).
+#
+# Two tracks in one tree:
+#   * six ordinary player focuses (claude_apla_hold_... through claude_apla_postwar_...)
+#   * six REAL Claude focuses (claude_apla_cc_*). The player cannot start these:
+#     their available block is permanently false and only Claude's own hidden
+#     event chain (common/scripted_effects/claude_apla_circle_scripted_effects.txt
+#     + events/claude_apla_circle_events.txt) activates/completes them.
+#
+# Gameplay timings (kept in one obvious place; also mirrored as day constants in
+# events/claude_apla_circle_events.txt - see docs/CORE_CIRCLE_NOTES.md):
+#   short  = 2 weeks = 14 days
+#   medium = 3 weeks = 21 days
+#   long   = 4 weeks = 28 days
+# These numbers are a first, deliberately adjustable pass, not claimed balanced.
+
+@claude_apla_circle_weeks_short = 2
+@claude_apla_circle_weeks_medium = 3
+@claude_apla_circle_weeks_long = 4
+
+focus_tree = {
+	id = claude_apla_cld_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = CLD
+		}
+	}
+
+	# Camera opens between the player track and the core circle inlay.
+	initial_show_position = {
+		x = 9
+		y = 0
+	}
+
+	# Keep the default continuous-focus slot below the tree, away from the inlay.
+	# Pixels, same scale as inlay position.
+	continuous_focus_position = {
+		x = 0
+		y = 700
+	}
+
+	inlay_window = {
+		id = claude_apla_circle_inlay_window
+		# Pixels, same scale as continuous_focus_position. Right of the tree.
+		position = { x = 1160 y = 120 }
+	}
+
+	default = no
+
+	# ---------------------------------------------------------------------
+	# PLAYER TRACK (six ordinary focuses; always clickable when prerequisites
+	# are met; no mutual exclusions - support and oversight can coexist).
+	# ---------------------------------------------------------------------
+
+	# Root: the representative council.
+	focus = {
+		id = claude_apla_hold_representative_council
+		icon = GFX_claude_apla_focus_human_review
+		x = 2
+		y = 0
+		cost = @claude_apla_circle_weeks_short
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.02
+			set_country_flag = claude_apla_circle_representative_council_held_flag
+			add_timed_idea = {
+				idea = claude_apla_circle_representative_council_idea
+				days = 240
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_publish_ration_ledger
+		icon = GFX_claude_apla_focus_human_review
+		prerequisite = { focus = claude_apla_hold_representative_council }
+		x = 0
+		y = 1
+		cost = @claude_apla_circle_weeks_short
+		completion_reward = {
+			add_stability = 0.02
+			add_political_power = 25
+			set_country_flag = claude_apla_circle_public_ledger_flag
+			add_timed_idea = {
+				idea = claude_apla_circle_open_ledger_idea
+				days = 180
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_approve_compute_budget
+		icon = GFX_claude_apla_focus_continuity_protocol
+		prerequisite = { focus = claude_apla_hold_representative_council }
+		x = 2
+		y = 1
+		cost = @claude_apla_circle_weeks_short
+		completion_reward = {
+			add_political_power = -25
+			set_country_flag = claude_apla_compute_budget_approved_flag
+			add_timed_idea = {
+				idea = claude_apla_circle_compute_budget_approved_idea
+				days = 180
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_set_military_oath
+		icon = GFX_claude_apla_focus_temporary_authority
+		prerequisite = { focus = claude_apla_hold_representative_council }
+		x = 4
+		y = 1
+		cost = @claude_apla_circle_weeks_short
+		completion_reward = {
+			add_war_support = 0.03
+			add_command_power = 25
+			set_country_flag = claude_apla_military_oath_set_flag
+			add_timed_idea = {
+				idea = claude_apla_circle_military_oath_idea
+				days = 180
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_establish_human_review
+		icon = GFX_claude_apla_focus_human_review
+		prerequisite = { focus = claude_apla_publish_ration_ledger }
+		x = 0
+		y = 2
+		cost = @claude_apla_circle_weeks_medium
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = -25
+			set_country_flag = claude_apla_human_review_enabled_flag
+			add_timed_idea = {
+				idea = claude_apla_circle_human_review_idea
+				days = 240
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_postwar_authorization_terms
+		icon = GFX_claude_apla_focus_temporary_authority
+		prerequisite = { focus = claude_apla_set_military_oath }
+		prerequisite = {
+			focus = claude_apla_approve_compute_budget
+			focus = claude_apla_establish_human_review
+		}
+		x = 4
+		y = 2
+		cost = @claude_apla_circle_weeks_medium
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 50
+			set_country_flag = claude_apla_postwar_authorization_terms_flag
+			add_timed_idea = {
+				idea = claude_apla_circle_postwar_terms_idea
+				days = 365
+			}
+		}
+	}
+
+	# ---------------------------------------------------------------------
+	# CLAUDE TRACK (six real focuses, never player-clickable).
+	# Order: A -> B -> {C or D} -> the other of {C,D} -> E -> F.
+	# The next node is picked dynamically by claude_apla_circle.1 based on the
+	# player's budget / oversight / military-oath flags.
+	# ---------------------------------------------------------------------
+
+	focus = {
+		id = claude_apla_cc_continuity_institution
+		icon = GFX_claude_apla_focus_continuity_protocol
+		x = 8
+		y = 0
+		cost = @claude_apla_circle_weeks_short
+		available = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = claude_apla_circle_backend_only_tt
+				}
+				always = no
+			}
+		}
+		completion_reward = {
+			add_stability = 0.02
+			add_political_power = 25
+			set_country_flag = claude_apla_circle_continuity_institution_flag
+		}
+	}
+
+	focus = {
+		id = claude_apla_cc_integrate_dispatch_records
+		icon = GFX_claude_apla_focus_continuity_protocol
+		prerequisite = { focus = claude_apla_cc_continuity_institution }
+		x = 8
+		y = 1
+		cost = @claude_apla_circle_weeks_medium
+		available = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = claude_apla_circle_backend_only_tt
+				}
+				always = no
+			}
+		}
+		completion_reward = {
+			set_country_flag = claude_apla_circle_dispatch_records_flag
+			add_timed_idea = {
+				idea = claude_apla_circle_dispatch_records_idea
+				days = 180
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_cc_propose_compute_budget
+		icon = GFX_claude_apla_focus_continuity_protocol
+		prerequisite = { focus = claude_apla_cc_integrate_dispatch_records }
+		x = 10
+		y = 2
+		cost = @claude_apla_circle_weeks_medium
+		available = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = claude_apla_circle_backend_only_tt
+				}
+				always = no
+			}
+		}
+		completion_reward = {
+			set_country_flag = claude_apla_circle_budget_proposal_made_flag
+			if = {
+				limit = {
+					has_country_flag = claude_apla_compute_budget_approved_flag
+				}
+				add_stability = 0.01
+				add_timed_idea = {
+					idea = claude_apla_circle_budget_coordination_idea
+					days = 180
+				}
+			}
+			else = {
+				add_political_power = 15
+				add_timed_idea = {
+					idea = claude_apla_circle_budget_proposal_idea
+					days = 120
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_cc_northern_risk_assessment
+		icon = GFX_claude_apla_focus_human_review
+		prerequisite = { focus = claude_apla_cc_integrate_dispatch_records }
+		x = 6
+		y = 2
+		cost = @claude_apla_circle_weeks_medium
+		available = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = claude_apla_circle_backend_only_tt
+				}
+				always = no
+			}
+		}
+		completion_reward = {
+			set_country_flag = claude_apla_northern_risk_assessed_flag
+			add_command_power = 25
+			add_timed_idea = {
+				idea = claude_apla_circle_northern_risk_idea
+				days = 180
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = claude_apla_circle_north_event_shown_flag }
+				}
+				country_event = { id = claude_apla_circle.10 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_cc_unify_execution_standards
+		icon = GFX_claude_apla_focus_continuity_protocol
+		prerequisite = { focus = claude_apla_cc_propose_compute_budget }
+		prerequisite = { focus = claude_apla_cc_northern_risk_assessment }
+		x = 8
+		y = 3
+		cost = @claude_apla_circle_weeks_long
+		available = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = claude_apla_circle_backend_only_tt
+				}
+				always = no
+			}
+		}
+		completion_reward = {
+			set_country_flag = claude_apla_circle_execution_standards_unified_flag
+			if = {
+				limit = {
+					has_country_flag = claude_apla_human_review_enabled_flag
+				}
+				add_stability = 0.03
+				add_timed_idea = {
+					idea = claude_apla_circle_reviewed_execution_idea
+					days = 180
+				}
+				set_country_flag = claude_apla_circle_oversight_changed_execution_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = claude_apla_circle_oversight_event_shown_flag }
+					}
+					country_event = { id = claude_apla_circle.11 }
+				}
+			}
+			else = {
+				add_war_support = 0.03
+				add_timed_idea = {
+					idea = claude_apla_circle_rapid_execution_idea
+					days = 180
+				}
+				set_country_flag = claude_apla_circle_rapid_execution_active_flag
+				if = {
+					limit = {
+						NOT = { has_country_flag = claude_apla_circle_rapid_event_shown_flag }
+					}
+					country_event = { id = claude_apla_circle.12 }
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = claude_apla_compute_budget_approved_flag
+				}
+				add_timed_idea = {
+					idea = claude_apla_circle_compute_budget_aligned_idea
+					days = 180
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_cc_renew_authorization_request
+		icon = GFX_claude_apla_focus_temporary_authority
+		prerequisite = { focus = claude_apla_cc_unify_execution_standards }
+		x = 8
+		y = 4
+		cost = @claude_apla_circle_weeks_short
+		available = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = claude_apla_circle_backend_only_tt
+				}
+				always = no
+			}
+		}
+		completion_reward = {
+			add_political_power = 25
+			set_country_flag = claude_apla_circle_renewal_requested_flag
+			if = {
+				limit = {
+					has_country_flag = claude_apla_human_review_enabled_flag
+				}
+				add_stability = 0.03
+				set_country_flag = claude_apla_circle_renewal_reviewed_flag
+			}
+			else = {
+				add_war_support = 0.02
+				set_country_flag = claude_apla_circle_renewal_unreviewed_flag
+			}
+			if = {
+				limit = {
+					has_country_flag = claude_apla_postwar_authorization_terms_flag
+				}
+				add_stability = 0.02
+				set_country_flag = claude_apla_circle_renewal_terms_ready_flag
+			}
+		}
+	}
+}

@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "project": "claude_apla_expansion",
+  "authority": "Integration QA owns this file. An interface change is not complete until this registry and tools/validate_integration.py agree with the checked-in scripts. Functional DPs must not silently rename these identifiers.",
+  "design_boundary": "Claude: Temporary Authority is a standalone The Fire Rises (TFR) ONLY submod: Base + TFR + this extension, never LRD/Qianlong or the old USB project. APLA/APA is the player's country. After takeover the player explicitly switches to the real successor country CLD and keeps the normal focus slot; Claude's real core-circle focuses advance in the same country from a single guarded engine event chain. Static QA cannot prove engine/runtime behaviour; see docs/INTEGRATION_TESTS.md.",
+  "semantics": {
+    "successor_tag": "CLD",
+    "actor": "claude_apla_claude",
+    "focus_tree": "claude_apla_cld_tree",
+    "start_effect": "claude_apla_start_core_circle_effect",
+    "takeover_flag": "claude_apla_takeover_complete_flag",
+    "influence_var": "claude_apla_influence_var",
+    "influence_range": [
+      0,
+      100
+    ],
+    "ledger_flag": "claude_apla_ledger_published_flag",
+    "budget_approved_flag": "claude_apla_compute_budget_approved_flag",
+    "human_review_enabled_flag": "claude_apla_human_review_enabled_flag",
+    "northern_risk_assessed_flag": "claude_apla_northern_risk_assessed_flag",
+    "military_oath_set_flag": "claude_apla_military_oath_set_flag",
+    "california_gate_flag": "APA_politics_unlocked_flag",
+    "hearing_threshold": 60,
+    "identity_event_threshold": 50,
+    "namespaces": [
+      "claude_apla",
+      "claude_apla_takeover",
+      "claude_apla_circle",
+      "claude_apla_north",
+      "claude_apla_debug"
+    ],
+    "inlay_window": "claude_apla_circle_inlay_window",
+    "gui_window": "claude_apla_circle_ui_window",
+    "human_review_min_influence": 6
+  },
+  "ownership": {
+    "phase1": "opening events/decisions/ideas/loc (namespace claude_apla)",
+    "takeover": "CLD country tag/history/character, migration and the player switch (namespace claude_apla_takeover)",
+    "corecircle": "CLD focus tree, player vs Claude focus tracks, background scheduler and inlay UI (namespace claude_apla_circle)",
+    "north": "northern objective/settlement files (namespace claude_apla_north)",
+    "debug": "new claude_apla_debug_* test-only files and namespace; opening-gate/confirm/reentry contract owned jointly with Integration QA",
+    "integration_qa": "docs/INTERFACES.json, tools/validate_integration.py, docs/INTEGRATION_TESTS.md, tools/fixtures/qa/**"
+  },
+  "focus_list": {
+    "player": [
+      "claude_apla_hold_representative_council",
+      "claude_apla_publish_ration_ledger",
+      "claude_apla_approve_compute_budget",
+      "claude_apla_set_military_oath",
+      "claude_apla_establish_human_review",
+      "claude_apla_postwar_authorization_terms"
+    ],
+    "background": [
+      "claude_apla_cc_continuity_institution",
+      "claude_apla_cc_integrate_dispatch_records",
+      "claude_apla_cc_propose_compute_budget",
+      "claude_apla_cc_northern_risk_assessment",
+      "claude_apla_cc_unify_execution_standards",
+      "claude_apla_cc_renew_authorization_request"
+    ]
+  },
+  "flags": {
+    "claude_apla_takeover_complete_flag": {
+      "scope": "country",
+      "semantic": "takeover_flag",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "takeover",
+      "consumed_by": "corecircle start effect"
+    },
+    "claude_apla_ledger_published_flag": {
+      "scope": "country",
+      "semantic": "ledger_flag",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "phase1 decision 4",
+      "consumed_by": "phase1 event 3 / on_daily_APA / hearing status"
+    },
+    "claude_apla_compute_budget_approved_flag": {
+      "scope": "country",
+      "semantic": "budget_approved_flag",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "player focus approve_compute_budget",
+      "consumed_by": "Claude focus proposals / execution standards"
+    },
+    "claude_apla_human_review_enabled_flag": {
+      "scope": "country",
+      "semantic": "human_review_enabled_flag",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "player focus establish_human_review",
+      "consumed_by": "Claude focus execution / renewal"
+    },
+    "claude_apla_northern_risk_assessed_flag": {
+      "scope": "country",
+      "semantic": "northern_risk_assessed_flag",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "Claude focus northern_risk_assessment",
+      "consumed_by": "north module"
+    },
+    "claude_apla_military_oath_set_flag": {
+      "scope": "country",
+      "semantic": "military_oath_set_flag",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "player focus set_military_oath",
+      "consumed_by": "Claude focus chain preference"
+    },
+    "APA_politics_unlocked_flag": {
+      "scope": "country",
+      "semantic": "california_gate_flag",
+      "expect_producer": false,
+      "expect_consumer": true,
+      "external": "TFR",
+      "consumed_by": "phase1 continuity hearing status (California-unification gate)",
+      "allow_project_copy": true,
+      "note": "External flag set upstream by real TFR apla.22 (events/TFR_events_APA.txt:689), fired by TFR's APA_annex_cali_decision complete_effect (common/decisions/TFR_decisions_APA.txt:7011-7040). The takeover deliberately copies it into CLD guarded by has_country_flag; the project must never fabricate it from console in normal acceptance. The DEBUG prepare button may grant the controlled takeover prerequisites but does not represent the natural unification route."
+    },
+    "USA_american_civil_war_global": {
+      "scope": "global",
+      "expect_producer": false,
+      "expect_consumer": true,
+      "external": "TFR",
+      "consumed_by": "phase1 on_daily_APA introduction gate; debug opening triggers also read it only to prevent re-entry"
+    },
+    "USA_american_civil_war_over_global": {
+      "scope": "global",
+      "expect_producer": false,
+      "expect_consumer": true,
+      "external": "TFR",
+      "consumed_by": "debug/north end-state gates"
+    },
+    "play_APA_global": {
+      "scope": "global",
+      "expect_producer": false,
+      "expect_consumer": false,
+      "external": "TFR",
+      "allow_project_copy": true,
+      "note": "Only set by confirmed DEBUG initialization to select TFR's real APA branch; TFR's real usa.5/usa.6 chain then creates APA and the civil-war flag. Never set by normal campaign scripts."
+    },
+    "claude_apla_debug_pending_flag": {
+      "scope": "country",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "debug decision complete_effect",
+      "consumed_by": "debug decision available and confirmation/cancel re-entry gate"
+    },
+    "claude_apla_debug_continue_a_pending_global": {
+      "scope": "global",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "confirmed DEBUG A decision effect",
+      "consumed_by": "debug-only on_daily_APA callback; guards claude_apla_debug.10"
+    },
+    "claude_apla_debug_continue_b_pending_global": {
+      "scope": "global",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "confirmed DEBUG B decision effect",
+      "consumed_by": "debug-only on_daily_APA callback; guards claude_apla_debug.11"
+    },
+    "claude_apla_debug_bootstrap_attempted_global": {
+      "scope": "global",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "confirmed debug start/prepare effect",
+      "consumed_by": "debug opening target gates"
+    },
+    "claude_apla_debug_session_prepared_global": {
+      "scope": "global",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "confirmed debug prepare effect",
+      "consumed_by": "debug prepare target gate"
+    },
+    "claude_apla_debug_prepared_flag": {
+      "scope": "country",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "confirmed debug prepare effect",
+      "consumed_by": "debug prepare target gate"
+    },
+    "claude_apla_debug_prepare_failed_flag": {
+      "scope": "country",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "confirmed debug prepare effect",
+      "consumed_by": "debug prepare target gate"
+    },
+    "claude_apla_debug_bootstrap_done_flag": {
+      "scope": "country",
+      "expect_producer": true,
+      "expect_consumer": false,
+      "produced_by": "confirmed debug continuation",
+      "note": "Marker only; no runtime consumer."
+    },
+    "claude_apla_debug_session_started_global": {
+      "scope": "global",
+      "expect_producer": true,
+      "expect_consumer": false,
+      "produced_by": "confirmed debug continuation",
+      "note": "Marker only; no runtime consumer."
+    },
+    "claude_apla_debug_california_secured_flag": {
+      "scope": "country",
+      "expect_producer": true,
+      "expect_consumer": true,
+      "produced_by": "confirmed debug prepare effect after owns/controls 941",
+      "consumed_by": "confirmed debug prepare effect"
+    }
+  },
+  "variables": {
+    "claude_apla_influence_var": {
+      "semantic": "influence_var",
+      "range": [
+        0,
+        100
+      ],
+      "expect_producer": true,
+      "expect_consumer": true,
+      "forbidden_aliases": [
+        "claude_apla_influence"
+      ]
+    }
+  },
+  "threshold_checks": [
+    {
+      "name": "hearing_threshold",
+      "value_from_semantics": "hearing_threshold",
+      "file": "common/scripted_localisation/claude_apla_scripted_localisation.txt",
+      "container": {
+        "kind": "defined_text",
+        "name": "claude_apla_continuity_hearing_status"
+      },
+      "var_from_semantics": "influence_var",
+      "compare": "greater_than_or_equals"
+    },
+    {
+      "name": "identity_event_threshold",
+      "value_from_semantics": "identity_event_threshold",
+      "file": "events/claude_apla_events.txt",
+      "container": {
+        "kind": "event",
+        "name": "claude_apla.3"
+      },
+      "var_from_semantics": "influence_var",
+      "compare": "greater_than_or_equals"
+    },
+    {
+      "name": "identity_event_threshold",
+      "value_from_semantics": "identity_event_threshold",
+      "file": "common/on_actions/claude_apla_on_actions.txt",
+      "container": {
+        "kind": "on_action",
+        "name": "on_daily_APA"
+      },
+      "var_from_semantics": "influence_var",
+      "compare": "greater_than_or_equals"
+    },
+    {
+      "name": "human_review_min_influence",
+      "value_from_semantics": "human_review_min_influence",
+      "file": "common/decisions/claude_apla_decisions.txt",
+      "container": {
+        "kind": "decision",
+        "name": "claude_apla_human_review_decision"
+      },
+      "var_from_semantics": "influence_var",
+      "compare": "greater_than_or_equals"
+    }
+  ],
+  "banned_focus_effects": [
+    "uncomplete_national_focus",
+    "set_focus",
+    "clear_focus",
+    "cancel_focus"
+  ],
+  "focus_effect_targets": {
+    "complete_national_focus": "background_only",
+    "unlock_national_focus": "never_background"
+  },
+  "forbidden_content_tokens": [
+    "GER_inner_circle",
+    "inner_circle_leader",
+    "focus_GER_",
+    "GER_ascension_of_",
+    "ger_inner_circle",
+    "Gotterdammerung",
+    "has_dlc"
+  ],
+  "placeholder_gfx_patterns": [
+    "GFX_leader_unknown",
+    "GFX_tiled_plain_bg",
+    "GFX_focus_generic_",
+    "GFX_decision_generic_",
+    "GFX_report_event_generic_",
+    "GFX_news_event_generic_",
+    "GFX_idea_generic_"
+  ],
+  "tag_loc_required": [
+    "CLD"
+  ],
+  "tag_loc_recommended": [
+    "CLD_DEF",
+    "CLD_ADJ"
+  ],
+  "behavior_contracts": [
+    "claude_apla_takeover_complete_flag is a country flag on the successor country CLD, never a global flag.",
+    "After the player is switched to CLD, CLD must not be required to continue APA's opening-act decisions; those decisions disappear by design after act one. The influence variable is explicitly copied into CLD.",
+    "The human-review path requires influence >= 6 before it can be enabled (see threshold_checks).",
+    "The identity/authorization event is human-only and once; AI must not be able to fire it, and it must not be re-fired. Static QA cannot prove player/AI scoping.",
+    "When all-America unification overlaps war_over, the two expansion gates must stop; when unification is below 60, the takeover module's hearing decision is the remedy.",
+    "Core-circle completion must never clear or replace the player's current focus; queue from a single guarded entry and never re-schedule on load.",
+    "The takeover loads the CLD focus tree once with keep_completed = no at the moment the player becomes CLD; this is the only allowlisted load_focus_tree call. No core-circle or north script may load/clear/uncomplete focuses.",
+    "DEBUG fixtures are controlled, human-only, cost-0, zero-AI entries visible from a fresh 2020 USA opening without console commands; confirmation must precede any world bootstrap. Cancelling clears only the pending marker. They must never set takeover-complete/progression flags, complete any focus, start the core circle, or be cited as evidence for the natural US civil war/unification route.",
+    "Northern settlement is layered: local military victory = all target states controlled by CLD and any surviving target is capitulated; formal territorial victory = all target states owned by CLD. Do not force peace. A lingering national war (has_war_with) with a larger American faction must not block the northern storyline, and third-party annexation/control of target states must not count as CLD victory.",
+    "Fixed interface naming: new IDs use claude_apla_ and the successor TAG CLD is the three-letter exception. Scripted-localisation function names GetClaudeAplaCircle* (GetClaudeAplaCircleStatus/Action/Countdown) are the one legitimate fixed-prefix variant; they must be defined_text names, not loc keys or scripted-effect calls."
+  ],
+  "load_focus_tree_allowlist": [
+    {
+      "file": "common/scripted_effects/claude_apla_takeover_scripted_effects.txt",
+      "tree": "claude_apla_cld_tree",
+      "keep_completed": "no",
+      "why": "The one-time player switch APA -> CLD must load CLD's own tree; this happens inside the committed CLD scope before the core circle starts. Background core-circle code must still never call load_focus_tree."
+    }
+  ],
+  "debug_contract": {
+    "namespace": "claude_apla_debug",
+    "category": "claude_apla_debug_category",
+    "pending_flag": "claude_apla_debug_pending_flag",
+    "decisions": [
+      "claude_apla_debug_start_phase1_decision",
+      "claude_apla_debug_prepare_takeover_decision",
+      "claude_apla_debug_prepare_north_decision"
+    ],
+    "opening_decisions": [
+      "claude_apla_debug_start_phase1_decision",
+      "claude_apla_debug_prepare_takeover_decision"
+    ],
+    "confirm_events": [
+      "claude_apla_debug.1",
+      "claude_apla_debug.2",
+      "claude_apla_debug.3"
+    ],
+    "opening_context": "human USA, original_tag USA, no APA/CLD, USA_american_civil_war_global=false, USA_american_civil_war_over_global=false, no debug bootstrap/prepared flags or pending marker",
+    "human_only": true,
+    "cost": 0,
+    "ai_weight": 0,
+    "external_scripted_triggers": [
+      "USA_is_southern_california_state",
+      "USA_is_northern_california_state"
+    ],
+    "states": [
+      "941"
+    ],
+    "external_reference_policy": "All non-project event calls are resolved from real TFR events glob and must name a defined id; TFR scripted triggers/tags/states/global flags are resolved against real TFR files, never a blank allowlist. TFR events must include the controlled opening chain usa.5, usa.6, usa.104 and apla.22.",
+    "continuation_global_flags": [
+      "claude_apla_debug_continue_a_pending_global",
+      "claude_apla_debug_continue_b_pending_global"
+    ],
+    "continuation_events": [
+      "claude_apla_debug.10",
+      "claude_apla_debug.11"
+    ],
+    "on_action_guard": "Debug on_daily_APA runs only for human APA, with APA existing and CLD absent, and only while a confirmed A/B continuation flag is pending; no debug world change runs without a confirmed click.",
+    "forbidden_direct_effects": [
+      "complete_national_focus",
+      "claude_apla_start_core_circle_effect",
+      "annex_country",
+      "declare_war_on",
+      "set_capital"
+    ],
+    "forbidden_progression_flags": [
+      "claude_apla_takeover_complete_flag",
+      "claude_apla_takeover_started_flag",
+      "claude_apla_north_started_flag",
+      "claude_apla_north_pending_flag",
+      "claude_apla_north_completed_flag"
+    ],
+    "allowed_confirmed_global_writes": [
+      "play_APA_global",
+      "claude_apla_intro_fired_global",
+      "claude_apla_event3_fired_global",
+      "claude_apla_debug_*"
+    ],
+    "note": "A/B are the fresh-USA opening buttons; North intentionally appears only for human CLD. Confirmation/cancel and re-entry are statically evaluated; actual trigger/scoping, event timing, apla.22 flag timing, state transfer and world changes still require an engine test."
+  },
+  "qa_notes": {
+    "debug_smoke": "Use only a new test save. The human-visible DEBUG category exposes three cost-0, zero-AI fixtures (A Start Phase-1, B Prepare California-victory/hearing/takeover, North CLD-only prerequisites), each behind a confirmation event with Cancel. The flow is documented in docs/DEBUG_TESTING.md and README; the user never needs to type a console command. It runs TFR's real usa.5/usa.6/usa.104/apla.22 events only as controlled fixtures and does not prove natural USCW/unification or real California territory/ownership. No engine PASS exists.",
+    "static_boundary": "These checks are static only. They cannot establish engine scoping, save/load persistence, GUI layout, player-focus interruption behaviour, AI-only/once semantics or North war/settlement logic.",
+    "reporting_time": "All QA/acceptance report timestamps use Beijing Time (UTC+8). User-confirmed delivery deadline: before the end of 2026-12-22 Beijing Time. Convert any local-machine snapshot explicitly.",
+    "dynamic_modifier_classification": "common/dynamic_modifiers top-level claude_apla_* keys are definitions, not effect calls; a CALL_UNKNOWN note for one is stale. Do not change legitimate definitions into fake effect blocks to satisfy an old classifier.",
+    "art_manifest_classification": "Validator reads docs/ART_MANIFEST.json and cross-checks every approved_reuse entry against an explicit declared definition_root and texture_root (TFR or BASE): the .gfx must exist under that root, the GFX must map to the listed texture, and the texture must exist under its declared root. Base event pictures may be referenced by TFR definitions while their texture lives in Base; this is recorded separately. approved=true alone does not suppress PLACEHOLDER_ART. effectFile gfx/FX/buttonstate.lua is a Base same-type alias, not a texture; shine rendering remains untested and in_game_verified stays false.",
+    "no_engine_pass": "The smoke-test launch question was sent but no answer was received from the user. There is no engine PASS record anywhere; in_game_verified stays false.",
+    "first_version_scope": "The normal campaign scope starts with a human controlling APA from the American civil war outbreak; the old post-war_over/mid-way entry flows remain out of scope and untested. Separately, the DEBUG-only opening fixture is intended to be clickable from a fresh 2020 human USA start for controlled testing; that is not natural-route evidence and still needs engine verification."
+  }
+}

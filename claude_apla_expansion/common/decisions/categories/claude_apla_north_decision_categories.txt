@@ -1,0 +1,22 @@
+# Claude: Temporary Authority - North phase decision category.
+claude_apla_north_operations_category = {
+	icon = generic_political_discourse
+	priority = 35
+	allowed = {
+		tag = CLD
+		is_debug = yes
+	}
+	visible = {
+		OR = { 
+			AND = {
+				has_country_flag = claude_apla_takeover_complete_flag
+				has_country_flag = claude_apla_northern_risk_assessed_flag
+				has_country_flag = claude_apla_military_oath_set_flag
+				NOT = {
+					has_country_flag = claude_apla_north_completed_flag
+				}
+			}
+			is_debug = yes
+		}
+	}
+}

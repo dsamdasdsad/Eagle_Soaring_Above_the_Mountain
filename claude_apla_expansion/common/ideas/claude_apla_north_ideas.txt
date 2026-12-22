@@ -1,0 +1,29 @@
+# Claude: Temporary Authority - North post-war settlement ideas.
+# Exactly two small ideas, chosen by the shared human-review flag.
+# Pictures are existing vanilla generic idea sprites (temporary placeholders).
+ideas = {
+	country = {
+		claude_apla_north_constrained_government_idea = {
+			picture = generic_political_support
+			allowed = {
+				tag = CLD
+			}
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.10
+				production_speed_buildings_factor = -0.05
+			}
+		}
+		claude_apla_north_expanding_authority_idea = {
+			picture = generic_production_bonus
+			allowed = {
+				tag = CLD
+			}
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.05
+				stability_factor = -0.03
+			}
+		}
+	}
+}

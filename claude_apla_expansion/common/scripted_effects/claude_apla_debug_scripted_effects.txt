@@ -1,0 +1,73 @@
+# Claude: Temporary Authority - DEBUG-only fixture effects (TFR build).
+# New test saves only. These effects run only from the confirm option of the
+# debug confirmation events, after the human has accepted the in-game warning.
+# The human is never removed before the switch: change_tag_from only switches.
+#
+# Real TFR chain used (verified against the local TFR 1.0.9.1c install):
+#   events/TFR_events_USA.txt: usa.5 (fire_only_once; sets the shattered-union
+#   flags and itself queues usa.6 four days later), usa.6 (fire_only_once; calls
+#   USA_civil_war_outbreak_effect at common/scripted_effects/
+#   TFR_scripted_effects_USA.txt:2377; the play_APA_global branch creates the
+#   USCW/APA pieces and switches the player to APA). We fire ONLY usa.5 here and
+#   leave TFR's own four-day usa.6 queue intact. A new, debug-only on_daily_APA
+#   callback (common/on_actions/claude_apla_debug_on_actions.txt) continues only
+#   while one of the two continuation flags below is set; it then fires the real
+#   USC usa.104 (USA_civil_war_begins, TFR_scripted_effects_USA.txt:4836, sets
+#   USA_american_civil_war_global) and the real opening event. usa.104 is
+#   fire_only_once and the APA_form_cabinet focus itself checks NOT
+#   USA_american_civil_war_global, so it cannot run USA_civil_war_begins twice.
+#   Both TFR events are fired in the USA's own event scope (the confirmation
+#   event's root), never merely wrapped in a USA = { } scope. No TFR global
+#   civil-war flag is set here.
+
+claude_apla_debug_start_phase1_effect = {
+	if = {
+		limit = {
+			tag = USA
+			country_exists = APA
+		}
+		APA = { change_tag_from = USA }
+		APA = { country_event = { id = claude_apla_debug.10 } }
+	}
+	else_if = {
+		limit = {
+			tag = USA
+			NOT = { country_exists = APA }
+		}
+		set_global_flag = claude_apla_debug_bootstrap_attempted_global
+		set_global_flag = claude_apla_debug_continue_a_pending_global
+		set_global_flag = play_APA_global
+		country_event = { id = usa.5 }
+		country_event = { id = claude_apla_debug.4 }
+	}
+	else_if = {
+		limit = { tag = APA }
+		country_event = { id = claude_apla_debug.10 }
+	}
+}
+
+claude_apla_debug_prepare_takeover_effect = {
+	if = {
+		limit = {
+			tag = USA
+			country_exists = APA
+		}
+		APA = { change_tag_from = USA }
+		APA = { country_event = { id = claude_apla_debug.11 } }
+	}
+	else_if = {
+		limit = {
+			tag = USA
+			NOT = { country_exists = APA }
+		}
+		set_global_flag = claude_apla_debug_bootstrap_attempted_global
+		set_global_flag = claude_apla_debug_continue_b_pending_global
+		set_global_flag = play_APA_global
+		country_event = { id = usa.5 }
+		country_event = { id = claude_apla_debug.4 }
+	}
+	else_if = {
+		limit = { tag = APA }
+		country_event = { id = claude_apla_debug.11 }
+	}
+}

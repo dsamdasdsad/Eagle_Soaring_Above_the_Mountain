@@ -1,0 +1,122 @@
+# Claude: Temporary Authority - core circle timed ideas.
+# Every idea is granted with add_timed_idea from the player or Claude focuses.
+# Pictures are existing generic base-game idea pictures (placeholder art only).
+ideas = {
+	country = {
+
+		# --- player track ------------------------------------------------
+		claude_apla_circle_representative_council_idea = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = {
+				political_power_gain = 0.05
+			}
+		}
+
+		claude_apla_circle_open_ledger_idea = {
+			picture = generic_supply_lines
+			allowed = { tag = CLD }
+			modifier = {
+				supply_consumption_factor = -0.02
+			}
+		}
+
+		claude_apla_circle_compute_budget_approved_idea = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = {
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = 0.02
+			}
+		}
+
+		claude_apla_circle_military_oath_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				army_org_factor = 0.05
+			}
+		}
+
+		claude_apla_circle_human_review_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				consumer_goods_factor = 0.02
+				stability_weekly = 0.001
+				supply_consumption_factor = -0.01
+			}
+		}
+
+		claude_apla_circle_postwar_terms_idea = {
+			picture = generic_supply_lines
+			allowed = { tag = CLD }
+			modifier = {
+				stability_weekly = 0.001
+			}
+		}
+
+		# --- Claude track ------------------------------------------------
+		claude_apla_circle_dispatch_records_idea = {
+			picture = generic_logistics
+			allowed = { tag = CLD }
+			modifier = {
+				supply_consumption_factor = -0.03
+				production_speed_buildings_factor = 0.03
+			}
+		}
+
+		claude_apla_circle_budget_coordination_idea = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = {
+				industrial_capacity_factory = 0.03
+				supply_consumption_factor = -0.02
+			}
+		}
+
+		claude_apla_circle_budget_proposal_idea = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = {
+				production_speed_industrial_complex_factor = 0.03
+			}
+		}
+
+		claude_apla_circle_northern_risk_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				planning_speed = 0.10
+				army_org_factor = 0.02
+			}
+		}
+
+		claude_apla_circle_reviewed_execution_idea = {
+			picture = generic_logistics
+			allowed = { tag = CLD }
+			modifier = {
+				supply_consumption_factor = -0.03
+				army_org_factor = 0.03
+			}
+		}
+
+		claude_apla_circle_rapid_execution_idea = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = {
+				army_org_factor = 0.05
+				planning_speed = 0.10
+			}
+		}
+
+		claude_apla_circle_compute_budget_aligned_idea = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = {
+				industrial_capacity_factory = 0.03
+			}
+		}
+
+	}
+}
