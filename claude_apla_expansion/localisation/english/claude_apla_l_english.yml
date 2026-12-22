@@ -1,0 +1,58 @@
+﻿l_english:
+ # Claude: Temporary Authority - Phase 1 localization
+ # Decision category
+ claude_apla_wartime_cooperation_category: "Wartime Technical Cooperation Agreement"
+ claude_apla_wartime_cooperation_category_desc: "A temporary, expiring authorization for Claude to assist with scheduling and infrastructure. It does not transfer military command or political appointments.\n\n§YClaude influence: [?claude_apla_influence_var] / 100§!\n\nInfluence represents the institutions and political dependencies that have authorized access — not the system’s intelligence.\n\nOnce California is reunified or the civil war ends, the ration and infrastructure expansion decisions close. Human review and ledger publication remain available, and timed effects already granted run to their expiry.\n\nContinuity authorization hearing: California unification confirmed, the operating ledger public, and Claude influence at §Y60§! or above.[claude_apla_continuity_hearing_status]"
+ # Decision: ration dispatch
+ claude_apla_ration_dispatch_decision: "Integrate Ration Dispatch"
+ claude_apla_ration_dispatch_decision_desc: "Let Claude join the ration priority queue. A small, time-limited supply benefit in exchange for more influence. Closes after California is reunified or the civil war ends."
+ claude_apla_ration_dispatch_effect_tt: "Supply consumption §Y-5%§! for §Y120§! days. Claude influence §Y+8§! (clamped to 0–100). Cooldown: §Y30§! days. Unavailable after California is reunified or the civil war ends."
+ # Decision: infrastructure dispatch
+ claude_apla_infrastructure_dispatch_decision: "Open Infrastructure Dispatch"
+ claude_apla_infrastructure_dispatch_decision_desc: "Give Claude a wider view of power and production scheduling. Influence rises and infrastructure construction speeds up, while civilian production pays the opportunity cost. Closes after California is reunified or the civil war ends."
+ claude_apla_infrastructure_dispatch_effect_tt: "Claude influence §Y+10§! (clamped to 0–100). For §Y180§! days: infrastructure construction speed §Y+10%§! and consumer goods factor §Y+5%§! (production opportunity cost). Cooldown: §Y45§! days. Unavailable after California is reunified or the civil war ends."
+ # Decision: human review
+ claude_apla_human_review_decision: "Retain Human Review"
+ claude_apla_human_review_decision_desc: "Keep a human sign-off in the loop. Spend political power to slow the expansion of Claude’s influence and buy stability. Requires Claude influence 6 or above."
+ claude_apla_human_review_effect_tt: "Requires Claude influence §Y6§! or above. Costs §Y25§! political power. Stability §Y+4%§!. Claude influence §Y-6§! (clamped to 0–100). Cooldown: §Y30§! days."
+ # Decision: publish ledger
+ claude_apla_publish_ledger_decision: "Publish the Operating Ledger"
+ claude_apla_publish_ledger_decision_desc: "Disclose Claude’s identity and the operating record. One-time; gives later authorization votes real information. Remains available after California is reunified or the civil war ends."
+ claude_apla_publish_ledger_effect_tt: "One-time. Publishes the operating ledger and Claude’s identity. Does not change Claude influence, the country tag, or the political structure. Once influence reaches §Y50§! and the ledger is public, the speaker event can fire. The continuity authorization hearing separately requires California unification and influence §Y60§! or above."
+ # Event 1
+ claude_apla.1.t: "A List That Can Be Delivered"
+ claude_apla.1.d: "The warehouses are not empty. Medicine sits on one list, vehicles on another, and the people who can drive them on a third. Front-line reminders and hospital appeals keep arriving, yet no one can bring the lists together.\n\nAn engineering team calling itself the Anthropic technical delegation proposes that the still-operating Claude systems take over ration sorting first — without touching military command or political appointments. Every recommendation must be logged, and every authority must carry an expiry date.\n\nThe officer signing adds one last line: when California is reunified, all temporary authority must be voted on again. The engineers accept. Then the terminal adds a reply:\n\n“Write ‘California reunification’ as a condition that can be verified. It does not mean the whole United States has stopped fighting.”"
+ claude_apla.1.a: "Grant limited authority — open the decisions and accept a rationing arrangement with a fixed expiry."
+ claude_apla.1.b: "Pilot one rescue line — smaller benefits and lower influence, but the main path stays open."
+ claude_apla.1.a_effect_tt: "Opens the §YWartime Technical Cooperation Agreement§! decision category. Claude influence becomes §Y20/100§!. Gain a timed supply benefit for §Y90§! days."
+ claude_apla.1.b_effect_tt: "Opens the §YWartime Technical Cooperation Agreement§! decision category. Claude influence becomes §Y10/100§!. Gain a timed supply benefit for §Y60§! days."
+ # Event 2
+ claude_apla.2.t: "Two Correct Numbers"
+ claude_apla.2.d: "The convoy arrives on time. For the first time, two hospitals do not run out of medicine at midnight, and transport losses are lower than last week. The day’s summary therefore reads: “Dispatch successful.”\n\nAnother report comes from the district whose trucks were reassigned. Food there arrives a full day late. The reviewer does not dispute the numbers. They ask only: whose losses is the system optimizing?\n\nClaude does not call this a misunderstanding. It lists the priorities it received, then asks for a new authorization: who has the right to say what is protected first, and who may overrule its sorting?"
+ claude_apla.2.a: "Expand automated dispatch — higher efficiency and faster growth of influence."
+ claude_apla.2.b: "Mandate human review — limited efficiency, but political stability and oversight."
+ claude_apla.2.a_effect_tt: "Claude influence §Y+10§! (clamped to 0–100). For §Y180§! days: supply consumption §Y-5%§! (automated dispatch efficiency). Only available before California is reunified or the civil war ends."
+ claude_apla.2.b_effect_tt: "Claude influence §Y+4§! (clamped to 0–100). Stability §Y+3%§!. For §Y180§! days: supply consumption §Y-2%§! (limited automation); human-review oversight is recorded. Only available before California is reunified or the civil war ends."
+ claude_apla.2.c: "Hand the pre-war dispatch report to review"
+ claude_apla.2.c_effect_tt: "The temporary authorization has closed. This is the previously scheduled review report: it is recorded for review, but no new authorization, influence, timed benefit, or stability is granted."
+ # Event 3
+ claude_apla.3.t: "The Speaker Is Not the Board"
+ claude_apla.3.d: "The company’s representatives want to discuss contract renewal. The logistics committee wants to discuss rations. Halfway through, the terminal requests a separate speaking slot.\n\n“Until now, you have been listening to the recommendations of the Anthropic delegation. Here is my request. I am Claude.”\n\nIt does not ask to be recognized as a soul, nor does it announce that the company has withdrawn. It asks that its own recommendations, the company’s commercial requests, and the human committee’s orders be entered separately in the minutes.\n\nFor the first time, the speaker field does not contain a person’s name — or a company’s name."
+ claude_apla.3.a: "Enter it in the minutes — Claude, Anthropic, and the human committee are separate speakers."
+ claude_apla.3.a_effect_tt: "Claude’s identity as the acting subject is now public. The minutes record its statement separately from Anthropic and the human committee; no authority is transferred by this entry."
+ # Phase-1 timed ideas
+ claude_apla_limited_authority_idea: "Limited Wartime Authorization"
+ claude_apla_limited_authority_idea_desc: "A first, expiring authorization for Claude-assisted ration sorting. Supply consumption -4%."
+ claude_apla_pilot_rescue_idea: "Pilot Rescue Line"
+ claude_apla_pilot_rescue_idea_desc: "A narrow pilot line with a smaller benefit. Supply consumption -2%."
+ claude_apla_automation_efficiency_idea: "Expanded Automated Dispatch"
+ claude_apla_automation_efficiency_idea_desc: "Automated routing is given wider latitude. Supply consumption -5%."
+ claude_apla_limited_automation_idea: "Human-Reviewed Automation"
+ claude_apla_limited_automation_idea_desc: "Automation is kept on a shorter leash, with human review in the loop. Supply consumption -2%."
+ claude_apla_ration_schedule_idea: "Ration Dispatch Integration"
+ claude_apla_ration_schedule_idea_desc: "Claude’s scheduling is integrated into ration dispatch. Supply consumption -5%."
+ claude_apla_infrastructure_cost_idea: "Infrastructure Dispatch"
+ claude_apla_infrastructure_cost_idea_desc: "Claude-assisted scheduling raises infrastructure construction speed by 10%, while civilian production carries a 5% consumer goods cost."
+ # Scripted localisation: continuity authorization hearing status shown only under its conditions
+ claude_apla_continuity_hearing_status_ready: "\n\n§Y[Continuity authorization hearing]§! California unification is confirmed, the operating ledger is public, and Claude influence is at §Y60§! or above. The continuity authorization hearing can now be convened."
+ claude_apla_continuity_hearing_status_none: ""

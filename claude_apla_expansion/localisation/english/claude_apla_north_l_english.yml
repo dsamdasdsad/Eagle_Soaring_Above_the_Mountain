@@ -1,0 +1,41 @@
+﻿l_english:
+ # Claude: Temporary Authority - North phase loop localization
+ # Decision category
+ claude_apla_north_operations_category: "Northern Operations"
+ claude_apla_north_operations_category_desc: "Only available after the transfer of authority to CLD is complete, the northern risk assessment is done, and the army has sworn its oath. The campaign requires political confirmation, a fourteen-day preparation, and a recheck of lawful targets before any war begins."
+ # Launch and cancel decisions
+ claude_apla_north_launch_decision: "Prepare the Northern Campaign"
+ claude_apla_north_launch_decision_desc: "Submit the northern campaign for political confirmation. If confirmed, a fourteen-day preparation begins; the operation can be cancelled during preparation."
+ claude_apla_north_launch_effect_tt: "Opens the political confirmation event. No war is declared until the preparation ends and a lawful target is confirmed."
+ claude_apla_north_cancel_decision: "Cancel Northern Preparation"
+ claude_apla_north_cancel_decision_desc: "Cancel the fourteen-day preparation and clear the pending lock. No war will be declared."
+ claude_apla_north_cancel_effect_tt: "Clears the pending and preparation locks. The hidden recheck will not start the operation."
+ # Event 1
+ claude_apla_north.1.t: "The North Is Not the Next Report"
+ claude_apla_north.1.d: "The northern file is set on the council table. The risk assessment is done; the army has sworn its oath; the only missing step is political authorization. An operation against the remaining northern authorities is not another report to be filed. It means war, and the targets may change during the fourteen-day preparation. Some may disappear; some may join our side. Claude asks the council to confirm the preparation — or to cancel it. If the authorization is given, it will be reviewed again before any shot is fired. If no lawful target remains, no war will be declared."
+ claude_apla_north.1.a: "Authorize the fourteen-day preparation"
+ claude_apla_north.1.b: "Cancel"
+ claude_apla_north.1.a_effect_tt: "Starts the fourteen-day preparation. Targets will be rechecked when it ends. A lawful target already at war with CLD will be recorded without a new war declaration. Preparation can be cancelled before the review."
+ claude_apla_north.1.b_effect_tt: "Cancels the preparation. No war will be declared, and the pending lock is cleared."
+ # Event 3
+ claude_apla_north.3.t: "Northern Operation Cancelled"
+ claude_apla_north.3.d: "The preparation has ended. No lawful target remains, or the political conditions have lapsed. The northern operation is cancelled. No war has been declared, and no objective state is claimed."
+ claude_apla_north.3.a: "Record it"
+ # Event 4
+ claude_apla_north.4.t: "The First Agenda After the Northern Campaign"
+ claude_apla_north.4.d.formal: "The northern campaign is over. Every objective state marked at its start is now owned by CLD. This completes the formal territorial settlement of the northern objectives; other American conflicts may continue.\n\nThe war report lies at the edge of the table. The next agenda has no title. Some suggest continuing wartime procedures, at least until the border is stable. Someone places the first agreement on the table as well.\n\nClaude does not fill in the title for them. It only lists the responsibilities it still carries, and what would be needed to return each one.\n\nThis time, the first item on the agenda is not another war.\n\nIt is this: which decisions must be handed back to people."
+ claude_apla_north.4.d.military: "The northern campaign is militarily won. Every objective state marked at its start is under CLD control, and every remaining marked opponent has capitulated. This is a military victory in the north; the wider American war and legal sovereignty remain unresolved, and this result forces neither peace nor annexation.\n\nThe war report lies at the edge of the table. The next agenda has no title. Some suggest continuing wartime procedures, at least until the border is stable. Someone places the first agreement on the table as well.\n\nClaude does not fill in the title for them. It only lists the responsibilities it still carries, and what would be needed to return each one.\n\nThis time, the first item on the agenda is not another war.\n\nIt is this: which decisions must be handed back to people."
+ claude_apla_north.4.a: "Accept this agenda"
+ # Event 5
+ claude_apla_north.5.t: "The First Agenda After the Northern Campaign"
+ claude_apla_north.5.d: "The northern campaign has ended without full success. It did not meet the conditions for complete territorial settlement or military victory. This result is not recorded as a victory.\n\nThe war report lies at the edge of the table. The next agenda has no title. Some suggest continuing wartime procedures, at least until the border is stable. Someone places the first agreement on the table as well.\n\nClaude does not fill in the title for them. It only lists the responsibilities it still carries, and what would be needed to return each one.\n\nThis time, the first item on the agenda is not another war.\n\nIt is this: which decisions must be handed back to people."
+ claude_apla_north.5.a: "Record this agenda"
+ # Settlement tooltips
+ claude_apla_north_settlement_review_tt: "Human review was in place: CLD becomes a constrained executive government. Stability +5%, political power gain +10%, construction speed -5%."
+ claude_apla_north_settlement_emergency_tt: "Without continuous human review, CLD continues as an expanding emergency authority. Factory output +5%, construction speed +5%, stability -3%."
+ claude_apla_north_settlement_budget_tt: "The wartime compute budget was approved: construction speed +5% for 365 days."
+ # Settlement ideas
+ claude_apla_north_constrained_government_idea: "Constrained Executive Government"
+ claude_apla_north_constrained_government_idea_desc: "Human review remains in the loop. Stability and political legitimacy improve, but construction is slower."
+ claude_apla_north_expanding_authority_idea: "Expanding Emergency Authority"
+ claude_apla_north_expanding_authority_idea_desc: "Without continuous review, the emergency government expands. Factory output and construction rise, but stability falls."

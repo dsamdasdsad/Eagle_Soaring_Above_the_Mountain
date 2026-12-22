@@ -1,0 +1,24 @@
+# Claude: Temporary Authority - American Continuity Administration (CLD).
+# The country has no 1936/2020 map presence. It is created at runtime from the
+# APA by common/scripted_effects/claude_apla_takeover_scripted_effects.txt.
+# Do NOT add oob here: units are transferred from APA instead of spawned.
+# Artwork/portrait and a real flag are later tasks (see docs/TAKEOVER_NOTES.md).
+
+capital = 932
+
+set_politics = {
+	ruling_party = communist
+	elections_allowed = no
+}
+
+set_popularities = {
+	communist = 33
+	social_democrat = 20
+	libertarian_socialist = 20
+	totalitarian_socialist = 11
+	authoritarian_democrat = 16
+}
+
+# Claude is recruited here; the takeover effect later promotes Claude to the
+# active country leader with the neo_socialism sub-ideology (under communist).
+recruit_character = claude_apla_claude

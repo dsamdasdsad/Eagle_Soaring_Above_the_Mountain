@@ -1,0 +1,8 @@
+spriteTypes = {
+    spriteType = { name = "GFX_qa_focus" texturefile = "gfx/qa.dds" }
+    spriteType = { name = "GFX_qa_avatar" texturefile = "gfx/qa.dds" }
+    spriteType = { name = "GFX_qa_bg" texturefile = "gfx/qa.dds" }
+    spriteType = { name = "GFX_decision_qa_decision" texturefile = "gfx/qa.dds" }
+    spriteType = { name = "GFX_decision_qa_category" texturefile = "gfx/qa.dds" }
+    spriteType = { name = "GFX_focus_generic_test" texturefile = "gfx/qa.dds" }
+}
