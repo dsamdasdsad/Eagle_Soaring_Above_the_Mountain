@@ -38,7 +38,7 @@ claude_apla_takeover_category = {
 	}
 
 	# Final hearing: needs the public ledger, the phase 1 identity event on record,
-	# influence >= 60, a human APA that owns+controls at least one state, CLD absent,
+	# influence >= 60, a human APA that owns two states and controls at least one, CLD absent,
 	# and the one-shot lock clear.
 	claude_apla_takeover_authorization_hearing_decision = {
 		icon = generic_decision
@@ -64,7 +64,9 @@ claude_apla_takeover_category = {
 			}
 			NOT = { country_exists = CLD }
 			NOT = { has_country_flag = claude_apla_takeover_started_flag }
+			NOT = { has_global_flag = claude_apla_dispatch_claimed }
 			NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+			check_variable = { num_owned_states > 1 }
 			any_owned_state = { is_controlled_by = APA }
 		}
 		ai_will_do = {

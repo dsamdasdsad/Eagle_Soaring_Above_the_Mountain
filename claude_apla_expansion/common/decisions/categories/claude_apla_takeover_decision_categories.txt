@@ -9,9 +9,7 @@ claude_apla_takeover_category = {
 		original_tag = APA
 	}
 	visible = {
-		OR = {
-			has_country_flag = APA_politics_unlocked_flag
-			is_debug = true
-		}
+		has_country_flag = APA_politics_unlocked_flag
+		NOT = { has_country_flag = claude_apla_dispatch_active }
 	}
 }

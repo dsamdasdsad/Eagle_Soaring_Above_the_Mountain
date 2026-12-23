@@ -16,6 +16,7 @@ on_actions = {
 						has_global_flag = USA_american_civil_war_over_global
 					}
 					country_exists = APA
+					NOT = { has_global_flag = claude_apla_dispatch_claimed }
 					NOT = {
 						has_global_flag = claude_apla_intro_fired_global
 					}
@@ -36,6 +37,7 @@ on_actions = {
 					tag = APA
 					is_ai = no
 					country_exists = APA
+					NOT = { has_global_flag = claude_apla_dispatch_claimed }
 					has_country_flag = claude_apla_cooperation_open_flag
 					has_country_flag = claude_apla_ledger_published_flag
 					NOT = {

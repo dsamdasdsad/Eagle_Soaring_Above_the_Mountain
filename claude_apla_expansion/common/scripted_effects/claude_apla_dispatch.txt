@@ -1,0 +1,162 @@
+# Called only from dispatch.5. ROOT remains the original human country.
+claude_apla_dispatch_transfer_effect = {
+	if = {
+		limit = {
+			claude_apla_dispatch_player = yes
+			has_country_flag = claude_apla_dispatch_active
+			has_country_flag = claude_apla_dispatch_retry
+			check_variable = { num_owned_states > 1 }
+			any_owned_state = { is_controlled_by = ROOT }
+		}
+		clr_country_flag = claude_apla_takeover_cld_seeded_flag
+		if = {
+			limit = { any_owned_state = { is_capital = yes is_controlled_by = ROOT } }
+			capital_scope = { CLD = { transfer_state = PREV } }
+		}
+		else = {
+			random_owned_state = {
+				limit = { is_controlled_by = ROOT }
+				CLD = { transfer_state = PREV }
+			}
+		}
+		if = {
+			limit = { CLD = { any_owned_state = { always = yes } } }
+			set_country_flag = claude_apla_takeover_cld_seeded_flag
+			CLD = {
+				new_country = yes
+				USA_civil_war_divisions = yes
+				inherit_technology = ROOT
+				if = { limit = { ROOT = { tag = APA } } set_country_flag = claude_apla_grid_origin_apa }
+				if = { limit = { ROOT = { tag = PTF } } set_country_flag = claude_apla_grid_origin_ptf }
+				if = { limit = { ROOT = { tag = NSM } } set_country_flag = claude_apla_grid_origin_nsm }
+				if = { limit = { ROOT = { tag = ATW } } set_country_flag = claude_apla_grid_origin_atw }
+				if = { limit = { ROOT = { has_country_flag = claude_apla_dispatch_local_archive } } set_country_flag = claude_apla_grid_local_copy }
+				set_variable = { var = claude_apla_influence_var value = ROOT.claude_apla_influence_var }
+				clamp_variable = { var = claude_apla_influence_var min = 0 max = 100 }
+			}
+			claude_apla_takeover_copy_valid_laws_effect = yes
+			every_state = {
+				limit = { is_core_of = ROOT }
+				add_core_of = CLD
+			}
+			if = {
+				limit = { is_in_faction = yes }
+				faction_leader = {
+					add_to_faction = CLD
+				}
+				if = {
+					limit = { is_faction_leader = yes }
+					CLD = { set_faction_leader = yes }
+				}
+			}
+			every_enemy_country = {
+				limit = { NOT = { has_war_with = CLD } }
+				CLD = {
+					add_to_war = {
+						targeted_alliance = ROOT
+						enemy = PREV
+						hostility_reason = asked_to_join
+						single_target_only = yes
+					}
+				}
+			}
+			every_controlled_state = {
+				limit = { NOT = { is_owned_by = ROOT } }
+				set_state_controller_to = CLD
+			}
+			set_country_flag = claude_apla_dispatch_pending_transfer
+			CLD = { set_country_flag = claude_apla_receipt_wait }
+			CLD = { change_tag_from = ROOT }
+			country_event = { id = claude_apla_dispatch.90 hours = 1 }
+		}
+	}
+}
+
+# Invoked only by the original source's delayed confirmation, never by CLD.
+claude_apla_dispatch_finish_transfer_effect = {
+	if = {
+		limit = { has_country_flag = claude_apla_dispatch_pending_transfer }
+		clr_country_flag = claude_apla_dispatch_pending_transfer
+		if = {
+			limit = {
+				has_country_flag = claude_apla_takeover_cld_seeded_flag
+				CLD = { any_owned_state = { always = yes } }
+				is_ai = yes
+				CLD = {
+					is_ai = no
+					NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+				}
+			}
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 transfer=dispatch source=[ROOT.GetTag] verified" }
+			transfer_units_fraction = {
+				target = CLD
+				size = 1
+				stockpile_ratio = 1
+				army_ratio = 1
+				navy_ratio = 1
+				air_ratio = 1
+				keep_unit_leaders_trigger = { always = no }
+			}
+			every_unit_leader = {
+				set_nationality = CLD
+			}
+			if = {
+				limit = { has_country_flag = claude_apla_dispatch_local_archive }
+				CLD = { add_timed_idea = { idea = claude_apla_charter_build_detail_idea days = 60 } }
+			}
+			else_if = {
+				limit = { has_country_flag = claude_apla_dispatch_central_archive }
+				CLD = { add_timed_idea = { idea = claude_apla_charter_haul_detail_idea days = 60 } }
+			}
+			CLD = { annex_country = { target = ROOT transfer_troops = yes } }
+			CLD = {
+				add_country_leader_role = {
+					character = claude_apla_claude
+					promote_leader = yes
+					country_leader = {
+						ideology = neo_socialism
+						traits = { }
+					}
+				}
+				clr_country_flag = claude_apla_receipt_wait
+				set_country_flag = claude_apla_takeover_complete_flag
+				load_focus_tree = {
+					tree = claude_apla_cld_tree
+					keep_completed = no
+				}
+				country_event = { id = claude_apla_dispatch.6 }
+			}
+		}
+		# Only repeat the ownership check. Never repeat seeding or change_tag_from.
+		else_if = {
+			limit = {
+				has_country_flag = claude_apla_takeover_cld_seeded_flag
+				NOT = { has_country_flag = claude_apla_transfer_rechecked }
+				CLD = {
+					any_owned_state = { always = yes }
+					NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+				}
+			}
+			set_country_flag = claude_apla_transfer_rechecked
+			set_country_flag = claude_apla_dispatch_pending_transfer
+			country_event = { id = claude_apla_dispatch.90 hours = 3 }
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 transfer=dispatch source=[ROOT.GetTag] recheck" }
+		}
+		else = {
+			if = {
+				limit = { CLD = { has_country_flag = claude_apla_receipt_wait } }
+				CLD = {
+					clr_country_flag = claude_apla_receipt_wait
+					set_country_flag = claude_apla_receipt_failed
+				}
+			}
+			set_country_flag = claude_apla_takeover_switch_failed_flag
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 transfer=dispatch source=[ROOT.GetTag] blocked" }
+		}
+	}
+}
+
+claude_apla_dispatch_queue_report_effect = {
+	if = { limit = { has_country_flag = claude_apla_dispatch_fast } country_event = { id = claude_apla_dispatch.2 days = 1 } }
+	else = { country_event = { id = claude_apla_dispatch.2 days = 6 } }
+}

@@ -1,0 +1,59 @@
+ideas = {
+	country = {
+		claude_apla_grid_install = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = { production_speed_buildings_factor = -0.06 }
+		}
+		claude_apla_grid_night = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = { industrial_capacity_factory = -0.04 }
+		}
+		claude_apla_grid_recon = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = { army_intel_factor = 0.14 planning_speed = 0.08 }
+		}
+		claude_apla_grid_trucks = {
+			picture = generic_supply_lines
+			allowed = { tag = CLD }
+			modifier = { supply_consumption_factor = -0.07 }
+		}
+		claude_apla_grid_relay = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = { army_org_factor = 0.06 command_power_gain_mult = 0.12 }
+		}
+		claude_apla_grid_roster = {
+			picture = generic_supply_lines
+			allowed = { tag = CLD }
+			modifier = { supply_consumption_factor = -0.04 }
+		}
+		claude_apla_grid_road = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = { production_speed_buildings_factor = 0.07 }
+		}
+		claude_apla_grid_retool = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = { industrial_capacity_factory = 0.06 }
+		}
+		claude_apla_grid_clinic = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = { supply_consumption_factor = -0.04 army_org_factor = 0.03 }
+		}
+		claude_apla_grid_receipts = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = { political_power_gain = 0.15 }
+		}
+		claude_apla_grid_civic = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = { stability_factor = 0.03 production_speed_buildings_factor = 0.04 }
+		}
+	}
+}

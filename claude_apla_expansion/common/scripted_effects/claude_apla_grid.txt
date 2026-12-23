@@ -1,0 +1,97 @@
+claude_apla_grid_bound = { clamp_variable = { var = claude_apla_grid_charge min = 0 max = 100 } }
+
+claude_apla_grid_forecast = {
+	set_variable = { var = claude_apla_grid_income value = 10 }
+	if = {
+		limit = { has_country_flag = claude_apla_compute_budget_approved_flag }
+		add_to_variable = { var = claude_apla_grid_income value = 6 }
+	}
+	if = {
+		limit = { has_completed_focus = claude_apla_charter_feeder }
+		add_to_variable = { var = claude_apla_grid_income value = 4 }
+	}
+	if = {
+		limit = { claude_apla_grid_powered = yes }
+		add_to_variable = { var = claude_apla_grid_income value = 8 }
+	}
+	if = {
+		limit = { has_country_flag = claude_apla_grid_priority }
+		add_to_variable = { var = claude_apla_grid_income value = 6 }
+	}
+}
+
+claude_apla_grid_start = {
+	if = {
+		limit = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag NOT = { has_country_flag = claude_apla_grid_online } }
+		set_country_flag = claude_apla_grid_online
+		set_variable = { var = claude_apla_grid_charge value = 40 }
+		set_variable = { var = claude_apla_grid_days value = 30 }
+		set_variable = { var = claude_apla_grid_cycle value = 0 }
+		claude_apla_grid_forecast = yes
+		country_event = { id = claude_apla_grid.6 days = 7 }
+		country_event = { id = claude_apla_grid.10 days = 45 }
+		country_event = { id = claude_apla_grid.20 days = 120 }
+		country_event = { id = claude_apla_grid.21 days = 240 }
+		country_event = { id = claude_apla_grid.22 days = 360 }
+	}
+}
+
+claude_apla_grid_report = {
+	if = {
+		limit = { NOT = { has_country_flag = claude_apla_grid_quiet } NOT = { has_country_flag = claude_apla_grid_notified } }
+		set_country_flag = { flag = claude_apla_grid_notified days = 14 }
+		country_event = { id = claude_apla_grid.4 }
+	}
+}
+
+# Daily calendar and outages share a single hook. Loading a save never schedules the story.
+claude_apla_grid_daily = {
+	if = {
+		limit = { has_country_flag = claude_apla_grid_building NOT = { has_country_flag = claude_apla_grid_wiring } }
+		clr_country_flag = claude_apla_grid_building
+		if = {
+			limit = { any_owned_state = { has_state_flag = claude_apla_grid_site is_controlled_by = ROOT } }
+			set_country_flag = claude_apla_grid_built
+			claude_apla_grid_forecast = yes
+			country_event = { id = claude_apla_grid.5 }
+		}
+		else = {
+			every_state = { limit = { has_state_flag = claude_apla_grid_site } clr_state_flag = claude_apla_grid_site }
+			add_political_power = 20
+			country_event = { id = claude_apla_grid.7 }
+		}
+	}
+	claude_apla_grid_forecast = yes
+	add_to_variable = { var = claude_apla_grid_days value = -1 }
+	if = {
+		limit = { check_variable = { var = claude_apla_grid_days value = 1 compare = less_than } }
+		set_variable = { var = claude_apla_grid_days value = 30 }
+		add_to_variable = { var = claude_apla_grid_cycle value = 1 }
+		add_to_variable = { var = claude_apla_grid_charge value = claude_apla_grid_income }
+		claude_apla_grid_bound = yes
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 grid=[?claude_apla_grid_cycle] charge=[?claude_apla_grid_charge] rate=[?claude_apla_grid_income]" }
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = { has_country_flag = claude_apla_grid_built NOT = { claude_apla_grid_powered = yes } }
+				check_variable = { var = claude_apla_grid_charge value = 12 compare = less_than }
+				AND = { has_war = yes surrender_progress > 0.15 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_country_flag = claude_apla_grid_incident } NOT = { has_country_flag = claude_apla_grid_notified } }
+			set_country_flag = claude_apla_grid_incident
+			claude_apla_grid_report = yes
+		}
+	}
+	else = { clr_country_flag = claude_apla_grid_incident }
+}
+
+claude_apla_grid_open_line = {
+	if = {
+		limit = { claude_apla_grid_live = yes }
+		claude_apla_grid_forecast = yes
+		country_event = { id = claude_apla_grid.1 }
+	}
+}

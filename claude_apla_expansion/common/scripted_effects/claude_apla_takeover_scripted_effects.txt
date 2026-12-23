@@ -361,81 +361,10 @@ claude_apla_takeover_execute_effect = {
 			}
 
 			# 3) Move the human player from APA to the now-existing CLD.
+			set_country_flag = claude_apla_takeover_pending_transfer
+			CLD = { set_country_flag = claude_apla_receipt_wait }
 			CLD = { change_tag_from = APA }
-
-			# Only annex APA after the player has actually become CLD, and re-check
-			# seed success + actual CLD existence at this entry as well.
-			if = {
-				limit = {
-					has_country_flag = claude_apla_takeover_cld_seeded_flag
-					CLD = { any_owned_state = { always = yes } }
-					CLD = { is_ai = no }
-				}
-
-				# 4) Units, stockpile and all unit leaders. size/ratios 1 = everything.
-				# Every actual unit leader transfers, including any who also held a
-				# political role; Claude is promoted to head of government afterwards.
-				transfer_units_fraction = {
-					target = CLD
-					size = 1
-					stockpile_ratio = 1
-					army_ratio = 1
-					navy_ratio = 1
-					air_ratio = 1
-					keep_unit_leaders_trigger = { always = no }
-				}
-
-				# Remaining unit leaders: transfer all of them (no role-based filter).
-				every_unit_leader = {
-					set_nationality = CLD
-				}
-
-				# 5) Annex APA last. transfer_troops only picks up leftovers.
-				CLD = { annex_country = { target = APA transfer_troops = yes } }
-
-				# 6) Completion in CLD.
-				CLD = {
-					# Capital: prefer the original APA capital only if it was one of the
-					# captured known states (941/932/931) and CLD owns it; otherwise use
-					# another owned California state. Arbitrary capitals are a documented boundary.
-					if = { limit = { has_country_flag = claude_apla_takeover_capital_941_flag 941 = { is_owned_by = CLD } } set_capital = { state = 941 remember_old_capital = no } }
-					else_if = { limit = { has_country_flag = claude_apla_takeover_capital_932_flag 932 = { is_owned_by = CLD } } set_capital = { state = 932 remember_old_capital = no } }
-					else_if = { limit = { has_country_flag = claude_apla_takeover_capital_931_flag 931 = { is_owned_by = CLD } } set_capital = { state = 931 remember_old_capital = no } }
-					else_if = { limit = { 932 = { is_owned_by = CLD } } set_capital = { state = 932 remember_old_capital = no } }
-					else_if = { limit = { 941 = { is_owned_by = CLD } } set_capital = { state = 941 remember_old_capital = no } }
-					else_if = { limit = { 931 = { is_owned_by = CLD } } set_capital = { state = 931 remember_old_capital = no } }
-
-					# Claude becomes the active executive inside CLD after all unit leaders
-					# have transferred and APA is annexed. Any political roles carried by
-					# transferred dual-role commanders remain secondary; Claude is the
-					# actual country leader.
-					add_country_leader_role = {
-						character = claude_apla_claude
-						promote_leader = yes
-						country_leader = {
-							ideology = neo_socialism
-							traits = { }
-						}
-					}
-
-					# One-shot completion flag read by the core circle.
-					set_country_flag = claude_apla_takeover_complete_flag
-
-					# Explicit new tree; keep_completed = no: APA finished focuses do not carry over.
-					load_focus_tree = {
-						tree = claude_apla_cld_tree
-						keep_completed = no
-					}
-
-					# Event 5 (Signatory: Claude). Its immediate calls the core-circle starter.
-					country_event = { id = claude_apla_takeover.2 }
-				}
-			}
-			else = {
-				# Defensive failure path: never annex the player's APA.
-				clr_country_flag = claude_apla_takeover_started_flag
-				set_country_flag = claude_apla_takeover_switch_failed_flag
-			}
+			country_event = { id = claude_apla_takeover.90 hours = 1 }
 		}
 		else = {
 			# Seeding / actual CLD existence failed. Never run new_country, pre-copy,
@@ -447,5 +376,113 @@ claude_apla_takeover_execute_effect = {
 	else = {
 		# Eligibility no longer held when the option ran: unlock the hearing; stay in APA.
 		clr_country_flag = claude_apla_takeover_started_flag
+	}
+}
+
+# Invoked only by the original source's delayed confirmation, never by CLD.
+claude_apla_takeover_finish_transfer_effect = {
+	if = {
+		limit = { has_country_flag = claude_apla_takeover_pending_transfer }
+		clr_country_flag = claude_apla_takeover_pending_transfer
+		if = {
+			limit = {
+				has_country_flag = claude_apla_takeover_cld_seeded_flag
+				CLD = { any_owned_state = { always = yes } }
+				is_ai = yes
+				CLD = {
+					is_ai = no
+					NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+				}
+			}
+
+			# 4) Units, stockpile and all unit leaders. size/ratios 1 = everything.
+			# Every actual unit leader transfers, including any who also held a
+			# political role; Claude is promoted to head of government afterwards.
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 transfer=takeover source=[ROOT.GetTag] verified" }
+			transfer_units_fraction = {
+				target = CLD
+				size = 1
+				stockpile_ratio = 1
+				army_ratio = 1
+				navy_ratio = 1
+				air_ratio = 1
+				keep_unit_leaders_trigger = { always = no }
+			}
+
+			# Remaining unit leaders: transfer all of them (no role-based filter).
+			every_unit_leader = {
+				set_nationality = CLD
+			}
+
+			# 5) Annex APA last. transfer_troops only picks up leftovers.
+			CLD = { annex_country = { target = APA transfer_troops = yes } }
+
+			# 6) Completion in CLD.
+			CLD = {
+				# Capital: prefer the original APA capital only if it was one of the
+				# captured known states (941/932/931) and CLD owns it; otherwise use
+				# another owned California state. Arbitrary capitals are a documented boundary.
+				if = { limit = { has_country_flag = claude_apla_takeover_capital_941_flag 941 = { is_owned_by = CLD } } set_capital = { state = 941 remember_old_capital = no } }
+				else_if = { limit = { has_country_flag = claude_apla_takeover_capital_932_flag 932 = { is_owned_by = CLD } } set_capital = { state = 932 remember_old_capital = no } }
+				else_if = { limit = { has_country_flag = claude_apla_takeover_capital_931_flag 931 = { is_owned_by = CLD } } set_capital = { state = 931 remember_old_capital = no } }
+				else_if = { limit = { 932 = { is_owned_by = CLD } } set_capital = { state = 932 remember_old_capital = no } }
+				else_if = { limit = { 941 = { is_owned_by = CLD } } set_capital = { state = 941 remember_old_capital = no } }
+				else_if = { limit = { 931 = { is_owned_by = CLD } } set_capital = { state = 931 remember_old_capital = no } }
+
+				# Claude becomes the active executive inside CLD after all unit leaders
+				# have transferred and APA is annexed. Any political roles carried by
+				# transferred dual-role commanders remain secondary; Claude is the
+				# actual country leader.
+				add_country_leader_role = {
+					character = claude_apla_claude
+					promote_leader = yes
+					country_leader = {
+						ideology = neo_socialism
+						traits = { }
+					}
+				}
+
+				# One-shot completion flag read by the core circle.
+				clr_country_flag = claude_apla_receipt_wait
+				set_country_flag = claude_apla_takeover_complete_flag
+
+				# Explicit new tree; keep_completed = no: APA finished focuses do not carry over.
+				load_focus_tree = {
+					tree = claude_apla_cld_tree
+					keep_completed = no
+				}
+
+				# Event 5 (Signatory: Claude). Its immediate calls the core-circle starter.
+				country_event = { id = claude_apla_takeover.2 }
+			}
+		}
+		# Only repeat the ownership check. Never repeat seeding or change_tag_from.
+		else_if = {
+			limit = {
+				has_country_flag = claude_apla_takeover_cld_seeded_flag
+				NOT = { has_country_flag = claude_apla_transfer_rechecked }
+				CLD = {
+					any_owned_state = { always = yes }
+					NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+				}
+			}
+			set_country_flag = claude_apla_transfer_rechecked
+			set_country_flag = claude_apla_takeover_pending_transfer
+			country_event = { id = claude_apla_takeover.90 hours = 3 }
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 transfer=takeover source=[ROOT.GetTag] recheck" }
+		}
+		else = {
+			# Defensive failure path: never annex the player's APA.
+			clr_country_flag = claude_apla_takeover_started_flag
+			if = {
+				limit = { CLD = { has_country_flag = claude_apla_receipt_wait } }
+				CLD = {
+					clr_country_flag = claude_apla_receipt_wait
+					set_country_flag = claude_apla_receipt_failed
+				}
+			}
+			set_country_flag = claude_apla_takeover_switch_failed_flag
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 transfer=takeover source=[ROOT.GetTag] blocked" }
+		}
 	}
 }

@@ -1,0 +1,10 @@
+claude_apla_grid_live = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag has_country_flag = claude_apla_grid_online }
+claude_apla_grid_powered = { has_country_flag = claude_apla_grid_built any_owned_state = { has_state_flag = claude_apla_grid_site is_controlled_by = ROOT } }
+claude_apla_grid_idle = { NOT = { has_country_flag = claude_apla_grid_busy } }
+claude_apla_grid_contact = {
+	any_enemy_country = {
+		any_controlled_state = {
+			OR = { arms_factory > 0 industrial_complex > 0 air_base > 0 infrastructure > 3 }
+		}
+	}
+}

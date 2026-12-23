@@ -16,6 +16,7 @@ claude_apla_takeover_eligible_trigger = {
 	}
 	NOT = { country_exists = CLD }
 	NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+	check_variable = { num_owned_states > 1 }
 	any_owned_state = { is_controlled_by = APA }
 }
 

@@ -16,6 +16,7 @@ claude_apla_wartime_cooperation_category = {
 		}
 		available = {
 			has_country_flag = claude_apla_cooperation_open_flag
+			NOT = { has_country_flag = APA_politics_unlocked_flag }
 			NOT = {
 				has_global_flag = USA_american_civil_war_over_global
 			}
@@ -59,6 +60,7 @@ claude_apla_wartime_cooperation_category = {
 		}
 		available = {
 			has_country_flag = claude_apla_cooperation_open_flag
+			NOT = { has_country_flag = APA_politics_unlocked_flag }
 			NOT = {
 				has_global_flag = USA_american_civil_war_over_global
 			}

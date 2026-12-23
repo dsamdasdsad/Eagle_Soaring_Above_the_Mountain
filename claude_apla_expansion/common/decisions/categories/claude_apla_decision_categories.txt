@@ -7,9 +7,8 @@ claude_apla_wartime_cooperation_category = {
 		original_tag = APA
 	}
 	visible = {
-		OR = { 
-			has_country_flag = claude_apla_cooperation_open_flag
-			is_debug = yes
-		}
+		is_ai = no
+		has_country_flag = claude_apla_cooperation_open_flag
+		NOT = { has_country_flag = claude_apla_dispatch_active }
 	}
 }

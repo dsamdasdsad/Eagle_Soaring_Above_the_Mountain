@@ -2,8 +2,56 @@
   "schema_version": 1,
   "project": "claude_apla_expansion",
   "authority": "Integration QA owns this file. An interface change is not complete until this registry and tools/validate_integration.py agree with the checked-in scripts. Functional DPs must not silently rename these identifiers.",
-  "design_boundary": "Claude: Temporary Authority is a standalone The Fire Rises (TFR) ONLY submod: Base + TFR + this extension, never LRD/Qianlong or the old USB project. APLA/APA is the player's country. After takeover the player explicitly switches to the real successor country CLD and keeps the normal focus slot; Claude's real core-circle focuses advance in the same country from a single guarded engine event chain. Static QA cannot prove engine/runtime behaviour; see docs/INTEGRATION_TESTS.md.",
+  "design_boundary": "Claude: Temporary Authority is a standalone The Fire Rises (TFR) ONLY submod: Base + TFR + this extension, never LRD/Qianlong or the old USB project. APA retains its hearing. claude_apla_dispatch.1–6 also accepts player-controlled USA_is_civil_war_faction members except USB/USC via claude_apla_dispatch_transfer_effect. After takeover the player explicitly switches to the real successor country CLD and keeps the normal focus slot; Claude's real core-circle focuses advance in the same country from a single guarded engine event chain. Static QA cannot prove engine/runtime behaviour; see docs/INTEGRATION_TESTS.md.",
   "semantics": {
+    "charter": {
+      "focuses": [
+        "claude_apla_charter_keys",
+        "claude_apla_charter_feeder",
+        "claude_apla_charter_roll",
+        "claude_apla_charter_bread",
+        "claude_apla_charter_siphon",
+        "claude_apla_charter_radio",
+        "claude_apla_charter_debt",
+        "claude_apla_charter_offline",
+        "claude_apla_charter_bridge",
+        "claude_apla_charter_ballot",
+        "claude_apla_charter_breaker",
+        "claude_apla_charter_standdown",
+        "claude_apla_charter_convention"
+      ],
+      "votes": [
+        "claude_apla_charter_local",
+        "claude_apla_charter_union"
+      ],
+      "scope": "Human CLD. Twelve hearings, one convention. Eight votes for a sole mandate or five each for joint authority. Separate from influence, hearing eligibility and Claude scheduler."
+    },
+    "post_switch_confirmation": {
+      "events": ["claude_apla_dispatch.90", "claude_apla_takeover.90"],
+      "scope": "Original source, one game hour after change_tag_from. Require seeded human CLD and AI source before moving units or annexing."
+    },
+    "switchboard": {
+      "scope": "Human CLD after takeover. Scripted dialogue. USA debug preview limited to recordings 7–9.",
+      "preview_flag": "claude_apla_switchboard_preview",
+      "window": "claude_apla_switchboard_window",
+      "avatar": "claude_apla_switchboard_human",
+      "hidden": "claude_apla_switchboard_hidden"
+    },
+    "dispatch_convoy": {
+      "decision": "claude_apla_dispatch_convoy",
+      "namespace": "claude_apla_dispatch",
+      "events": [30, 31, 32, 33, 34, 35, 36, 37],
+      "start_lock": "claude_apla_dispatch_convoy_opened",
+      "completion": "claude_apla_dispatch_convoy_closed",
+      "scope": "Human CLD after dispatch.23 or .24. One 30-day policy at a time. Reads review, public ledger and oath flags. No focus scheduling."
+    },
+    "dispatch_case": {
+      "decision": "claude_apla_dispatch_case",
+      "lock": "claude_apla_dispatch_case_opened",
+      "events": [20, 21, 22, 23, 24],
+      "namespace": "claude_apla_dispatch",
+      "scope": "Human CLD after either handover. Independent of the focus scheduler."
+    },
     "successor_tag": "CLD",
     "actor": "claude_apla_claude",
     "focus_tree": "claude_apla_cld_tree",
@@ -27,8 +75,24 @@
       "claude_apla_takeover",
       "claude_apla_circle",
       "claude_apla_north",
-      "claude_apla_debug"
+      "claude_apla_debug",
+      "claude_apla_dispatch",
+      "claude_apla_debug_dispatch",
+      "claude_apla_switchboard",
+      "claude_apla_charter",
+      "claude_apla_grid"
     ],
+    "grid": {
+      "country": "CLD",
+      "gate": "claude_apla_takeover_complete_flag",
+      "init_once": "claude_apla_grid_start",
+      "reserve": "claude_apla_grid_charge",
+      "cap": 100,
+      "period_days": 30,
+      "desk_lock_days": 21,
+      "physical_site": "claude_apla_grid_site",
+      "mission_menu": "claude_apla_grid.1"
+    },
     "inlay_window": "claude_apla_circle_inlay_window",
     "gui_window": "claude_apla_circle_ui_window",
     "human_review_min_influence": 6
@@ -37,6 +101,7 @@
     "phase1": "opening events/decisions/ideas/loc (namespace claude_apla)",
     "takeover": "CLD country tag/history/character, migration and the player switch (namespace claude_apla_takeover)",
     "corecircle": "CLD focus tree, player vs Claude focus tracks, background scheduler and inlay UI (namespace claude_apla_circle)",
+    "grid": "CLD cabinet, compute reserve, state infrastructure, foreign and civilian responses",
     "north": "northern objective/settlement files (namespace claude_apla_north)",
     "debug": "new claude_apla_debug_* test-only files and namespace; opening-gate/confirm/reentry contract owned jointly with Integration QA",
     "integration_qa": "docs/INTERFACES.json, tools/validate_integration.py, docs/INTEGRATION_TESTS.md, tools/fixtures/qa/**"
@@ -48,7 +113,20 @@
       "claude_apla_approve_compute_budget",
       "claude_apla_set_military_oath",
       "claude_apla_establish_human_review",
-      "claude_apla_postwar_authorization_terms"
+      "claude_apla_postwar_authorization_terms",
+      "claude_apla_charter_keys",
+      "claude_apla_charter_feeder",
+      "claude_apla_charter_roll",
+      "claude_apla_charter_bread",
+      "claude_apla_charter_siphon",
+      "claude_apla_charter_radio",
+      "claude_apla_charter_debt",
+      "claude_apla_charter_offline",
+      "claude_apla_charter_bridge",
+      "claude_apla_charter_ballot",
+      "claude_apla_charter_breaker",
+      "claude_apla_charter_standdown",
+      "claude_apla_charter_convention"
     ],
     "background": [
       "claude_apla_cc_continuity_institution",
@@ -313,12 +391,18 @@
     "The identity/authorization event is human-only and once; AI must not be able to fire it, and it must not be re-fired. Static QA cannot prove player/AI scoping.",
     "When all-America unification overlaps war_over, the two expansion gates must stop; when unification is below 60, the takeover module's hearing decision is the remedy.",
     "Core-circle completion must never clear or replace the player's current focus; queue from a single guarded entry and never re-schedule on load.",
-    "The takeover loads the CLD focus tree once with keep_completed = no at the moment the player becomes CLD; this is the only allowlisted load_focus_tree call. No core-circle or north script may load/clear/uncomplete focuses.",
+    "The takeover loads the CLD focus tree once with keep_completed = no at the moment the player becomes CLD; either the hearing or dispatch path runs once. No core-circle or north script may load/clear/uncomplete focuses.",
     "DEBUG fixtures are controlled, human-only, cost-0, zero-AI entries visible from a fresh 2020 USA opening without console commands; confirmation must precede any world bootstrap. Cancelling clears only the pending marker. They must never set takeover-complete/progression flags, complete any focus, start the core circle, or be cited as evidence for the natural US civil war/unification route.",
     "Northern settlement is layered: local military victory = all target states controlled by CLD and any surviving target is capitulated; formal territorial victory = all target states owned by CLD. Do not force peace. A lingering national war (has_war_with) with a larger American faction must not block the northern storyline, and third-party annexation/control of target states must not count as CLD victory.",
     "Fixed interface naming: new IDs use claude_apla_ and the successor TAG CLD is the three-letter exception. Scripted-localisation function names GetClaudeAplaCircle* (GetClaudeAplaCircleStatus/Action/Countdown) are the one legitimate fixed-prefix variant; they must be defined_text names, not loc keys or scripted-effect calls."
   ],
   "load_focus_tree_allowlist": [
+    {
+      "file": "common/scripted_effects/claude_apla_dispatch.txt",
+      "tree": "claude_apla_cld_tree",
+      "keep_completed": "no",
+      "why": "Only after the human has switched from the source faction to CLD."
+    },
     {
       "file": "common/scripted_effects/claude_apla_takeover_scripted_effects.txt",
       "tree": "claude_apla_cld_tree",
@@ -380,6 +464,7 @@
       "claude_apla_north_completed_flag"
     ],
     "allowed_confirmed_global_writes": [
+      "play_PTF_global", "play_ATW_global", "play_NSM_global",
       "play_APA_global",
       "claude_apla_intro_fired_global",
       "claude_apla_event3_fired_global",

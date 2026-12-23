@@ -233,7 +233,7 @@ country_event = {
 	id = claude_apla_circle.10
 	title = claude_apla_circle_north_event_title
 	desc = claude_apla_circle_north_event_desc
-	picture = GFX_report_event_generic_conference
+	picture = GFX_generic_meeting_room
 	is_triggered_only = yes
 
 	trigger = {
@@ -260,7 +260,7 @@ country_event = {
 	id = claude_apla_circle.11
 	title = claude_apla_circle_refusal_event_title
 	desc = claude_apla_circle_refusal_event_desc
-	picture = GFX_report_event_generic_parliament
+	picture = GFX_Continental_Congress
 	is_triggered_only = yes
 
 	trigger = {
@@ -285,7 +285,7 @@ country_event = {
 	id = claude_apla_circle.12
 	title = claude_apla_circle_emergency_event_title
 	desc = claude_apla_circle_emergency_event_desc
-	picture = GFX_report_event_generic_factory
+	picture = GFX_PRC_factory
 	is_triggered_only = yes
 
 	trigger = {

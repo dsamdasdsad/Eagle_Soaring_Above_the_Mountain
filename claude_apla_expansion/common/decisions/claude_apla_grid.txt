@@ -1,0 +1,87 @@
+claude_apla_grid_category = {
+	claude_apla_grid_desk = {
+		icon = generic_decision
+		cost = 0
+		visible = { claude_apla_grid_live = yes }
+		available = { always = yes }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			claude_apla_grid_open_line = yes
+		}
+	}
+	claude_apla_grid_build = {
+		icon = generic_decision
+		cost = 40
+		visible = { claude_apla_grid_live = yes NOT = { has_country_flag = claude_apla_grid_built } NOT = { has_country_flag = claude_apla_grid_building } }
+		available = { has_country_flag = claude_apla_compute_budget_approved_flag any_owned_state = { is_controlled_by = ROOT OR = { is_capital = yes industrial_complex > 0 } } }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			random_owned_state = {
+				limit = { is_controlled_by = ROOT OR = { is_capital = yes industrial_complex > 0 } }
+				set_state_flag = claude_apla_grid_site
+				save_event_target_as = claude_apla_grid_location
+			}
+			set_country_flag = claude_apla_grid_building
+			set_country_flag = { flag = claude_apla_grid_wiring days = 21 }
+			add_timed_idea = { idea = claude_apla_grid_install days = 21 }
+			country_event = { id = claude_apla_grid.3 }
+		}
+	}
+	claude_apla_grid_priority_on = {
+		icon = generic_decision
+		cost = 20
+		visible = { claude_apla_grid_live = yes NOT = { has_country_flag = claude_apla_grid_priority } }
+		available = { always = yes }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_country_flag = claude_apla_grid_priority
+			set_country_flag = { flag = claude_apla_grid_contract days = 30 }
+			add_ideas = claude_apla_grid_night
+			claude_apla_grid_forecast = yes
+		}
+	}
+	claude_apla_grid_priority_off = {
+		icon = generic_decision
+		cost = 0
+		visible = { claude_apla_grid_live = yes has_country_flag = claude_apla_grid_priority }
+		available = { NOT = { has_country_flag = claude_apla_grid_contract } }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			clr_country_flag = claude_apla_grid_priority
+			remove_ideas = claude_apla_grid_night
+			claude_apla_grid_forecast = yes
+		}
+	}
+	claude_apla_grid_mute = {
+		icon = generic_decision
+		cost = 0
+		visible = { claude_apla_grid_live = yes NOT = { has_country_flag = claude_apla_grid_quiet } }
+		available = { always = yes }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_country_flag = claude_apla_grid_quiet
+		}
+	}
+	claude_apla_grid_unmute = {
+		icon = generic_decision
+		cost = 0
+		visible = { claude_apla_grid_live = yes has_country_flag = claude_apla_grid_quiet }
+		available = { always = yes }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			clr_country_flag = claude_apla_grid_quiet
+			clr_country_flag = claude_apla_grid_incident
+		}
+	}
+	claude_apla_grid_locate = {
+		icon = generic_decision
+		cost = 0
+		visible = { claude_apla_grid_live = yes OR = { has_country_flag = claude_apla_grid_built has_country_flag = claude_apla_grid_building } }
+		available = { any_state = { has_state_flag = claude_apla_grid_site } }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			random_state = { limit = { has_state_flag = claude_apla_grid_site } save_event_target_as = claude_apla_grid_location }
+			country_event = { id = claude_apla_grid.8 }
+		}
+	}
+}

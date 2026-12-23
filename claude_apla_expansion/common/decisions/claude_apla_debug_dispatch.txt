@@ -1,0 +1,114 @@
+claude_apla_dispatch_category = {
+	claude_apla_switchboard_preview_start = {
+		icon = generic_decision
+		cost = 0
+		visible = { tag = USA is_ai = no NOT = { has_country_flag = claude_apla_switchboard_preview } }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 desk=preview_start tag=[ROOT.GetTag]" }
+			set_country_flag = claude_apla_switchboard_preview
+			country_event = { id = claude_apla_switchboard.7 }
+		}
+	}
+	claude_apla_switchboard_preview_replay = {
+		icon = generic_decision
+		cost = 0
+		visible = { tag = USA is_ai = no has_country_flag = claude_apla_switchboard_preview }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 desk=preview_replay tag=[ROOT.GetTag]" }
+			country_event = { id = claude_apla_switchboard.7 }
+		}
+	}
+	claude_apla_switchboard_preview_stop = {
+		icon = generic_decision
+		cost = 0
+		visible = { tag = USA is_ai = no has_country_flag = claude_apla_switchboard_preview }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 desk=preview_stop tag=[ROOT.GetTag]" }
+			clr_country_flag = claude_apla_switchboard_preview
+		}
+	}
+	claude_apla_debug_probe = {
+		icon = generic_decision
+		cost = 0
+		visible = { is_ai = no }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			log = "claude_apla_probe_v2 tag=[ROOT.GetTag] date=[GetDateText]"
+			if = {
+				limit = { has_country_flag = claude_apla_grid_online }
+				log = "claude_apla_probe_v2 grid=[?claude_apla_grid_cycle] charge=[?claude_apla_grid_charge] income=[?claude_apla_grid_income] due=[?claude_apla_grid_days]"
+			}
+			if = { limit = { has_country_flag = claude_apla_receipt_wait } log = "claude_apla_probe_v2 receipt=pending" }
+			if = { limit = { has_country_flag = claude_apla_receipt_failed } log = "claude_apla_probe_v2 receipt=failed" }
+			if = {
+				limit = { has_variable = claude_apla_influence_var }
+				log = "claude_apla_probe_v2 influence=[?claude_apla_influence_var]"
+			}
+			else = { log = "claude_apla_probe_v2 influence=unset" }
+			if = {
+				limit = { has_country_flag = claude_apla_takeover_complete_flag }
+				log = "claude_apla_probe_v2 takeover=complete"
+			}
+			else_if = {
+				limit = { has_country_flag = claude_apla_takeover_switch_failed_flag }
+				log = "claude_apla_probe_v2 takeover=switch_failed"
+			}
+			else_if = {
+				limit = { has_country_flag = claude_apla_takeover_started_flag }
+				log = "claude_apla_probe_v2 takeover=started"
+			}
+			else = { log = "claude_apla_probe_v2 takeover=idle" }
+			if = {
+				limit = { has_country_flag = claude_apla_circle_finished_flag }
+				log = "claude_apla_probe_v2 circle=finished"
+			}
+			else_if = {
+				limit = { has_country_flag = claude_apla_circle_paused_flag }
+				log = "claude_apla_probe_v2 circle=paused"
+			}
+			else_if = {
+				limit = { has_country_flag = claude_apla_circle_running_flag }
+				log = "claude_apla_probe_v2 circle=running step=[?claude_apla_circle_step_var]"
+			}
+			else = { log = "claude_apla_probe_v2 circle=idle" }
+		}
+	}
+	claude_apla_dispatch_test = {
+		icon = generic_decision
+		cost = 0
+		visible = { is_ai = no claude_apla_dispatch_free = yes }
+		ai_will_do = { base = 0 }
+		complete_effect = { country_event = { id = claude_apla_debug_dispatch.37 } }
+	}
+	claude_apla_dispatch_test_APA = {
+		icon = generic_decision
+		cost = 0
+		visible = { is_ai = no tag = USA NOT = { country_exists = APA } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } }
+		ai_will_do = { base = 0 }
+		complete_effect = { country_event = { id = claude_apla_debug_dispatch.40 } }
+	}
+	claude_apla_dispatch_test_PTF = {
+		icon = generic_decision
+		cost = 0
+		visible = { is_ai = no tag = USA NOT = { country_exists = PTF } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } }
+		ai_will_do = { base = 0 }
+		complete_effect = { country_event = { id = claude_apla_debug_dispatch.41 } }
+	}
+	claude_apla_dispatch_test_ATW = {
+		icon = generic_decision
+		cost = 0
+		visible = { is_ai = no tag = USA NOT = { country_exists = ATW } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } }
+		ai_will_do = { base = 0 }
+		complete_effect = { country_event = { id = claude_apla_debug_dispatch.42 } }
+	}
+	claude_apla_dispatch_test_NSM = {
+		icon = generic_decision
+		cost = 0
+		visible = { is_ai = no tag = USA NOT = { country_exists = NSM } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } }
+		ai_will_do = { base = 0 }
+		complete_effect = { country_event = { id = claude_apla_debug_dispatch.43 } }
+	}
+}

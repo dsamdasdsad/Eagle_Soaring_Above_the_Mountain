@@ -1,0 +1,44 @@
+claude_apla_charter_category = {
+	claude_apla_charter_build_order = {
+		icon = generic_decision
+		cost = 30
+		visible = { tag = CLD is_ai = no OR = { has_country_flag = claude_apla_charter_keys_local_flag has_country_flag = claude_apla_charter_keys_union_flag } }
+		available = {
+			NOT = { has_country_flag = claude_apla_charter_detail_flag }
+			NOT = { has_idea = claude_apla_charter_build_detail_idea }
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_country_flag = { flag = claude_apla_charter_detail_flag days = 70 }
+			add_timed_idea = { idea = claude_apla_charter_build_detail_idea days = 70 }
+		}
+	}
+	claude_apla_charter_night_order = {
+		icon = generic_decision
+		cost = 30
+		visible = { tag = CLD is_ai = no OR = { has_country_flag = claude_apla_charter_feeder_local_flag has_country_flag = claude_apla_charter_feeder_union_flag } }
+		available = {
+			NOT = { has_country_flag = claude_apla_charter_detail_flag }
+			NOT = { has_idea = claude_apla_charter_night_detail_idea }
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_country_flag = { flag = claude_apla_charter_detail_flag days = 70 }
+			add_timed_idea = { idea = claude_apla_charter_night_detail_idea days = 70 }
+		}
+	}
+	claude_apla_charter_haul_order = {
+		icon = generic_decision
+		cost = 30
+		visible = { tag = CLD is_ai = no OR = { has_country_flag = claude_apla_charter_roll_local_flag has_country_flag = claude_apla_charter_roll_union_flag } }
+		available = {
+			NOT = { has_country_flag = claude_apla_charter_detail_flag }
+			NOT = { has_idea = claude_apla_charter_haul_detail_idea }
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_country_flag = { flag = claude_apla_charter_detail_flag days = 70 }
+			add_timed_idea = { idea = claude_apla_charter_haul_detail_idea days = 70 }
+		}
+	}
+}

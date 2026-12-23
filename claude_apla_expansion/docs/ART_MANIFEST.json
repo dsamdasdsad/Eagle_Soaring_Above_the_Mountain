@@ -22,9 +22,10 @@
     ],
     "source_policy": "New native-size SVG masters and native PNGs were authored in source_art/claude_apla; the earlier art-draft was read-only origin and is unchanged."
   },
+  "switchboard_source": "User-supplied claude.webp. Run source_art/claude_apla/import_switchboard.ps1 after the original art build to assemble 500x250 TFR report textures. GPT references are unbound.",
   "originality": {
     "origin": "Original vector art made for this mod, derived from the project's own art-draft concept; no third-party or generated images.",
-    "subject": "CLAUDE as a non-human AI terminal symbol; the leader portrait is not a human or real-person likeness; no Anthropic board, no official/real-world insignia.",
+    "subject": "Original terminal artwork retained as source. Current CLD civilian portrait uses the supplied photo.",
     "palette": {
       "charcoal": "#0B0D0C",
       "paper": "#E8E0CF",
@@ -226,16 +227,16 @@
       "role": "event_picture",
       "path": "gfx/event_pictures/claude_apla/event_claude_apla_rescue_dispatch_room.dds",
       "container": "DDS",
-      "width": 210,
-      "height": 176,
+      "width": 500,
+      "height": 250,
       "pixel_format": "uncompressed 32-bit A8R8G8B8 (BGRA32; masks R=00FF0000 G=0000FF00 B=000000FF A=FF000000)",
       "alpha_mode": "opaque (alpha 255)",
       "mips_field": 0,
-      "header_flags": "0x81007",
-      "pitch_or_linearsize": 147840,
-      "bytes": 147968,
-      "sha256": "8dfed93403259d0ded6a875465babe29f7c31810d5ddce355cf1fa0e6303e1dd",
-      "source_png": "source_art/claude_apla/native/06_event_rescue_dispatch_room_210x176.png",
+      "header_flags": "0x100f",
+      "pitch_or_linearsize": 2000,
+      "bytes": 500128,
+      "sha256": "e074eb2a37c811b29732b11cbfd020b869509ec9e261f602abf34e82ebe9bf07",
+      "source_png": "source_art/claude_apla/switchboard/rescue_dispatch_room.png",
       "source_svg": "source_art/claude_apla/svg/06_event_rescue_dispatch_room_210x176.svg"
     },
     {
@@ -243,16 +244,16 @@
       "role": "event_picture",
       "path": "gfx/event_pictures/claude_apla/event_claude_apla_unmanned_inauguration.dds",
       "container": "DDS",
-      "width": 210,
-      "height": 176,
+      "width": 500,
+      "height": 250,
       "pixel_format": "uncompressed 32-bit A8R8G8B8 (BGRA32; masks R=00FF0000 G=0000FF00 B=000000FF A=FF000000)",
       "alpha_mode": "opaque (alpha 255)",
       "mips_field": 0,
-      "header_flags": "0x81007",
-      "pitch_or_linearsize": 147840,
-      "bytes": 147968,
-      "sha256": "c8b6dbf72a2fc8234fbb9efbda46544075fbba2200b3dcd2bb8a40450daa4c5d",
-      "source_png": "source_art/claude_apla/native/07_event_unmanned_inauguration_210x176.png",
+      "header_flags": "0x100f",
+      "pitch_or_linearsize": 2000,
+      "bytes": 500128,
+      "sha256": "fc0666636fc115754a09bdb23b65899b8d3f0472ab3c14d1af377450fb2f0de9",
+      "source_png": "source_art/claude_apla/switchboard/unmanned_inauguration.png",
       "source_svg": "source_art/claude_apla/svg/07_event_unmanned_inauguration_210x176.svg"
     },
     {
@@ -734,7 +735,11 @@
     "static_only": true,
     "gfx_definition_file": "interface/claude_apla_art.gfx",
     "custom_gfx_sprites": {
-      "GFX_claude_apla_leader_portrait": "gfx/leaders/CLD/portrait_claude_apla_claude.dds",
+      "GFX_claude_apla_switchboard_leader": "gfx/leaders/CLD/claude_apla_dario.dds",
+      "GFX_claude_apla_switchboard_face": "gfx/interface/claude_apla/claude_apla_switchboard_face.dds",
+      "GFX_claude_apla_switchboard_circle": "gfx/interface/claude_apla/claude_apla_switchboard_circle.dds",
+      "GFX_claude_apla_switchboard_call": "gfx/interface/claude_apla/claude_apla_switchboard_call.dds",
+      "GFX_claude_apla_leader_portrait": "gfx/leaders/CLD/claude_apla_dario.dds",
       "GFX_claude_apla_circle_portrait": "gfx/interface/claude_apla/claude_apla_circle_portrait.dds",
       "GFX_claude_apla_focus_temporary_authority": "gfx/interface/claude_apla/focus_claude_apla_temporary_authority.dds",
       "GFX_claude_apla_focus_human_review": "gfx/interface/claude_apla/focus_claude_apla_human_review.dds",
@@ -745,14 +750,14 @@
       "GFX_claude_apla_event_rescue_dispatch_room": "gfx/event_pictures/claude_apla/event_claude_apla_rescue_dispatch_room.dds",
       "GFX_claude_apla_event_unmanned_inauguration": "gfx/event_pictures/claude_apla/event_claude_apla_unmanned_inauguration.dds"
     },
-    "custom_gfx_sprite_count": 10,
+    "custom_gfx_sprite_count": 14,
     "character_portrait": {
       "character": "claude_apla_claude",
       "file": "common/characters/claude_apla_cld_characters.txt",
       "path": "portraits.civilian.large",
       "value": "GFX_claude_apla_leader_portrait",
-      "texture": "gfx/leaders/CLD/portrait_claude_apla_claude.dds",
-      "notes": "Only a portraits block was added. No role, ideology, leader-promotion or name-key mechanics were changed; the country-leader role is still added by the existing takeover scripted effect."
+      "texture": "gfx/leaders/CLD/claude_apla_dario.dds",
+      "notes": "User-supplied Dario Amodei photo. Both civilian portrait sprite IDs point here for save compatibility. The switchboard only affects the call and inlay."
     },
     "core_circle_inlay": {
       "gui_file": "interface/claude_apla_circle_scripted_gui.gui",
@@ -871,13 +876,183 @@
         "previous_icon": "GFX_focus_generic_concessions",
         "file": "common/national_focus/claude_apla_cld_focus.txt",
         "changed": "icon field only; id, prerequisites, cost, available and completion_reward untouched"
+      },
+      {
+        "focus": "claude_apla_charter_keys",
+        "bucket": "charter",
+        "meaning": "county records",
+        "icon": "GFX_claude_apla_charter_keys",
+        "previous_icon": "GFX_claude_apla_focus_human_review",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_USB_dumb_construction",
+        "texture": "gfx/interface/goals/USB/USB_dumb_construction.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_feeder",
+        "bucket": "charter",
+        "meaning": "second grid feed",
+        "icon": "GFX_claude_apla_charter_feeder",
+        "previous_icon": "GFX_claude_apla_focus_continuity_protocol",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_PRC_upgrade_energy_grid",
+        "texture": "gfx/interface/goals/PRC/PRC_upgrade_energy_grid.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_roll",
+        "bucket": "charter",
+        "meaning": "company muster",
+        "icon": "GFX_claude_apla_charter_roll",
+        "previous_icon": "GFX_claude_apla_focus_temporary_authority",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_generic_army_effort",
+        "texture": "gfx/interface/goals/generic/generic_army_effort.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_bread",
+        "bucket": "charter",
+        "meaning": "ration deliveries",
+        "icon": "GFX_claude_apla_charter_bread",
+        "previous_icon": "GFX_claude_apla_focus_human_review",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_USC_introduce_rationing",
+        "texture": "gfx/interface/goals/USC/USC_introduce_rationing.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_siphon",
+        "bucket": "charter",
+        "meaning": "factory cooling water",
+        "icon": "GFX_claude_apla_charter_siphon",
+        "previous_icon": "GFX_claude_apla_focus_continuity_protocol",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_generic_industrialization",
+        "texture": "gfx/interface/goals/generic/generic_industrialization.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_radio",
+        "bucket": "charter",
+        "meaning": "radio call signs",
+        "icon": "GFX_claude_apla_charter_radio",
+        "previous_icon": "GFX_claude_apla_focus_temporary_authority",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_generic_media_control",
+        "texture": "gfx/interface/goals/generic/generic_media_control.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_debt",
+        "bucket": "charter",
+        "meaning": "redeem notes",
+        "icon": "GFX_claude_apla_charter_debt",
+        "previous_icon": "GFX_claude_apla_focus_human_review",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_USC_all_american_banking_system",
+        "texture": "gfx/interface/goals/USC/USC_all_american_banking_system.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_offline",
+        "bucket": "charter",
+        "meaning": "offline computing",
+        "icon": "GFX_claude_apla_charter_offline",
+        "previous_icon": "GFX_claude_apla_focus_continuity_protocol",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_USB_artificial_intelligence",
+        "texture": "gfx/interface/goals/USB/USB_artificial_intelligence.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_bridge",
+        "bucket": "charter",
+        "meaning": "bridge repairs",
+        "icon": "GFX_claude_apla_charter_bridge",
+        "previous_icon": "GFX_claude_apla_focus_temporary_authority",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_FRA_Reorganize_Civilian_Infrastructure",
+        "texture": "gfx/interface/goals/FRA/FRA_Reorganize_Civilian_Infrastructure.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_ballot",
+        "bucket": "charter",
+        "meaning": "local vote",
+        "icon": "GFX_claude_apla_charter_ballot",
+        "previous_icon": "GFX_claude_apla_focus_human_review",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_APA_establish_popular_councils",
+        "texture": "gfx/interface/goals/APA/APA_establish_popular_councils.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_breaker",
+        "bucket": "charter",
+        "meaning": "human cutoff control",
+        "icon": "GFX_claude_apla_charter_breaker",
+        "previous_icon": "GFX_claude_apla_focus_continuity_protocol",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_PRC_ai_assisted_governance",
+        "texture": "gfx/interface/goals/PRC/PRC_ai_assisted_governance.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_standdown",
+        "bucket": "charter",
+        "meaning": "return to civilian employment",
+        "icon": "GFX_claude_apla_charter_standdown",
+        "previous_icon": "GFX_claude_apla_focus_temporary_authority",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_USC_employ_our_veterans",
+        "texture": "gfx/interface/goals/USC/USC_employ_our_veterans.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
+      },
+      {
+        "focus": "claude_apla_charter_convention",
+        "bucket": "charter",
+        "meaning": "constitutional vote",
+        "icon": "GFX_claude_apla_charter_convention",
+        "previous_icon": "GFX_claude_apla_focus_continuity_protocol",
+        "file": "common/national_focus/claude_apla_cld_focus.txt",
+        "source": "TFR",
+        "source_sprite": "GFX_focus_USB_constitutional_revisionism",
+        "texture": "gfx/interface/goals/USB/USB_constitutional_revisionism.png",
+        "definition": "interface/claude_apla_charter.gfx",
+        "changed": "Local alias with TFR texture and matching shine mask"
       }
     ],
     "focus_icon_counts": {
       "review": 4,
       "protocol": 5,
       "authority": 3,
-      "total": 12
+      "total": 25,
+      "charter": 13
     },
     "event_picture_bindings": [
       {
@@ -899,18 +1074,18 @@
       {
         "event": "claude_apla.3",
         "file": "events/claude_apla_events.txt",
-        "picture": "GFX_report_event_generic_parliament",
+        "picture": "GFX_Continental_Congress",
         "previous": "GFX_report_event_generic_parliament",
-        "changed": false,
-        "reason": "Speaker/consultation with the representative assembly, not an inauguration; approved vanilla reuse retained."
+        "changed": true,
+        "reason": "TFR native 500x250 event frame."
       },
       {
         "event": "claude_apla_takeover.1",
         "file": "events/claude_apla_takeover_events.txt",
-        "picture": "GFX_report_event_generic_parliament",
+        "picture": "GFX_Continental_Congress",
         "previous": "GFX_report_event_generic_parliament",
-        "changed": false,
-        "reason": "Takeover re-vote / parliamentary confirmation; approved vanilla reuse retained."
+        "changed": true,
+        "reason": "TFR native 500x250 event frame."
       },
       {
         "event": "claude_apla_takeover.2",
@@ -931,10 +1106,10 @@
       {
         "event": "claude_apla_north.3",
         "file": "events/claude_apla_north_events.txt",
-        "picture": "GFX_report_event_generic_read_write",
+        "picture": "GFX_SOV_empty_office",
         "previous": "GFX_report_event_generic_read_write",
-        "changed": false,
-        "reason": "North narrative report; approved vanilla reuse retained."
+        "changed": true,
+        "reason": "TFR native 500x250 event frame."
       },
       {
         "event": "claude_apla_north.4",
@@ -947,34 +1122,34 @@
       {
         "event": "claude_apla_north.5",
         "file": "events/claude_apla_north_events.txt",
-        "picture": "GFX_report_event_generic_read_write",
+        "picture": "GFX_SOV_empty_office",
         "previous": "GFX_report_event_generic_read_write",
-        "changed": false,
-        "reason": "North setback report; approved vanilla reuse retained."
+        "changed": true,
+        "reason": "TFR native 500x250 event frame."
       },
       {
         "event": "claude_apla_circle.10",
         "file": "events/claude_apla_circle_events.txt",
-        "picture": "GFX_report_event_generic_conference",
+        "picture": "GFX_generic_meeting_room",
         "previous": "GFX_report_event_generic_conference",
-        "changed": false,
-        "reason": "Claude's northern-risk proposal is a conference/consultation, not a war declaration; approved vanilla reuse retained."
+        "changed": true,
+        "reason": "TFR native 500x250 event frame."
       },
       {
         "event": "claude_apla_circle.11",
         "file": "events/claude_apla_circle_events.txt",
-        "picture": "GFX_report_event_generic_parliament",
+        "picture": "GFX_Continental_Congress",
         "previous": "GFX_report_event_generic_parliament",
-        "changed": false,
-        "reason": "Human-review refusal/changed-execution outcome; parliamentary picture fits the deliberation; approved vanilla reuse retained."
+        "changed": true,
+        "reason": "TFR native 500x250 event frame."
       },
       {
         "event": "claude_apla_circle.12",
         "file": "events/claude_apla_circle_events.txt",
-        "picture": "GFX_report_event_generic_factory",
+        "picture": "GFX_PRC_factory",
         "previous": "GFX_report_event_generic_factory",
-        "changed": false,
-        "reason": "Emergency/no-review execution standards; factory picture fits rapid production; approved vanilla reuse retained."
+        "changed": true,
+        "reason": "TFR native 500x250 event frame."
       }
     ],
     "event_picture_changes": {
@@ -1065,80 +1240,109 @@
       "history/countries, TASK_PLAN.md, tools/* (including all validators)",
       "docs/* other than ART_MANIFEST.json",
       "the original art-draft folder"
-    ]
+    ],
+    "charter_graphics": {
+      "file": "interface/claude_apla_charter.gfx",
+      "aliases": 13,
+      "shine_variants": 13,
+      "texture_root": "TFR",
+      "definition_reference": "interface/TFR_goals.gfx",
+      "redistributed_textures": false
+    }
   },
   "approved_reuse_proof_policy": "Each approved_reuse entry declares definition_root and texture_root (TFR or BASE). The validator resolves the .gfx only inside definition_root, verifies that GFX maps to the listed texture there, and resolves the texture only inside texture_root. TFR GFX definitions may legitimately reference Base textures (the four generic event pictures); this is recorded as definition_root TFR / texture_root BASE.",
   "approved_reuse": [
     {
       "id": "event_parliament",
-      "gfx": "GFX_report_event_generic_parliament",
+      "gfx": "GFX_Continental_Congress",
       "semantic_role": "Deliberative/parliamentary event picture (consultation, re-vote, review outcome)",
-      "source_definition": "interface/eventpictures.gfx",
+      "source_definition": "interface/TFR_event_pictures.gfx",
       "definition_root": "TFR",
-      "texture_root": "BASE",
-      "texture": "gfx/event_pictures/report_event_generic_parliament.dds",
+      "texture_root": "TFR",
+      "texture": "gfx/event_pictures/Continental_Congress.png",
       "texture_exists_in_base_or_tfr": true,
       "used_in": [
+        "events/claude_apla_charter.txt:431",
         "events/claude_apla_circle_events.txt:263",
-        "events/claude_apla_events.txt:183",
+        "events/claude_apla_events.txt:178",
         "events/claude_apla_takeover_events.txt:11"
       ],
       "approved": true,
       "vanilla_asset_copied": false,
       "decision": "approved_reuse_by_art_binding_owner",
-      "notes": "Kept for claude_apla.3 (speaker/consultation, not an inauguration), takeover.1 (re-vote) and circle.11 (review/refusal outcome)."
+      "notes": "TFR 500x250 report frame."
     },
     {
       "id": "event_read_write",
-      "gfx": "GFX_report_event_generic_read_write",
+      "gfx": "GFX_SOV_empty_office",
       "semantic_role": "Written-report / narrative-record event picture",
-      "source_definition": "interface/eventpictures.gfx",
+      "source_definition": "interface/TFR_event_pictures.gfx",
       "definition_root": "TFR",
-      "texture_root": "BASE",
-      "texture": "gfx/event_pictures/report_event_generic_read_write.dds",
+      "texture_root": "TFR",
+      "texture": "gfx/event_pictures/SOV_empty_office.png",
       "texture_exists_in_base_or_tfr": true,
       "used_in": [
-        "events/claude_apla_north_events.txt:277",
-        "events/claude_apla_north_events.txt:350"
+        "events/claude_apla_charter.txt:7",
+        "events/claude_apla_charter.txt:93",
+        "events/claude_apla_charter.txt:205",
+        "events/claude_apla_charter.txt:318",
+        "events/claude_apla_charter.txt:534",
+        "events/claude_apla_dispatch.txt:91",
+        "events/claude_apla_dispatch.txt:165",
+        "events/claude_apla_dispatch.txt:240",
+        "events/claude_apla_dispatch.txt:294",
+        "events/claude_apla_dispatch.txt:392",
+        "events/claude_apla_dispatch.txt:466",
+        "events/claude_apla_north_events.txt:275",
+        "events/claude_apla_north_events.txt:347",
+        "events/claude_apla_switchboard.txt:104"
       ],
       "approved": true,
       "vanilla_asset_copied": false,
       "decision": "approved_reuse_by_art_binding_owner",
-      "notes": "Kept for North narrative/report events (North.3, North.5). Removed from Phase 1 events 1/2 because they now use original rescue dispatch art."
+      "notes": "TFR 500x250 report frame."
     },
     {
       "id": "event_conference",
-      "gfx": "GFX_report_event_generic_conference",
+      "gfx": "GFX_generic_meeting_room",
       "semantic_role": "Conference / internal consultation event picture",
-      "source_definition": "interface/eventpictures.gfx",
+      "source_definition": "interface/TFR_event_pictures.gfx",
       "definition_root": "TFR",
-      "texture_root": "BASE",
-      "texture": "gfx/event_pictures/report_event_generic_conference.dds",
+      "texture_root": "TFR",
+      "texture": "gfx/event_pictures/generic_meeting_room.png",
       "texture_exists_in_base_or_tfr": true,
       "used_in": [
-        "events/claude_apla_circle_events.txt:236"
+        "events/claude_apla_circle_events.txt:236",
+        "events/claude_apla_dispatch.txt:73",
+        "events/claude_apla_dispatch.txt:445"
       ],
       "approved": true,
       "vanilla_asset_copied": false,
       "decision": "approved_reuse_by_art_binding_owner",
-      "notes": "Kept for circle.10 (Claude's northern-risk proposal; no automatic war)."
+      "notes": "TFR 500x250 report frame."
     },
     {
       "id": "event_factory",
-      "gfx": "GFX_report_event_generic_factory",
+      "gfx": "GFX_PRC_factory",
       "semantic_role": "Factory / emergency production event picture",
-      "source_definition": "interface/eventpictures.gfx",
+      "source_definition": "interface/TFR_event_pictures.gfx",
       "definition_root": "TFR",
-      "texture_root": "BASE",
-      "texture": "gfx/event_pictures/report_event_generic_factory.dds",
+      "texture_root": "TFR",
+      "texture": "gfx/event_pictures/PRC_factory.png",
       "texture_exists_in_base_or_tfr": true,
       "used_in": [
-        "events/claude_apla_circle_events.txt:288"
+        "events/claude_apla_charter.txt:35",
+        "events/claude_apla_charter.txt:130",
+        "events/claude_apla_charter.txt:244",
+        "events/claude_apla_charter.txt:355",
+        "events/claude_apla_circle_events.txt:288",
+        "events/claude_apla_dispatch.txt:34",
+        "events/claude_apla_dispatch.txt:359"
       ],
       "approved": true,
       "vanilla_asset_copied": false,
       "decision": "approved_reuse_by_art_binding_owner",
-      "notes": "Kept for circle.12 (emergency execution standards without human review)."
+      "notes": "TFR 500x250 report frame."
     },
     {
       "id": "event_cascadia",
@@ -1151,7 +1355,7 @@
       "texture_exists_in_base_or_tfr": true,
       "used_in": [
         "events/claude_apla_north_events.txt:13",
-        "events/claude_apla_north_events.txt:305"
+        "events/claude_apla_north_events.txt:303"
       ],
       "approved": true,
       "vanilla_asset_copied": false,
@@ -1344,6 +1548,74 @@
       "vanilla_asset_copied": false,
       "decision": "approved_reuse_by_art_binding_owner",
       "notes": "The base-game overlay texture exists. gfx/FX/buttonstate.lua is the exact effectFile path used by base-game goals_shine.gfx (and by TFR .gfx files), but it is not present as a loose file in this install (only buttonstate.shader/.fxh); the generated _shine sprites follow the vanilla example exactly and rely on base-game effect handling. No alternative shader was invented. In-engine rendering of the shine animation remains unverified."
+    },
+    {
+      "id": "event_apa",
+      "gfx": "GFX_APLA_Congress",
+      "semantic_role": "APA dispatch introduction",
+      "source_definition": "interface/TFR_event_pictures.gfx",
+      "definition_root": "TFR",
+      "texture_root": "TFR",
+      "texture": "gfx/event_pictures/APLA_Congress.png",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "events/claude_apla_dispatch.txt:496"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Native TFR 500x250 asset."
+    },
+    {
+      "id": "event_ptf",
+      "gfx": "GFX_ptf_patriot_congress",
+      "semantic_role": "PTF dispatch introduction",
+      "source_definition": "interface/TFR_event_pictures.gfx",
+      "definition_root": "TFR",
+      "texture_root": "TFR",
+      "texture": "gfx/event_pictures/ptf_patriot_congress.png",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "events/claude_apla_dispatch.txt:521"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Native TFR 500x250 asset."
+    },
+    {
+      "id": "event_atw",
+      "gfx": "GFX_ATW_hospital_bed",
+      "semantic_role": "ATW dispatch introduction",
+      "source_definition": "interface/TFR_event_pictures.gfx",
+      "definition_root": "TFR",
+      "texture_root": "TFR",
+      "texture": "gfx/event_pictures/ATW_hospital_bed.png",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "events/claude_apla_dispatch.txt:546"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Native TFR 500x250 asset."
+    },
+    {
+      "id": "event_nsm",
+      "gfx": "GFX_Generic_NSM_March",
+      "semantic_role": "NSM dispatch introduction",
+      "source_definition": "interface/TFR_event_pictures.gfx",
+      "definition_root": "TFR",
+      "texture_root": "TFR",
+      "texture": "gfx/event_pictures/Generic NSM March.dds",
+      "texture_exists_in_base_or_tfr": true,
+      "used_in": [
+        "events/claude_apla_dispatch.txt:571"
+      ],
+      "approved": true,
+      "vanilla_asset_copied": false,
+      "decision": "approved_reuse_by_art_binding_owner",
+      "notes": "Native TFR 500x250 asset."
     }
   ],
   "pending_verification": [

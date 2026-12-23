@@ -1,0 +1,131 @@
+claude_apla_dispatch_category = {
+	# Read-only receipts can never seed a second country or force an annexation.
+	claude_apla_receipt_pending = {
+		icon = generic_decision
+		cost = 0
+		visible = { tag = CLD is_ai = no has_country_flag = claude_apla_receipt_wait }
+		available = { always = no }
+		ai_will_do = { base = 0 }
+		complete_effect = { }
+	}
+	claude_apla_receipt_blocked = {
+		icon = generic_decision
+		cost = 0
+		visible = { tag = CLD is_ai = no has_country_flag = claude_apla_receipt_failed }
+		available = { always = no }
+		ai_will_do = { base = 0 }
+		complete_effect = { }
+	}
+	claude_apla_switchboard_contact = {
+		icon = generic_decision
+		cost = 0
+		visible = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			clr_country_flag = claude_apla_switchboard_hidden
+			if = {
+				limit = { has_country_flag = claude_apla_switchboard_human }
+				country_event = { id = claude_apla_switchboard.2 }
+			}
+			else = { country_event = { id = claude_apla_switchboard.3 } }
+		}
+	}
+	claude_apla_dispatch_case = {
+		icon = generic_decision
+		cost = 0
+		fire_only_once = yes
+		visible = {
+			tag = CLD
+			is_ai = no
+			has_country_flag = claude_apla_takeover_complete_flag
+			NOT = { has_country_flag = claude_apla_dispatch_case_opened }
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_country_flag = claude_apla_dispatch_case_opened
+			country_event = { id = claude_apla_dispatch.20 }
+		}
+	}
+	claude_apla_dispatch_start = {
+		icon = generic_decision
+		cost = 0
+		visible = { is_ai = no claude_apla_dispatch_free = yes has_global_flag = USA_american_civil_war_global NOT = { has_global_flag = USA_american_civil_war_over_global } }
+		ai_will_do = { base = 0 }
+		complete_effect = { country_event = { id = claude_apla_dispatch.1 } }
+	}
+	claude_apla_dispatch_retry = {
+		icon = generic_decision
+		cost = 0
+		visible = { is_ai = no claude_apla_dispatch_player = yes has_country_flag = claude_apla_dispatch_retry }
+		available = { check_variable = { num_owned_states > 1 } any_owned_state = { is_controlled_by = ROOT } }
+		ai_will_do = { base = 0 }
+		complete_effect = { country_event = { id = claude_apla_dispatch.5 } }
+	}
+	claude_apla_dispatch_convoy = {
+		icon = generic_decision
+		cost = 0
+		fire_only_once = yes
+		visible = {
+			tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+			NOT = { has_country_flag = claude_apla_dispatch_convoy_opened }
+			OR = { has_country_flag = claude_apla_dispatch_operator_hold has_country_flag = claude_apla_dispatch_command_signoff }
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_country_flag = claude_apla_dispatch_convoy_opened
+			if = {
+				limit = { has_country_flag = claude_apla_dispatch_operator_hold }
+				country_event = { id = claude_apla_dispatch.30 }
+			}
+			else = { country_event = { id = claude_apla_dispatch.31 } }
+		}
+	}
+	claude_apla_dispatch_renew_relay = {
+		icon = generic_decision
+		cost = 20
+		days_re_enable = 30
+		visible = {
+			tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+			has_country_flag = claude_apla_dispatch_convoy_closed
+			OR = { has_country_flag = claude_apla_dispatch_relay_unlocked has_country_flag = claude_apla_dispatch_operator_hold }
+		}
+		available = { NOT = { has_idea = claude_apla_dispatch_relay_idea } NOT = { has_idea = claude_apla_dispatch_escort_idea } NOT = { has_idea = claude_apla_dispatch_reconcile_idea } }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			add_timed_idea = { idea = claude_apla_dispatch_relay_idea days = 30 }
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 renew=relay" }
+		}
+	}
+	claude_apla_dispatch_renew_escort = {
+		icon = generic_decision
+		cost = 20
+		days_re_enable = 30
+		visible = {
+			tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+			has_country_flag = claude_apla_dispatch_convoy_closed
+			OR = { has_country_flag = claude_apla_dispatch_escort_unlocked has_country_flag = claude_apla_dispatch_command_signoff has_country_flag = claude_apla_military_oath_set_flag }
+		}
+		available = { NOT = { has_idea = claude_apla_dispatch_relay_idea } NOT = { has_idea = claude_apla_dispatch_escort_idea } NOT = { has_idea = claude_apla_dispatch_reconcile_idea } }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			add_timed_idea = { idea = claude_apla_dispatch_escort_idea days = 30 }
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 renew=escort" }
+		}
+	}
+	claude_apla_dispatch_renew_reconcile = {
+		icon = generic_decision
+		cost = 20
+		days_re_enable = 30
+		visible = {
+			tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+			has_country_flag = claude_apla_dispatch_convoy_closed
+			OR = { has_country_flag = claude_apla_dispatch_reconcile_unlocked has_country_flag = claude_apla_human_review_enabled_flag has_country_flag = claude_apla_circle_public_ledger_flag }
+		}
+		available = { NOT = { has_idea = claude_apla_dispatch_relay_idea } NOT = { has_idea = claude_apla_dispatch_escort_idea } NOT = { has_idea = claude_apla_dispatch_reconcile_idea } }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			add_timed_idea = { idea = claude_apla_dispatch_reconcile_idea days = 30 }
+			if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 renew=reconcile" }
+		}
+	}
+}

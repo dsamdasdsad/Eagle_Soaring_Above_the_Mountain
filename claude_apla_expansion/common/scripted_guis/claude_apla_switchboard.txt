@@ -1,0 +1,28 @@
+scripted_gui = {
+	claude_apla_switchboard = {
+		context_type = player_context
+		parent_window_token = top_bar
+		window_name = "claude_apla_switchboard_window"
+		ai_enabled = { always = no }
+		visible = {
+			OR = {
+				AND = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+				AND = { tag = USA is_ai = no has_country_flag = claude_apla_switchboard_preview }
+			}
+			NOT = { has_country_flag = claude_apla_switchboard_hidden }
+		}
+		triggers = {
+			claude_apla_grid_meter_visible = { claude_apla_grid_live = yes }
+			claude_apla_switchboard_person_visible = { OR = { tag = USA has_country_flag = claude_apla_switchboard_human } }
+			claude_apla_switchboard_terminal_visible = { tag = CLD NOT = { has_country_flag = claude_apla_switchboard_human } }
+		}
+		effects = {
+			claude_apla_switchboard_person_click = {
+				if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 desk=portrait_click tag=[ROOT.GetTag]" }
+				if = { limit = { tag = USA } country_event = { id = claude_apla_switchboard.7 } }
+				else = { country_event = { id = claude_apla_switchboard.2 } }
+			}
+			claude_apla_switchboard_terminal_click = { country_event = { id = claude_apla_switchboard.3 } }
+		}
+	}
+}

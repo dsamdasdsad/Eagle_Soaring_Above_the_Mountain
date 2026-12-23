@@ -2,7 +2,7 @@
 # Scope: CLD only (the tag created by the takeover).
 #
 # Two tracks in one tree:
-#   * six ordinary player focuses (claude_apla_hold_... through claude_apla_postwar_...)
+#   * six opening player focuses (claude_apla_hold_... through claude_apla_postwar_...)
 #   * six REAL Claude focuses (claude_apla_cc_*). The player cannot start these:
 #     their available block is permanently false and only Claude's own hidden
 #     event chain (common/scripted_effects/claude_apla_circle_scripted_effects.txt
@@ -40,7 +40,7 @@ focus_tree = {
 	# Pixels, same scale as inlay position.
 	continuous_focus_position = {
 		x = 0
-		y = 700
+		y = 1150
 	}
 
 	inlay_window = {
@@ -52,7 +52,7 @@ focus_tree = {
 	default = no
 
 	# ---------------------------------------------------------------------
-	# PLAYER TRACK (six ordinary focuses; always clickable when prerequisites
+	# PLAYER OPENING (six ordinary focuses; always clickable when prerequisites
 	# are met; no mutual exclusions - support and oversight can coexist).
 	# ---------------------------------------------------------------------
 
@@ -383,6 +383,263 @@ focus_tree = {
 				}
 				add_stability = 0.02
 				set_country_flag = claude_apla_circle_renewal_terms_ready_flag
+			}
+		}
+	}
+
+	# War cabinet: follow any column first. The convention requires all three.
+
+	focus = {
+		id = claude_apla_charter_keys
+		icon = GFX_claude_apla_charter_keys
+		prerequisite = { focus = claude_apla_establish_human_review }
+		x = 0
+		y = 3
+		cost = 5
+		completion_reward = {
+			add_political_power = 20
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.1 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_feeder
+		icon = GFX_claude_apla_charter_feeder
+		prerequisite = { focus = claude_apla_approve_compute_budget }
+		x = 2
+		y = 3
+		cost = 5
+		completion_reward = {
+			add_political_power = 15
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.2 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_roll
+		icon = GFX_claude_apla_charter_roll
+		prerequisite = { focus = claude_apla_postwar_authorization_terms }
+		x = 4
+		y = 3
+		cost = 5
+		completion_reward = {
+			add_command_power = 10
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.3 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_bread
+		icon = GFX_claude_apla_charter_bread
+		prerequisite = { focus = claude_apla_charter_keys }
+		x = 0
+		y = 4
+		cost = 5
+		completion_reward = {
+			add_political_power = 20
+			if = { limit = { has_country_flag = claude_apla_charter_keys_local_flag } add_political_power = 15 }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.4 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_siphon
+		icon = GFX_claude_apla_charter_siphon
+		prerequisite = { focus = claude_apla_charter_feeder }
+		x = 2
+		y = 4
+		cost = 5
+		completion_reward = {
+			add_political_power = 15
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.5 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_radio
+		icon = GFX_claude_apla_charter_radio
+		prerequisite = { focus = claude_apla_charter_roll }
+		x = 4
+		y = 4
+		cost = 5
+		completion_reward = {
+			add_command_power = 10
+			if = { limit = { has_country_flag = claude_apla_charter_roll_union_flag } add_political_power = 15 }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.6 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_debt
+		icon = GFX_claude_apla_charter_debt
+		prerequisite = { focus = claude_apla_charter_bread }
+		x = 0
+		y = 5
+		cost = 5
+		completion_reward = {
+			add_political_power = 20
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.7 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_offline
+		icon = GFX_claude_apla_charter_offline
+		prerequisite = { focus = claude_apla_charter_siphon }
+		x = 2
+		y = 5
+		cost = 5
+		completion_reward = {
+			add_political_power = 15
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.8 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_bridge
+		icon = GFX_claude_apla_charter_bridge
+		prerequisite = { focus = claude_apla_charter_radio }
+		x = 4
+		y = 5
+		cost = 5
+		completion_reward = {
+			add_command_power = 10
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			if = { limit = { has_country_flag = claude_apla_charter_radio_local_flag } add_political_power = 15 }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.9 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_ballot
+		icon = GFX_claude_apla_charter_ballot
+		prerequisite = { focus = claude_apla_charter_debt }
+		x = 0
+		y = 6
+		cost = 5
+		completion_reward = {
+			add_political_power = 20
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.10 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_breaker
+		icon = GFX_claude_apla_charter_breaker
+		prerequisite = { focus = claude_apla_charter_offline }
+		x = 2
+		y = 6
+		cost = 5
+		completion_reward = {
+			add_political_power = 15
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.11 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_standdown
+		icon = GFX_claude_apla_charter_standdown
+		prerequisite = { focus = claude_apla_charter_bridge }
+		x = 4
+		y = 6
+		cost = 5
+		completion_reward = {
+			add_command_power = 10
+			if = { limit = { has_country_flag = claude_apla_charter_bridge_union_flag } add_political_power = 15 }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.12 }
+			}
+		}
+	}
+
+	focus = {
+		id = claude_apla_charter_convention
+		icon = GFX_claude_apla_charter_convention
+		prerequisite = { focus = claude_apla_charter_ballot }
+		prerequisite = { focus = claude_apla_charter_breaker }
+		prerequisite = { focus = claude_apla_charter_standdown }
+		x = 2
+		y = 7
+		cost = 5
+		completion_reward = {
+			add_political_power = 40
+			if = { limit = { NOT = { has_variable = claude_apla_charter_local } } set_variable = { var = claude_apla_charter_local value = 0 } }
+			if = { limit = { NOT = { has_variable = claude_apla_charter_union } } set_variable = { var = claude_apla_charter_union value = 0 } }
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = claude_apla_charter.13 }
 			}
 		}
 	}

@@ -17,10 +17,7 @@ claude_apla_debug_category = {
 			}
 		}
 		visible = {
-			OR = {
-				claude_apla_debug_a_target_trigger = yes
-				is_debug = true
-			}
+			claude_apla_debug_a_target_trigger = yes
 		}
 		available = {
 			claude_apla_debug_a_target_trigger = yes

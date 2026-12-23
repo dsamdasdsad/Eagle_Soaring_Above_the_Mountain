@@ -1,0 +1,12 @@
+on_actions = {
+	on_daily_CLD = {
+		# Also bring existing CLD saves online at their first daily tick.
+		effect = {
+			if = {
+				limit = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+				if = { limit = { has_country_flag = claude_apla_grid_online } claude_apla_grid_daily = yes }
+				else = { claude_apla_grid_start = yes }
+			}
+		}
+	}
+}

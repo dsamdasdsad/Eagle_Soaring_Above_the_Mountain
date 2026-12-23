@@ -1,0 +1,607 @@
+add_namespace = claude_apla_dispatch
+
+country_event = {
+	id = claude_apla_dispatch.1
+	title = claude_apla_dispatch.1.t
+	desc = claude_apla_dispatch.1.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { is_ai = no claude_apla_dispatch_free = yes }
+	option = {
+		name = claude_apla_dispatch.1.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.1.a tag=[ROOT.GetTag]" }
+		if = {
+			limit = { claude_apla_dispatch_free = yes }
+			set_global_flag = claude_apla_dispatch_claimed
+			set_country_flag = claude_apla_dispatch_active
+			set_country_flag = claude_apla_takeover_started_flag
+			add_to_variable = { var = claude_apla_influence_var value = 20 }
+			clamp_variable = { var = claude_apla_influence_var min = 0 max = 100 }
+			if = { limit = { tag = APA } country_event = { id = claude_apla_dispatch.41 } }
+			else_if = { limit = { tag = PTF } country_event = { id = claude_apla_dispatch.42 } }
+			else_if = { limit = { tag = ATW } country_event = { id = claude_apla_dispatch.43 } }
+			else_if = { limit = { tag = NSM } country_event = { id = claude_apla_dispatch.44 } }
+			else = { claude_apla_dispatch_queue_report_effect = yes }
+		}
+	}
+	option = { name = claude_apla_dispatch_cancel clr_country_flag = claude_apla_dispatch_fast }
+}
+
+country_event = {
+	id = claude_apla_dispatch.2
+	title = claude_apla_dispatch.2.t
+	desc = claude_apla_dispatch.2.d
+	picture = GFX_PRC_factory
+	is_triggered_only = yes
+	trigger = { is_ai = no claude_apla_dispatch_player = yes has_country_flag = claude_apla_dispatch_active }
+	immediate = {
+		random_country = {
+			limit = { has_war_with = ROOT any_controlled_state = { OR = { arms_factory > 0 air_base > 0 industrial_complex > 0 infrastructure > 3 } } }
+			random_controlled_state = {
+				limit = { OR = { arms_factory > 0 air_base > 0 industrial_complex > 0 infrastructure > 3 } }
+				save_event_target_as = claude_apla_dispatch_site
+			}
+		}
+	}
+	option = {
+		name = claude_apla_dispatch.2.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.2.a tag=[ROOT.GetTag]" }
+		if = {
+			limit = { has_event_target = claude_apla_dispatch_site }
+			if = {
+				limit = { event_target:claude_apla_dispatch_site = { arms_factory > 0 } }
+				custom_effect_tooltip = claude_apla_dispatch_factory
+			}
+			if = {
+				limit = { event_target:claude_apla_dispatch_site = { air_base > 0 } }
+				custom_effect_tooltip = claude_apla_dispatch_air
+			}
+			if = {
+				limit = { event_target:claude_apla_dispatch_site = { industrial_complex > 0 } }
+				custom_effect_tooltip = claude_apla_dispatch_industry
+			}
+			if = {
+				limit = { event_target:claude_apla_dispatch_site = { infrastructure > 3 } }
+				custom_effect_tooltip = claude_apla_dispatch_hub
+			}
+		}
+		else = { custom_effect_tooltip = claude_apla_dispatch_none }
+		add_timed_idea = { idea = claude_apla_dispatch_intel days = 60 }
+		add_to_variable = { var = claude_apla_influence_var value = 15 }
+		clamp_variable = { var = claude_apla_influence_var min = 0 max = 100 }
+		if = { limit = { has_country_flag = claude_apla_dispatch_fast } country_event = { id = claude_apla_dispatch.3 days = 1 } }
+		else = { country_event = { id = claude_apla_dispatch.3 days = 7 } }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.3
+	title = claude_apla_dispatch.3.t
+	desc = claude_apla_dispatch.3.d
+	picture = GFX_generic_meeting_room
+	is_triggered_only = yes
+	trigger = { is_ai = no claude_apla_dispatch_player = yes has_country_flag = claude_apla_dispatch_active }
+	option = {
+		name = claude_apla_dispatch.3.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.3.a tag=[ROOT.GetTag]" }
+		add_timed_idea = { idea = claude_apla_dispatch_orders days = 45 }
+		add_to_variable = { var = claude_apla_influence_var value = 25 }
+		clamp_variable = { var = claude_apla_influence_var min = 0 max = 100 }
+		if = { limit = { has_country_flag = claude_apla_dispatch_fast } country_event = { id = claude_apla_dispatch.4 days = 1 } }
+		else = { country_event = { id = claude_apla_dispatch.4 days = 5 } }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.4
+	title = claude_apla_dispatch.4.t
+	desc = claude_apla_dispatch.4.d
+	picture = GFX_SOV_empty_office
+	is_triggered_only = yes
+	trigger = { is_ai = no claude_apla_dispatch_player = yes has_country_flag = claude_apla_dispatch_active }
+	option = {
+		name = claude_apla_dispatch.4.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.4.a tag=[ROOT.GetTag]" }
+		add_timed_idea = { idea = claude_apla_dispatch_silence days = 3 }
+		if = {
+			limit = { any_army_leader = { is_assigned = yes } }
+			random_army_leader = {
+				limit = { is_assigned = yes }
+				add_timed_unit_leader_trait = { trait = claude_apla_dispatch_blackout days = 3 }
+			}
+		}
+		if = { limit = { has_country_flag = claude_apla_dispatch_fast } country_event = { id = claude_apla_dispatch.5 days = 1 } }
+		else = { country_event = { id = claude_apla_dispatch.5 days = 3 } }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.5
+	title = claude_apla_dispatch.5.t
+	desc = claude_apla_dispatch.5.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { is_ai = no claude_apla_dispatch_player = yes has_country_flag = claude_apla_dispatch_active }
+	option = {
+		name = claude_apla_dispatch.5.a
+		custom_effect_tooltip = claude_apla_dispatch_wait_tt
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.5.a tag=[ROOT.GetTag]" }
+		set_country_flag = claude_apla_dispatch_retry
+		claude_apla_dispatch_transfer_effect = yes
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.6
+	title = claude_apla_dispatch.6.t
+	desc = claude_apla_dispatch.6.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	is_triggered_only = yes
+	trigger = { is_ai = no tag = CLD has_country_flag = claude_apla_takeover_complete_flag }
+	immediate = {
+		claude_apla_start_core_circle_effect = yes
+		claude_apla_grid_start = yes
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 handover=dispatch tag=[ROOT.GetTag] influence=[?claude_apla_influence_var]" }
+	}
+	option = { name = claude_apla_dispatch.6.a
+		country_event = { id = claude_apla_switchboard.1 }
+	 }
+}
+
+country_event = {
+	id = claude_apla_dispatch.20
+	title = claude_apla_dispatch.20.t
+	desc = claude_apla_dispatch.20.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD
+		is_ai = no
+		has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_case_opened
+	}
+	option = {
+		name = claude_apla_dispatch.20.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.20.a tag=[ROOT.GetTag]" }
+		add_political_power = -15
+		country_event = { id = claude_apla_dispatch.21 days = 4 }
+	}
+	option = {
+		name = claude_apla_dispatch.20.b
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.20.b tag=[ROOT.GetTag]" }
+		add_political_power = 15
+		country_event = { id = claude_apla_dispatch.22 days = 4 }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.21
+	title = claude_apla_dispatch.21.t
+	desc = claude_apla_dispatch.21.d
+	picture = GFX_SOV_empty_office
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD
+		is_ai = no
+		has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_case_opened
+	}
+	option = {
+		name = claude_apla_dispatch.21.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.21.a tag=[ROOT.GetTag]" }
+		add_stability = 0.02
+		country_event = { id = claude_apla_dispatch.23 days = 4 }
+	}
+	option = {
+		name = claude_apla_dispatch.21.b
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.21.b tag=[ROOT.GetTag]" }
+		add_command_power = 10
+		country_event = { id = claude_apla_dispatch.24 days = 4 }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.22
+	title = claude_apla_dispatch.22.t
+	desc = claude_apla_dispatch.22.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD
+		is_ai = no
+		has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_case_opened
+	}
+	option = {
+		name = claude_apla_dispatch.22.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.22.a tag=[ROOT.GetTag]" }
+		add_political_power = -20
+		country_event = { id = claude_apla_dispatch.23 days = 4 }
+	}
+	option = {
+		name = claude_apla_dispatch.22.b
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.22.b tag=[ROOT.GetTag]" }
+		add_stability = -0.01
+		country_event = { id = claude_apla_dispatch.24 days = 4 }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.23
+	title = claude_apla_dispatch.23.t
+	desc = claude_apla_dispatch.23.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD
+		is_ai = no
+		has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_case_opened
+	}
+	option = {
+		name = claude_apla_dispatch.23.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.23.a tag=[ROOT.GetTag]" }
+		set_country_flag = claude_apla_dispatch_operator_hold
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.24
+	title = claude_apla_dispatch.24.t
+	desc = claude_apla_dispatch.24.d
+	picture = GFX_SOV_empty_office
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD
+		is_ai = no
+		has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_case_opened
+	}
+	option = {
+		name = claude_apla_dispatch.24.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.24.a tag=[ROOT.GetTag]" }
+		set_country_flag = claude_apla_dispatch_command_signoff
+		add_political_power = 10
+	}
+}
+# Debug trace: claude_apla_probe_v2 in game.log
+
+country_event = {
+	id = claude_apla_dispatch.30
+	title = claude_apla_dispatch.30.t
+	desc = claude_apla_dispatch.30.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_convoy_opened
+		NOT = { has_country_flag = claude_apla_dispatch_convoy_closed }
+	}
+	option = {
+		name = claude_apla_dispatch.30.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.30.a tag=[ROOT.GetTag]" }
+		country_event = { id = claude_apla_dispatch.32 days = 2 }
+	}
+	option = {
+		name = claude_apla_dispatch.30.b
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.30.b tag=[ROOT.GetTag]" }
+		add_political_power = -10
+		country_event = { id = claude_apla_dispatch.33 days = 2 }
+	}
+	option = {
+		name = claude_apla_dispatch.30.c
+		trigger = { OR = { has_country_flag = claude_apla_human_review_enabled_flag has_country_flag = claude_apla_circle_public_ledger_flag } }
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.30.c tag=[ROOT.GetTag]" }
+		add_political_power = -10
+		country_event = { id = claude_apla_dispatch.34 days = 3 }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.31
+	title = claude_apla_dispatch.31.t
+	desc = claude_apla_dispatch.31.d
+	picture = GFX_SOV_empty_office
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_convoy_opened
+		NOT = { has_country_flag = claude_apla_dispatch_convoy_closed }
+	}
+	option = {
+		name = claude_apla_dispatch.31.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.31.a tag=[ROOT.GetTag]" }
+		country_event = { id = claude_apla_dispatch.33 days = 2 }
+	}
+	option = {
+		name = claude_apla_dispatch.31.b
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.31.b tag=[ROOT.GetTag]" }
+		add_political_power = -10
+		country_event = { id = claude_apla_dispatch.32 days = 2 }
+	}
+	option = {
+		name = claude_apla_dispatch.31.c
+		trigger = { OR = { has_country_flag = claude_apla_human_review_enabled_flag has_country_flag = claude_apla_circle_public_ledger_flag } }
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.31.c tag=[ROOT.GetTag]" }
+		add_political_power = -10
+		country_event = { id = claude_apla_dispatch.34 days = 3 }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.32
+	title = claude_apla_dispatch.32.t
+	desc = claude_apla_dispatch.32.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_convoy_opened
+		NOT = { has_country_flag = claude_apla_dispatch_convoy_closed }
+	}
+	option = {
+		name = claude_apla_dispatch.32.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.32.a tag=[ROOT.GetTag]" }
+		custom_effect_tooltip = claude_apla_dispatch_relay_tt
+		country_event = { id = claude_apla_dispatch.35 days = 3 }
+	}
+	option = {
+		name = claude_apla_dispatch.32.b
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.32.b tag=[ROOT.GetTag]" }
+		custom_effect_tooltip = claude_apla_dispatch_escort_tt
+		country_event = { id = claude_apla_dispatch.36 days = 3 }
+	}
+	option = {
+		name = claude_apla_dispatch.32.c
+		trigger = { OR = { has_country_flag = claude_apla_human_review_enabled_flag has_country_flag = claude_apla_circle_public_ledger_flag } }
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.32.c tag=[ROOT.GetTag]" }
+		custom_effect_tooltip = claude_apla_dispatch_reconcile_tt
+		country_event = { id = claude_apla_dispatch.37 days = 3 }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.33
+	title = claude_apla_dispatch.33.t
+	desc = claude_apla_dispatch.33.d
+	picture = GFX_PRC_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_convoy_opened
+		NOT = { has_country_flag = claude_apla_dispatch_convoy_closed }
+	}
+	option = {
+		name = claude_apla_dispatch.33.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.33.a tag=[ROOT.GetTag]" }
+		custom_effect_tooltip = claude_apla_dispatch_escort_tt
+		country_event = { id = claude_apla_dispatch.36 days = 3 }
+	}
+	option = {
+		name = claude_apla_dispatch.33.b
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.33.b tag=[ROOT.GetTag]" }
+		custom_effect_tooltip = claude_apla_dispatch_relay_tt
+		country_event = { id = claude_apla_dispatch.35 days = 3 }
+	}
+	option = {
+		name = claude_apla_dispatch.33.c
+		trigger = { OR = { has_country_flag = claude_apla_human_review_enabled_flag has_country_flag = claude_apla_circle_public_ledger_flag } }
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.33.c tag=[ROOT.GetTag]" }
+		custom_effect_tooltip = claude_apla_dispatch_reconcile_tt
+		country_event = { id = claude_apla_dispatch.37 days = 3 }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.34
+	title = claude_apla_dispatch.34.t
+	desc = claude_apla_dispatch.34.d
+	picture = GFX_SOV_empty_office
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_convoy_opened
+		NOT = { has_country_flag = claude_apla_dispatch_convoy_closed }
+	}
+	option = {
+		name = claude_apla_dispatch.34.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.34.a tag=[ROOT.GetTag]" }
+		custom_effect_tooltip = claude_apla_dispatch_reconcile_tt
+		country_event = { id = claude_apla_dispatch.37 days = 3 }
+	}
+	option = {
+		name = claude_apla_dispatch.34.b
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.34.b tag=[ROOT.GetTag]" }
+		custom_effect_tooltip = claude_apla_dispatch_relay_tt
+		country_event = { id = claude_apla_dispatch.35 days = 3 }
+	}
+	option = {
+		name = claude_apla_dispatch.34.c
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.34.c tag=[ROOT.GetTag]" }
+		custom_effect_tooltip = claude_apla_dispatch_escort_tt
+		country_event = { id = claude_apla_dispatch.36 days = 3 }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.35
+	title = claude_apla_dispatch.35.t
+	desc = claude_apla_dispatch.35.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_convoy_opened
+		NOT = { has_country_flag = claude_apla_dispatch_convoy_closed }
+	}
+	option = {
+		name = claude_apla_dispatch.35.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.35.a tag=[ROOT.GetTag]" }
+		set_country_flag = claude_apla_dispatch_convoy_closed
+		set_country_flag = claude_apla_dispatch_relay_unlocked
+		add_timed_idea = { idea = claude_apla_dispatch_relay_idea days = 30 }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.36
+	title = claude_apla_dispatch.36.t
+	desc = claude_apla_dispatch.36.d
+	picture = GFX_generic_meeting_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_convoy_opened
+		NOT = { has_country_flag = claude_apla_dispatch_convoy_closed }
+	}
+	option = {
+		name = claude_apla_dispatch.36.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.36.a tag=[ROOT.GetTag]" }
+		set_country_flag = claude_apla_dispatch_convoy_closed
+		set_country_flag = claude_apla_dispatch_escort_unlocked
+		add_timed_idea = { idea = claude_apla_dispatch_escort_idea days = 30 }
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.37
+	title = claude_apla_dispatch.37.t
+	desc = claude_apla_dispatch.37.d
+	picture = GFX_SOV_empty_office
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag
+		has_country_flag = claude_apla_dispatch_convoy_opened
+		NOT = { has_country_flag = claude_apla_dispatch_convoy_closed }
+	}
+	option = {
+		name = claude_apla_dispatch.37.a
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 choice=claude_apla_dispatch.37.a tag=[ROOT.GetTag]" }
+		set_country_flag = claude_apla_dispatch_convoy_closed
+		set_country_flag = claude_apla_dispatch_reconcile_unlocked
+		add_timed_idea = { idea = claude_apla_dispatch_reconcile_idea days = 30 }
+	}
+}
+
+# No UI, no player decision. The human has moved to CLD by this tick.
+country_event = {
+	id = claude_apla_dispatch.90
+	is_triggered_only = yes
+	hidden = yes
+	trigger = { has_country_flag = claude_apla_dispatch_pending_transfer }
+	immediate = { claude_apla_dispatch_finish_transfer_effect = yes }
+}
+
+country_event = {
+	id = claude_apla_dispatch.41
+	title = claude_apla_dispatch.41.t
+	desc = claude_apla_dispatch.41.d
+	picture = GFX_APLA_Congress
+	is_triggered_only = yes
+	trigger = { tag = APA is_ai = no has_country_flag = claude_apla_dispatch_active }
+	option = {
+		name = claude_apla_dispatch.41.a
+		add_stability = 0.01
+		set_country_flag = claude_apla_dispatch_local_archive
+		custom_effect_tooltip = claude_apla_dispatch_local_archive_tt
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 branch=APA local" }
+		claude_apla_dispatch_queue_report_effect = yes
+	}
+	option = {
+		name = claude_apla_dispatch.41.b
+		add_political_power = 20
+		set_country_flag = claude_apla_dispatch_central_archive
+		custom_effect_tooltip = claude_apla_dispatch_central_archive_tt
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 branch=APA central" }
+		claude_apla_dispatch_queue_report_effect = yes
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.42
+	title = claude_apla_dispatch.42.t
+	desc = claude_apla_dispatch.42.d
+	picture = GFX_ptf_patriot_congress
+	is_triggered_only = yes
+	trigger = { tag = PTF is_ai = no has_country_flag = claude_apla_dispatch_active }
+	option = {
+		name = claude_apla_dispatch.42.a
+		add_stability = 0.01
+		set_country_flag = claude_apla_dispatch_local_archive
+		custom_effect_tooltip = claude_apla_dispatch_local_archive_tt
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 branch=PTF local" }
+		claude_apla_dispatch_queue_report_effect = yes
+	}
+	option = {
+		name = claude_apla_dispatch.42.b
+		add_political_power = 20
+		set_country_flag = claude_apla_dispatch_central_archive
+		custom_effect_tooltip = claude_apla_dispatch_central_archive_tt
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 branch=PTF central" }
+		claude_apla_dispatch_queue_report_effect = yes
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.43
+	title = claude_apla_dispatch.43.t
+	desc = claude_apla_dispatch.43.d
+	picture = GFX_ATW_hospital_bed
+	is_triggered_only = yes
+	trigger = { tag = ATW is_ai = no has_country_flag = claude_apla_dispatch_active }
+	option = {
+		name = claude_apla_dispatch.43.a
+		add_stability = 0.01
+		set_country_flag = claude_apla_dispatch_local_archive
+		custom_effect_tooltip = claude_apla_dispatch_local_archive_tt
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 branch=ATW local" }
+		claude_apla_dispatch_queue_report_effect = yes
+	}
+	option = {
+		name = claude_apla_dispatch.43.b
+		add_political_power = 20
+		set_country_flag = claude_apla_dispatch_central_archive
+		custom_effect_tooltip = claude_apla_dispatch_central_archive_tt
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 branch=ATW central" }
+		claude_apla_dispatch_queue_report_effect = yes
+	}
+}
+
+country_event = {
+	id = claude_apla_dispatch.44
+	title = claude_apla_dispatch.44.t
+	desc = claude_apla_dispatch.44.d
+	picture = GFX_Generic_NSM_March
+	is_triggered_only = yes
+	trigger = { tag = NSM is_ai = no has_country_flag = claude_apla_dispatch_active }
+	option = {
+		name = claude_apla_dispatch.44.a
+		add_stability = 0.01
+		set_country_flag = claude_apla_dispatch_local_archive
+		custom_effect_tooltip = claude_apla_dispatch_local_archive_tt
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 branch=NSM local" }
+		claude_apla_dispatch_queue_report_effect = yes
+	}
+	option = {
+		name = claude_apla_dispatch.44.b
+		add_political_power = 20
+		set_country_flag = claude_apla_dispatch_central_archive
+		custom_effect_tooltip = claude_apla_dispatch_central_archive_tt
+		if = { limit = { is_debug = yes } log = "claude_apla_probe_v2 branch=NSM central" }
+		claude_apla_dispatch_queue_report_effect = yes
+	}
+}

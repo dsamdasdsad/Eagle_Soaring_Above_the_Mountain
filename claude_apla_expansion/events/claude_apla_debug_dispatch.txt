@@ -1,0 +1,92 @@
+add_namespace = claude_apla_debug_dispatch
+
+country_event = {
+	id = claude_apla_debug_dispatch.40
+	title = claude_apla_dispatch.10.t
+	desc = claude_apla_dispatch.10.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { is_ai = no tag = USA NOT = { country_exists = APA } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } }
+	option = { name = claude_apla_dispatch_cancel }
+	option = {
+		name = claude_apla_dispatch_confirm
+		if = {
+			limit = { tag = USA NOT = { country_exists = APA } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } is_ai = no }
+			set_global_flag = claude_apla_debug_bootstrap_attempted_global
+			log = "claude_apla_probe_v2 confirmed start APA"
+			set_global_flag = play_APA_global
+			country_event = { id = usa.5 }
+		}
+	}
+}
+
+country_event = {
+	id = claude_apla_debug_dispatch.41
+	title = claude_apla_dispatch.11.t
+	desc = claude_apla_dispatch.11.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { is_ai = no tag = USA NOT = { country_exists = PTF } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } }
+	option = { name = claude_apla_dispatch_cancel }
+	option = {
+		name = claude_apla_dispatch_confirm
+		if = {
+			limit = { tag = USA NOT = { country_exists = PTF } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } is_ai = no }
+			set_global_flag = claude_apla_debug_bootstrap_attempted_global
+			log = "claude_apla_probe_v2 confirmed start PTF"
+			set_global_flag = play_PTF_global
+			country_event = { id = usa.5 }
+		}
+	}
+}
+
+country_event = {
+	id = claude_apla_debug_dispatch.42
+	title = claude_apla_dispatch.12.t
+	desc = claude_apla_dispatch.12.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { is_ai = no tag = USA NOT = { country_exists = ATW } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } }
+	option = { name = claude_apla_dispatch_cancel }
+	option = {
+		name = claude_apla_dispatch_confirm
+		if = {
+			limit = { tag = USA NOT = { country_exists = ATW } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } is_ai = no }
+			set_global_flag = claude_apla_debug_bootstrap_attempted_global
+			log = "claude_apla_probe_v2 confirmed start ATW"
+			set_global_flag = play_ATW_global
+			country_event = { id = usa.5 }
+		}
+	}
+}
+
+country_event = {
+	id = claude_apla_debug_dispatch.43
+	title = claude_apla_dispatch.13.t
+	desc = claude_apla_dispatch.13.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { is_ai = no tag = USA NOT = { country_exists = NSM } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } }
+	option = { name = claude_apla_dispatch_cancel }
+	option = {
+		name = claude_apla_dispatch_confirm
+		if = {
+			limit = { tag = USA NOT = { country_exists = NSM } NOT = { has_global_flag = USA_american_civil_war_global } NOT = { has_global_flag = claude_apla_debug_bootstrap_attempted_global } NOT = { has_global_flag = claude_apla_dispatch_claimed } is_ai = no }
+			set_global_flag = claude_apla_debug_bootstrap_attempted_global
+			log = "claude_apla_probe_v2 confirmed start NSM"
+			set_global_flag = play_NSM_global
+			country_event = { id = usa.5 }
+		}
+	}
+}
+
+country_event = {
+	id = claude_apla_debug_dispatch.37
+	title = claude_apla_dispatch.7.t
+	desc = claude_apla_dispatch.7.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { is_ai = no claude_apla_dispatch_free = yes }
+	option = { name = claude_apla_dispatch_cancel } option = { name = claude_apla_dispatch_confirm set_country_flag = claude_apla_dispatch_fast country_event = { id = claude_apla_dispatch.1 } }
+}
+

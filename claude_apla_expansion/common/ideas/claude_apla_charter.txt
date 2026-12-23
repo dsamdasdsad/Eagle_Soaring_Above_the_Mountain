@@ -1,0 +1,79 @@
+ideas = {
+	country = {
+		claude_apla_charter_shops_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				production_speed_industrial_complex_factor = 0.12
+			}
+		}
+		claude_apla_charter_mill_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				industrial_capacity_factory = 0.08
+			}
+		}
+		claude_apla_charter_column_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				army_org_factor = 0.06
+			}
+		}
+		claude_apla_charter_freight_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				supply_consumption_factor = -0.07
+			}
+		}
+		claude_apla_charter_works_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				production_speed_buildings_factor = 0.08
+			}
+		}
+		claude_apla_charter_civic_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				production_speed_buildings_factor = 0.06
+				political_power_gain = 0.10
+			}
+		}
+		claude_apla_charter_central_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				industrial_capacity_factory = 0.06
+				army_org_factor = 0.03
+			}
+		}
+		claude_apla_charter_joint_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				supply_consumption_factor = -0.04
+				industrial_capacity_factory = 0.03
+				political_power_gain = 0.05
+			}
+		}
+		claude_apla_charter_build_detail_idea = {
+			picture = generic_supply_lines
+			allowed = { tag = CLD }
+			modifier = { production_speed_buildings_factor = 0.04 }
+		}
+		claude_apla_charter_night_detail_idea = {
+			picture = generic_supply_lines
+			allowed = { tag = CLD }
+			modifier = { industrial_capacity_factory = 0.04 }
+		}
+		claude_apla_charter_haul_detail_idea = {
+			picture = generic_supply_lines
+			allowed = { tag = CLD }
+			modifier = { supply_consumption_factor = -0.035 }
+		}
+	}
+}

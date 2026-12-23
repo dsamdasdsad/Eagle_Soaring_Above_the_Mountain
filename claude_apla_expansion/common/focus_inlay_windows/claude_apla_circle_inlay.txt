@@ -14,6 +14,7 @@ claude_apla_circle_inlay_window = {
 	# The GFX is the mod-owned 124x124 circle portrait (non-human CLAUDE symbol).
 	scripted_images = {
 		claude_avatar = {
+			GFX_claude_apla_switchboard_circle = { has_country_flag = claude_apla_switchboard_human }
 			GFX_claude_apla_circle_portrait = yes
 		}
 	}

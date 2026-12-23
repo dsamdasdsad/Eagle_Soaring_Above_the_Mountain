@@ -1,0 +1,38 @@
+ideas = {
+	country = {
+		claude_apla_dispatch_intel = {
+			picture = generic_production_bonus
+			modifier = { army_intel_factor = 0.15 }
+		}
+		claude_apla_dispatch_orders = {
+			picture = generic_production_bonus
+			modifier = { supply_consumption_factor = -0.05 army_org_factor = 0.05 }
+		}
+		claude_apla_dispatch_silence = {
+			picture = generic_production_bonus
+			modifier = { command_power_gain_mult = -0.5 }
+		}
+		claude_apla_dispatch_relay_idea = {
+			picture = generic_supply_lines
+			allowed = { tag = CLD }
+			modifier = {
+				supply_consumption_factor = -0.05
+			}
+		}
+		claude_apla_dispatch_escort_idea = {
+			picture = generic_supply_depot
+			allowed = { tag = CLD }
+			modifier = {
+				army_org_factor = 0.05
+			}
+		}
+		claude_apla_dispatch_reconcile_idea = {
+			picture = generic_production_bonus
+			allowed = { tag = CLD }
+			modifier = {
+				industrial_capacity_factory = 0.04
+				supply_consumption_factor = -0.02
+			}
+		}
+	}
+}
