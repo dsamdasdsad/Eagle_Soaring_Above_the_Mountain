@@ -37,3 +37,6 @@
  claude_apla_debug.21.t:0 "DEBUG fixture stopped — state 941 was not secured"
  claude_apla_debug.21.d:0 "After the California state transfer, APA does not own and control state 941 (Sacramento). To avoid setting a capital APA does not own, the fixture did NOT fire apla.22 and did NOT grant the takeover prerequisites. No takeover-complete flag, focus or core-circle state was set. The B button is locked for this save; reload a fresh test save and use a 2020 USA start. The map transfer that already happened is debug-only. Button A can still be used for the Phase-1 test."
  claude_apla_debug.21.a:0 "Understood."
+
+ claude_apla_debug_probe:0 "[Debug] Log current status"
+ claude_apla_debug_probe_desc:0 "Write the country tag and available influence, takeover and core circle data to game.log. No change to the campaign."

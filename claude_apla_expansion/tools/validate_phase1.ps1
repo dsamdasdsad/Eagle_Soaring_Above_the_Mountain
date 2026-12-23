@@ -292,7 +292,8 @@ if ($e1Trigger -notmatch 'NOT\s*=\s*\{\s*has_global_flag = USA_american_civil_wa
 $e2Block = [regex]::Match($eventText, '(?s)id = claude_apla\.2.*?# Event 3').Value
 if (-not $e2Block) { Fail 'could not locate event 2 block for closed-state assertions' }
 foreach ($opt in @('a', 'b')) {
-    $ob = [regex]::Match($e2Block, '(?s)option\s*=\s*\{\s*name = claude_apla\.2\.' + $opt + '\s+trigger\s*=\s*\{.*?\}\s+effect').Value
+    $ob = [regex]::Match($e2Block, '(?s)option\s*=\s*\{\s*name = claude_apla\.2\.' + $opt + '\s+trigger\s*=\s*\{').Value
+    if ($ob) { $ob = Get-BraceBlock $e2Block ($e2Block.IndexOf($ob) + $ob.Length - 1) }
     if (-not $ob -or $ob -notmatch 'NOT\s*=\s*\{\s*has_country_flag = APA_politics_unlocked_flag\s*\}' -or $ob -notmatch 'NOT\s*=\s*\{\s*has_global_flag = USA_american_civil_war_over_global\s*\}') { Fail ('event 2 option ' + $opt + ' lacks the pre-unification/pre-war-end gate') }
 }
 $cStart = $e2Block.IndexOf('name = claude_apla.2.c')

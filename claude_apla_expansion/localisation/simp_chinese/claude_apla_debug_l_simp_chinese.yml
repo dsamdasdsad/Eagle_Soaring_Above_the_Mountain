@@ -37,3 +37,6 @@
  claude_apla_debug.21.t:0 "DEBUG 夹具中止——未确保 941 州"
  claude_apla_debug.21.d:0 "加州各州移交后，APA 仍未拥有并控制 941（萨克拉门托）州。为避免设置自己不拥有的首都，夹具没有触发 apla.22，也没有给予接管前置。未设置接管完成旗标、未完成国策、未启动核心圈。本存档的 B 按钮已锁定；请重新读取全新测试档并从 2020 美国开局。已经发生的移交仅用于 debug。按钮 A 仍可用于第一阶段测试。"
  claude_apla_debug.21.a:0 "明白。"
+
+ claude_apla_debug_probe:0 "【调试】记录当前状态"
+ claude_apla_debug_probe_desc:0 "将国家代码及已有的影响力、签收状态、核心圈进度及算力结算数据写入 game.log，不改变战局。"

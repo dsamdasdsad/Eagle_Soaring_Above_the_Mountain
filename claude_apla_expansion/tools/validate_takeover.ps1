@@ -206,7 +206,7 @@ if (-not (Test-Regex $decText 'claude_apla_takeover_authorization_hearing_decisi
 if (-not (Test-Regex $decText 'days_re_enable\s*=\s*14')) { Fail 'prepare decision is missing a 14-day cooldown' }
 if (-not (Test-Regex $decText 'cost\s*=\s*30')) { Fail 'prepare decision is missing its 30 PP cost' }
 $catText = $texts['common/decisions/categories/claude_apla_takeover_decision_categories.txt']
-if (-not (Test-Regex $catText 'claude_apla_takeover_category\s*=\s*\{[\s\S]*?visible\s*=\s*\{\s*has_country_flag\s*=\s*APA_politics_unlocked_flag\s*\}')) {
+if (-not (Test-Regex $catText 'claude_apla_takeover_category\s*=\s*\{[\s\S]*?visible\s*=\s*\{\s*has_country_flag\s*=\s*APA_politics_unlocked_flag\s*NOT\s*=\s*\{\s*has_country_flag\s*=\s*claude_apla_dispatch_active\s*\}\s*\}')) {
     Fail 'takeover category is not visible immediately after California unification'
 }
 
@@ -219,7 +219,15 @@ if (@($evIds | Group-Object | Where-Object { $_.Count -gt 1 }).Count -gt 0) { Fa
 # ---------- 11) loc keys required by our own scripts ----------
 $required = [System.Collections.Generic.HashSet[string]]::new()
 foreach ($k in @('CLD','CLD_DEF','CLD_ADJ','claude_apla_claude','claude_apla_takeover_category','claude_apla_takeover_category_desc')) { [void]$required.Add($k) }
-foreach ($id in $evIds) { [void]$required.Add($id + '.t'); [void]$required.Add($id + '.d') }
+foreach ($id in $evIds) {
+    if ($id -eq 'claude_apla_takeover.90') {
+        if (-not (Test-Regex $eventsText 'id\s*=\s*claude_apla_takeover\.90\s+is_triggered_only\s*=\s*yes\s+hidden\s*=\s*yes\s+trigger\s*=\s*\{\s*has_country_flag\s*=\s*claude_apla_takeover_pending_transfer\s*\}\s*immediate\s*=\s*\{\s*claude_apla_takeover_finish_transfer_effect\s*=\s*yes')) {
+            Fail 'The post-switch callback must be hidden, guarded and call the transfer effect'
+        }
+        continue
+    }
+    [void]$required.Add($id + '.t'); [void]$required.Add($id + '.d')
+}
 $optNames = [regex]::Matches($eventsText, '(?m)^\s*name\s*=\s*([A-Za-z0-9_.]+)\s*$') | ForEach-Object { $_.Groups[1].Value }
 foreach ($n in $optNames) { [void]$required.Add($n) }
 $tts = [regex]::Matches(($eventsText + [char]10 + $decText), 'custom_effect_tooltip\s*=\s*([A-Za-z0-9_.]+)') | ForEach-Object { $_.Groups[1].Value }
@@ -405,6 +413,10 @@ foreach ($flag in @('gfx/flags/CLD.tga','gfx/flags/medium/CLD.tga','gfx/flags/sm
 
 # ---------- 16) migration guard ordering / success / failure checks ----------
 $mainEffect = Get-NamedBlock $effectText 'claude_apla_takeover_execute_effect'
+$finishEffect = Get-NamedBlock $effectText 'claude_apla_takeover_finish_transfer_effect'
+if (-not $finishEffect -or -not $mainEffect.Contains('id = claude_apla_takeover.90 hours = 1')) { Fail 'Delayed post-switch confirmation missing' }
+if (-not $finishEffect.Contains('has_country_flag = claude_apla_takeover_pending_transfer') -or -not $finishEffect.Contains('is_ai = no')) { Fail 'Post-switch confirmation guard missing' }
+if ($mainEffect) { $mainEffect += [Environment]::NewLine + $finishEffect }
 if (-not $mainEffect) { Fail 'main takeover effect block not found for migration guard checks' }
 else {
     $firstTransfer = $mainEffect.IndexOf('transfer_state = PREV')

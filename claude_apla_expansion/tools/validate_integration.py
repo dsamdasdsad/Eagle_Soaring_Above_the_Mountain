@@ -747,6 +747,8 @@ def validate_debug_contract(files: list[ScriptFile], registry: dict, tfr: Option
     allowed_global_writes = {
         "play_APA_global", "claude_apla_intro_fired_global", "claude_apla_event3_fired_global",
     }
+    allowed_global_writes.update(flag for flag in contract["allowed_confirmed_global_writes"]
+                                 if flag in {"play_PTF_global", "play_ATW_global", "play_NSM_global"})
     for sf in debug_files:
         for it, _parents, _siblings in walk(sf.items):
             if it.key in forbidden_calls:
@@ -1085,8 +1087,34 @@ def validate(project: Path, registry_path: Path, game: Optional[Path], tfr: Opti
     # ---------------- scripted functions & definitions ----------------
     scripted_func_defs: dict[str, list[tuple[ScriptFile, Item]]] = {}
     effect_defs: dict[str, list[tuple[ScriptFile, Item]]] = {}
+    gui_declarations: set[int] = set()
     for sf in files:
         if sf.kind not in ("scripted_effects", "scripted_triggers", "scripted_guis"):
+            continue
+        if sf.kind == "scripted_guis":
+            for wrapper in sf.items:
+                if wrapper.key != "scripted_gui" or not is_block(wrapper.value):
+                    continue
+                for gui in wrapper.value:
+                    if not gui.key or not is_block(gui.value):
+                        continue
+                    gui_declarations.add(id(gui))
+                    scripted_func_defs.setdefault(gui.key, []).append((sf, gui))
+                    window = first_scalar(gui.value, "window_name")
+                    if window not in gui_windows:
+                        report.err("SCRIPT_GUI_WINDOW", f"Unknown GUI window {window!r}", item=gui)
+                        continue
+                    children = gui_windows[window][2]
+                    for group in gui.value:
+                        if group.key not in ("triggers", "effects") or not is_block(group.value):
+                            continue
+                        for handler in group.value:
+                            if not handler.key or not is_block(handler.value):
+                                continue
+                            suffixes = ("_visible", "_click_enabled") if group.key == "triggers" else ("_click", "_right_click")
+                            if not any(handler.key == child + suffix for child in children for suffix in suffixes):
+                                report.err("SCRIPT_GUI_BINDING", f"No matching component in {window} for {handler.key}", item=handler)
+                            gui_declarations.add(id(handler))
             continue
         for it in sf.items:
             if it.key and is_block(it.value) and not it.key.startswith("@"):
@@ -1192,7 +1220,15 @@ def validate(project: Path, registry_path: Path, game: Optional[Path], tfr: Opti
                     if is_block(it.value):
                         yield from rec_all(it.value)
             candidates = list(rec_all(sf.items))
+        if sf.rel.startswith("common/unit_leader/"):
+            for group in sf.items:
+                if group.key == "leader_traits" and is_block(group.value):
+                    for trait in group.value:
+                        if trait.key and is_block(trait.value):
+                            candidates = [c for c in candidates if c is not trait]
         for it in candidates:
+            if id(it) in gui_declarations:
+                continue
             k = it.key
             if k is None:
                 continue
@@ -1606,8 +1642,12 @@ def validate(project: Path, registry_path: Path, game: Optional[Path], tfr: Opti
         sf, it = defs[0]
         add_loc_ref(name, sf, it)
         add_loc_ref(name + "_desc", sf, it)
+    saved_targets = {it.value for sf in files for it, _, _ in walk(sf.items)
+                     if it.key == "save_event_target_as" and isinstance(it.value, str)}
     for loc in (loc_en, loc_zh):
         for func, rel, ln in loc.func_refs:
+            if func.endswith(".GetName") and func.split(".")[0] in saved_targets:
+                continue
             if func in defined_texts:
                 continue
             report.err("LOC_FUNC_UNDEFINED", f"localisation reference [{func}] at {rel}:{ln} has no defined_text definition")

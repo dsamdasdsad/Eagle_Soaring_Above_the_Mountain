@@ -1,5 +1,7 @@
 # Claude: Temporary Authority — TASK_PLAN
 
+> [0.3.0 Alpha 更新、统一验收和安装说明](docs/ALPHA_030.md) · 下方保留早期开发记录。
+
 > **当前状态（2026-12-22，北京时间 UTC+8；Integration QA 维护本文件）**
 > 用户自行实机测试，未在引擎验证；已存在静态结果仅记录快照。
 > - **当前唯一上游：The Fire Rises（TFR，Workshop 3350890356）**。Base `1.20.2.1`（真实 launcher-settings）+ TFR `1.0.9.1c`（真实 descriptor，supported_version `1.19.*`）+ 本扩展；两个 descriptor 均只依赖 TFR。TFR 的自声明 `1.19.*` 与 Base `1.20.2.1` 是**实际声明不一致**，未做兼容性实机验证，不写成“只是描述符滞后”。

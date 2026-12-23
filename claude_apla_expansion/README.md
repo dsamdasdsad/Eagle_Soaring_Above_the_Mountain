@@ -1,5 +1,7 @@
 # Claude: Temporary Authority（HOI4 · The Fire Rises 专用原型）
 
+> [0.3.0 Alpha 更新、统一验收和安装说明](docs/ALPHA_030.md) · 下方保留早期开发记录。
+
 > **当前状态：TFR-only 原型，尚未做引擎实机验收；本轮 scoped 静态检查已做。用户自行实机测试，未在引擎验证；已存在静态结果仅记录快照。** `in_game_verified = false`。静态检查不能证明事件/scope、读档、GUI 或接管继承。  
 > 唯一支持对象：**Base game + The Fire Rises (TFR) + 本扩展**。当前安装核验：Base `1.20.2.1`（launcher-settings），TFR `1.0.9.1c`，TFR 自己的 `supported_version = "1.19.*"`。这是真实的声明不一致，**未做兼容性实机验证**，不能称为“只是描述符滞后”。  
 > 当前代码与验证只按 Base + TFR + 本扩展书写；非 TFR 的旧依赖记录已退出当前验证路径。

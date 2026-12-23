@@ -1,4 +1,21 @@
 spriteTypes = {
+	spriteType = {
+		name = "GFX_claude_apla_switchboard_leader"
+		texturefile = "gfx/leaders/CLD/claude_apla_dario.dds"
+	}
+	spriteType = {
+		name = "GFX_claude_apla_switchboard_face"
+		texturefile = "gfx/interface/claude_apla/claude_apla_switchboard_face.dds"
+	}
+	spriteType = {
+		name = "GFX_claude_apla_switchboard_circle"
+		texturefile = "gfx/interface/claude_apla/claude_apla_switchboard_circle.dds"
+	}
+	spriteType = {
+		name = "GFX_claude_apla_switchboard_call"
+		texturefile = "gfx/interface/claude_apla/claude_apla_switchboard_call.dds"
+	}
+
 
 	# Claude: Temporary Authority - original art GFX bindings.
 	# All texturefile paths below are mod-owned files in this mod (see docs/ART_MANIFEST.json).
@@ -8,7 +25,7 @@ spriteTypes = {
 
 	spriteType = {
 		name = "GFX_claude_apla_leader_portrait"
-		texturefile = "gfx/leaders/CLD/portrait_claude_apla_claude.dds"
+		texturefile = "gfx/leaders/CLD/claude_apla_dario.dds"
 	}
 
 	spriteType = {

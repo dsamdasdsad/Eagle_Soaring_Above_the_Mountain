@@ -179,6 +179,11 @@ foreach ($rel in @($EventsPath, $DecisionsPath, $CategoryPath, $EffectsPath)) {
 }
 [void]$Required.Add('claude_apla_debug_category')
 [void]$Required.Add('claude_apla_debug_category_desc')
+$probe = Read-Text (Join-Path $Project 'common/decisions/claude_apla_debug_dispatch.txt')
+if ($probe -match '(?m)^\s*claude_apla_debug_probe\s*=\s*\{') {
+    [void]$Required.Add('claude_apla_debug_probe')
+    [void]$Required.Add('claude_apla_debug_probe_desc')
+}
 $DecisionIds = @('claude_apla_debug_start_phase1_decision','claude_apla_debug_prepare_takeover_decision','claude_apla_debug_prepare_north_decision')
 foreach ($id in $DecisionIds) {
 	[void]$Required.Add($id); [void]$Required.Add($id + '_desc')

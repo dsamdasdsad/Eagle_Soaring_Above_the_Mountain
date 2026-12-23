@@ -42,7 +42,8 @@ const BACKEND_FOCUSES = [
   'claude_apla_cc_unify_execution_standards',
   'claude_apla_cc_renew_authorization_request',
 ];
-const ALL_FOCUSES = [...PLAYER_FOCUSES, ...BACKEND_FOCUSES];
+const CHARTER = JSON.parse(fs.readFileSync(path.join(MOD, 'docs/INTERFACES.json'), 'utf8')).semantics.charter.focuses;
+const ALL_FOCUSES = [...PLAYER_FOCUSES, ...CHARTER, ...BACKEND_FOCUSES];
 const STEP_OF = {
   claude_apla_cc_continuity_institution: 1,
   claude_apla_cc_integrate_dispatch_records: 2,
@@ -255,10 +256,10 @@ check('continuous_focus_position placed below the tree, clear of inlay', Number.
 
 const focusBlocks = entriesOf(tree, 'focus').map(e => e.block);
 const focusIds = focusBlocks.map(f => scalarOf(entryOf(f, 'id')));
-check('focus count = 12', focusBlocks.length === 12, 'count=' + focusBlocks.length);
+check('six opening, thirteen charter and six background focuses', CHARTER.length === 13 && focusBlocks.length === 25, 'count=' + focusBlocks.length);
 check('focus ids unique', new Set(focusIds).size === focusIds.length);
 for (const id of ALL_FOCUSES) check('focus exists: ' + id, focusIds.includes(id));
-check('player focus count = 6', focusIds.filter(id => PLAYER_FOCUSES.includes(id)).length === 6);
+check('opening focus count = 6', focusIds.filter(id => PLAYER_FOCUSES.includes(id)).length === 6);
 check('backend focus count = 6', focusIds.filter(id => BACKEND_FOCUSES.includes(id)).length === 6);
 for (const id of focusIds) {
   if (!id || !id.startsWith('claude_apla_')) check('focus id prefix claude_apla_: ' + id, false);
@@ -285,6 +286,13 @@ const expectedPrereqs = {
   claude_apla_cc_unify_execution_standards: ['claude_apla_cc_propose_compute_budget', 'claude_apla_cc_northern_risk_assessment'].sort(),
   claude_apla_cc_renew_authorization_request: ['claude_apla_cc_unify_execution_standards'],
 };
+CHARTER.forEach((id,i) => {
+  expectedPrereqs[id] = i === 12 ? CHARTER.slice(9,12).sort() :
+    [i < 3 ? ['claude_apla_establish_human_review','claude_apla_approve_compute_budget','claude_apla_postwar_authorization_terms'][i] : CHARTER[i-3]];
+  const f = focusById.get(id) || [];
+  check('35-day charter focus and its matching hearing: ' + id, scalarOf(entryOf(f, 'cost')) === '5' &&
+        containsEventCall(entryOf(f, 'completion_reward')?.block || [], 'claude_apla_charter.' + (i+1)));
+});
 for (const [id, exp] of Object.entries(expectedPrereqs)) {
   const got = prereqGroupMap.get(id) || [];
   check('prerequisites match design: ' + id, JSON.stringify(got) === JSON.stringify(exp), 'got=' + JSON.stringify(got));
@@ -362,7 +370,7 @@ const inlayVisible = inlayX >= viewLeft && inlayX + INLAY_W <= viewRight && inla
 check('initial camera shows the tree and inlay at 1920x1080 (static estimate)', treeRectVisible && inlayVisible, 'camera=(' + viewLeft + '..' + viewRight + ',' + viewTop + '..' + viewBottom + ')');
 
 // focus rewards / availability
-for (const id of PLAYER_FOCUSES) {
+for (const id of [...PLAYER_FOCUSES, ...CHARTER]) {
   const f = focusById.get(id);
   const reward = entryOf(f, 'completion_reward')?.block || [];
   const hasReal = allKeys(reward).some(k => REAL_EFFECTS.has(k));
@@ -422,7 +430,7 @@ check('E no-review branch sets rapid flag and queues .12', !!reviewElse && allVa
 const p5RewardBlock = entryOf(focusById.get('claude_apla_establish_human_review'), 'completion_reward')?.block || [];
 check('human-review focus P5 alone does NOT fire .11/.12', !containsEventCall(p5RewardBlock, 'claude_apla_circle.11') && !containsEventCall(p5RewardBlock, 'claude_apla_circle.12'));
 let playerFiresRefusal = false;
-for (const id of PLAYER_FOCUSES) {
+for (const id of [...PLAYER_FOCUSES, ...CHARTER]) {
   const rw = entryOf(focusById.get(id), 'completion_reward')?.block || [];
   if (containsEventCall(rw, 'claude_apla_circle.11') || containsEventCall(rw, 'claude_apla_circle.12') || containsEventCall(rw, 'claude_apla_circle.10')) playerFiresRefusal = true;
 }
@@ -558,8 +566,10 @@ function collectCalls(entries, source, depth = 0) {
 collectCalls(parsed.events, 'events');
 collectCalls(parsed.effects, 'effects');
 collectCalls(parsed.focus, 'focus');
-check('all country_event ids use claude_apla_circle namespace', callsAll.every(c => !c.id || c.id.startsWith('claude_apla_circle.')), JSON.stringify([...new Set(callsAll.map(c => c.id))]));
-check('all referenced events are defined', callsAll.every(c => !c.id || eventIds.includes(c.id)));
+const charterEvents = entriesOf(parseScript(fs.readFileSync(path.join(MOD,'events/claude_apla_charter.txt'),'utf8')), 'country_event').map(x => scalarOf(entryOf(x.block, 'id')));
+const charterCall = c => c.source === 'focus' && !c.days && charterEvents.includes(c.id);
+check('only charter hearings may leave the circle namespace', callsAll.every(c => !c.id || c.id.startsWith('claude_apla_circle.') || charterCall(c)), JSON.stringify([...new Set(callsAll.map(c => c.id))]));
+check('all referenced events are defined', callsAll.every(c => !c.id || eventIds.includes(c.id) || charterCall(c)));
 check('six timed event queues, all .2, all from the six start helpers', callsWithDays.length === 6 && callsWithDays.every(c => c.id === 'claude_apla_circle.2' && c.source === 'effects'), JSON.stringify(callsWithDays.map(c => [c.id, c.days, c.source])));
 check('no timed queues in the event file', !callsWithDays.some(c => c.source === 'events'));
 check('hidden completion event .1 is always queued without delay', callsAll.filter(c => c.id === 'claude_apla_circle.1').length >= 1 && callsAll.filter(c => c.id === 'claude_apla_circle.1').every(c => !c.days));
@@ -632,7 +642,7 @@ check('inlay visible = tag CLD', scalarOf(entryOf(visible, 'tag')) === 'CLD');
 const scriptedImages = entryOf(inlay, 'scripted_images')?.block || [];
 check('inlay scripted_images has direct key claude_avatar', scriptedImages.length === 1 && scriptedImages[0].key === 'claude_avatar');
 const avatarGfx = scriptedImages[0]?.block || [];
-check('inlay scripted image selects the bound Claude circle portrait sprite', avatarGfx.length === 1 && avatarGfx[0].key === CLAUDE_AVATAR_SPRITE && avatarGfx[0].value === 'yes', JSON.stringify(avatarGfx));
+check('inlay scripted image selects the bound Claude circle portrait sprite', avatarGfx.length === 2 && avatarGfx[0].key === 'GFX_claude_apla_switchboard_circle' && scalarOf(entryOf(avatarGfx[0].block || [], 'has_country_flag')) === 'claude_apla_switchboard_human' && avatarGfx[1].key === CLAUDE_AVATAR_SPRITE && avatarGfx[1].value === 'yes', JSON.stringify(avatarGfx));
 
 const guiRoot = entriesOf(parsed.gui, 'guiTypes');
 const guiChildren = guiRoot[0]?.block || [];
@@ -648,7 +658,7 @@ const iconEls = entriesOf(win, 'iconType').map(e => e.block || []);
 const avatarEl = iconEls.find(b => scalarOf(entryOf(b, 'name')) === 'claude_avatar');
 check('GUI has direct iconType claude_avatar', !!avatarEl);
 check('GUI avatar sprite is the bound Claude circle portrait sprite', !!avatarEl && scalarOf(entryOf(avatarEl, 'spriteType')) === CLAUDE_AVATAR_SPRITE, avatarEl ? scalarOf(entryOf(avatarEl, 'spriteType')) : 'missing iconType');
-check('inlay and GUI avatar point at the same bound Claude sprite', avatarGfx.length === 1 && avatarGfx[0].key === CLAUDE_AVATAR_SPRITE && scalarOf(entryOf(avatarEl || [], 'spriteType')) === CLAUDE_AVATAR_SPRITE);
+check('inlay and GUI avatar point at the same bound Claude sprite', avatarGfx.length === 2 && avatarGfx[1].key === CLAUDE_AVATAR_SPRITE && scalarOf(entryOf(avatarEl || [], 'spriteType')) === CLAUDE_AVATAR_SPRITE);
 check('GUI title element exists', entriesOf(win, 'instantTextBoxType').some(b => scalarOf(entryOf(b.block || [], 'text')) === 'claude_apla_circle_ui_title'));
 const guiTexts = [];
 traverse(parsed.gui, e => { if (e.key === 'text' && typeof e.value === 'string') guiTexts.push(e.value); });
@@ -726,8 +736,11 @@ for (const ev of eventDefs) {
   for (const k of ['title', 'desc']) { const v = scalarOf(entryOf(ev, k)); if (v) eventLocRefs.push(v); }
   for (const opt of entriesOf(ev, 'option')) { const n = scalarOf(entryOf(opt.block || [], 'name')); if (n) eventLocRefs.push(n); }
 }
+for (const id of CHARTER) {
+  check('charter title and description in both languages: '+id, [id,id+'_desc'].every(k => allEN.get(k)?.length === 1 && allZH.get(k)?.length === 1));
+}
 const requiredLoc = [
-  ...ALL_FOCUSES.flatMap(id => [id, id + '_desc']),
+  ...[...PLAYER_FOCUSES,...BACKEND_FOCUSES].flatMap(id => [id, id + '_desc']),
   ...ideaIds.flatMap(id => [id, id + '_desc']),
   ...defLocKeys,
   ...guiTexts,
@@ -862,7 +875,15 @@ try {
   const focusIcons = [...new Set(focusBlocks.map(f => scalarOf(entryOf(f, 'icon'))).filter(Boolean))];
   for (const g of focusIcons) {
     check('focus icon GFX exists: ' + g, gfxSet.has(g));
-    check('focus icon is bound to original mod art: ' + g, modGfxSprites.has(g) && modGfxSprites.get(g).textures.length > 0, modGfxSprites.has(g) ? modGfxSprites.get(g).file : 'not in mod interface');
+    check('focus icon has a local binding with a texture: ' + g, modGfxSprites.has(g) && modGfxSprites.get(g).textures.length > 0, modGfxSprites.has(g) ? modGfxSprites.get(g).file : 'not in mod interface');
+  }
+  const charterArt = JSON.parse(fs.readFileSync(path.join(MOD, 'docs/ART_MANIFEST.json'), 'utf8').replace(/^\uFEFF/, '')).binding.focus_icon_bindings.filter(b => b.bucket === 'charter');
+  check('charter has thirteen distinct focus textures', charterArt.length === 13 && new Set(charterArt.map(b => b.texture)).size === 13);
+  for (const b of charterArt) {
+    const focus = focusBlocks.find(f => scalarOf(entryOf(f, 'id')) === b.focus);
+    const match = focus && scalarOf(entryOf(focus, 'icon')) === b.icon;
+    const pair = [b.icon, b.icon + '_shine'].every(g => modGfxSprites.get(g)?.textures.includes(b.texture));
+    check('charter icon and shine resolve to the installed TFR texture: ' + b.focus, match && pair && fs.existsSync(path.join(TFR, b.texture)));
   }
   const guiSprites = [];
   traverse(parsed.gui, (e) => { if ((e.key === 'spriteType' || e.key === 'quadTextureSprite') && typeof e.value === 'string') guiSprites.push(e.value); });
@@ -871,7 +892,7 @@ try {
   const eventPics = [...new Set(eventDefs.map(b => scalarOf(entryOf(b, 'picture'))).filter(Boolean))];
   for (const g of eventPics) check('event picture GFX exists: ' + g, gfxSet.has(g));
   for (const pic of [...new Set(ideaPictures.filter(Boolean))]) check('idea picture GFX exists: ' + pic, gfxSet.has('GFX_idea_' + pic) || gfxSet.has('GFX_idea_' + pic + '_shine'));
-  check('all focus icon GFX strings are original Claude art (no GER)', focusBlocks.every(f => { const v = scalarOf(entryOf(f, 'icon')) || ''; return v.startsWith('GFX_claude_apla_') && !v.includes('GER'); }));
+  check('all focus icon GFX strings are locally namespaced (no GER)', focusBlocks.every(f => { const v = scalarOf(entryOf(f, 'icon')) || ''; return v.startsWith('GFX_claude_apla_') && !v.includes('GER'); }));
 } catch (err) {
   warn('GFX existence scan', 'vanilla interface not readable: ' + err.message);
 }
