@@ -1,0 +1,5 @@
+capital = 1506
+set_politics = { ruling_party = social_liberal elections_allowed = no }
+set_popularities = { social_liberal = 100 }
+create_country_leader = { name = "TEAM_MSX" ideology = centrist expire = "2099.1.1" traits = { } }
+

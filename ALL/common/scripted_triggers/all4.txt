@@ -1,0 +1,7 @@
+all4_ready_to_act = {
+ tag = GPT is_ai = no has_country_flag = all4_home owns_state = 1503 controls_state = 1503 controls_province = 14830
+ has_war = no has_border_war = no
+ divisions_in_state = { state = 1503 size > 0 }
+ WQX = { has_war = no has_border_war = no }
+ NOT = { has_country_flag = all4_busy }
+}

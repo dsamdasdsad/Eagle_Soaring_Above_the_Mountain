@@ -1,0 +1,42 @@
+add_namespace = alltowns
+country_event = {
+ id = alltowns.1
+ hidden = yes
+ is_triggered_only = yes
+ immediate = { WQX = { all_towns_stage_1 = yes } }
+}
+country_event = {
+ id = alltowns.2
+ hidden = yes
+ is_triggered_only = yes
+ immediate = { WQX = { all_towns_stage_2 = yes } }
+}
+country_event = {
+ id = alltowns.3
+ hidden = yes
+ is_triggered_only = yes
+ immediate = { WQX = { all_towns_stage_3 = yes } }
+}
+country_event = {
+ id = alltowns.4
+ hidden = yes
+ is_triggered_only = yes
+ immediate = { WQX = { all_towns_stage_4 = yes } }
+}
+country_event = {
+ id = alltowns.5
+ hidden = yes
+ is_triggered_only = yes
+ immediate = { WQX = { all_towns_stage_5 = yes } }
+}
+country_event = {
+ id = alltowns.10
+ title = alltowns.10.t
+ desc = alltowns.10.d
+ is_triggered_only = yes
+ option = { name = WQX_stage_1 WQX = { all_towns_stage_1 = yes } }
+ option = { name = WQX_stage_2 WQX = { all_towns_stage_2 = yes } }
+ option = { name = WQX_stage_3 WQX = { all_towns_stage_3 = yes } }
+ option = { name = WQX_stage_4 WQX = { all_towns_stage_4 = yes } }
+ option = { name = WQX_stage_5 WQX = { all_towns_stage_5 = yes } }
+}

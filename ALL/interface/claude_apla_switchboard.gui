@@ -1,0 +1,32 @@
+guiTypes = {
+	containerWindowType = {
+		name = "claude_apla_switchboard_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 100% }
+		buttonType = {
+			name = "claude_apla_switchboard_person"
+			spriteType = "GFX_claude_apla_switchboard_face"
+			orientation = "LOWER_LEFT"
+			position = { x = 12 y = -246 }
+			pdx_tooltip = "claude_apla_switchboard_tt"
+		}
+		buttonType = {
+			name = "claude_apla_switchboard_terminal"
+			spriteType = "GFX_claude_apla_circle_portrait"
+			orientation = "LOWER_LEFT"
+			position = { x = 12 y = -176 }
+			scale = 0.55
+			pdx_tooltip = "claude_apla_switchboard_tt"
+		}
+		instantTextBoxType = {
+			name = "claude_apla_grid_meter"
+			orientation = "LOWER_LEFT"
+			position = { x = 6 y = -90 }
+			font = "hoi_18"
+			format = center
+			text = "claude_apla_grid_hud"
+			maxWidth = 100
+			maxHeight = 21
+		}
+	}
+}

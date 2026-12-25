@@ -1,0 +1,110 @@
+add_namespace = labmove
+country_event = {
+ id = labmove.1
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+ 
+ GPT = {
+ log = "MOVE BEFORE_GPT GPT owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1504 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1504 } } log = "MOVE BEFORE_GPT GPT HOSTED" }
+ if = { limit = { owns_state = 1503 controls_state = 1503 capital_scope = { state = 1503 } 1503 = { is_core_of = GPT } } log = "MOVE BEFORE_GPT GPT CAPITAL_OWN_CONTROL_CORE_1503" }
+ if = { limit = { MSX = { owns_state = 1504 controls_state = 1504 } 1504 = { NOT = { is_core_of = GPT } } } log = "MOVE BEFORE_GPT MSX OWN_CONTROL_1504_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE BEFORE_GPT GPT HUMAN" }
+ }
+ 
+ RND = {
+ log = "MOVE BEFORE_GPT RND owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1505 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1505 } } log = "MOVE BEFORE_GPT RND HOSTED" }
+ if = { limit = { owns_state = 932 controls_state = 932 capital_scope = { state = 932 } 932 = { is_core_of = RND } } log = "MOVE BEFORE_GPT RND CAPITAL_OWN_CONTROL_CORE_932" }
+ if = { limit = { MSX = { owns_state = 1505 controls_state = 1505 } 1505 = { NOT = { is_core_of = RND } } } log = "MOVE BEFORE_GPT MSX OWN_CONTROL_1505_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE BEFORE_GPT RND HUMAN" }
+ }
+ 
+ GPT = {
+ add_state_core = 1503
+ transfer_state = 1503
+ set_capital = { state = 1503 }
+ set_technology = { tech_support = 1 }
+ load_oob = "GPT_town_patrol"
+ WQX = { all_towns_stage_1 = yes set_technology = { tech_support = 1 } }
+ set_country_flag = all4_home
+ country_event = { id = alltowns.2 days = 1 }
+ country_event = { id = alltowns.3 days = 2 }
+ country_event = { id = alltowns.4 days = 3 }
+ country_event = { id = ringfour.1 days = 4 }
+ }
+ if = { limit = { GPT = { owns_state = 1503 controls_state = 1503 capital_scope = { state = 1503 } } }
+ MSX = { transfer_state = 1504 }
+ GPT = { remove_state_core = 1504 }
+ }
+ 
+ GPT = {
+
+ log = "MOVE AFTER_GPT GPT owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1504 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1504 } } log = "MOVE AFTER_GPT GPT HOSTED" }
+ if = { limit = { owns_state = 1503 controls_state = 1503 capital_scope = { state = 1503 } 1503 = { is_core_of = GPT } } log = "MOVE AFTER_GPT GPT CAPITAL_OWN_CONTROL_CORE_1503" }
+ if = { limit = { MSX = { owns_state = 1504 controls_state = 1504 } 1504 = { NOT = { is_core_of = GPT } } } log = "MOVE AFTER_GPT MSX OWN_CONTROL_1504_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE AFTER_GPT GPT HUMAN" }
+ }
+ 
+ RND = {
+ log = "MOVE AFTER_GPT RND owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1505 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1505 } } log = "MOVE AFTER_GPT RND HOSTED" }
+ if = { limit = { owns_state = 932 controls_state = 932 capital_scope = { state = 932 } 932 = { is_core_of = RND } } log = "MOVE AFTER_GPT RND CAPITAL_OWN_CONTROL_CORE_932" }
+ if = { limit = { MSX = { owns_state = 1505 controls_state = 1505 } 1505 = { NOT = { is_core_of = RND } } } log = "MOVE AFTER_GPT MSX OWN_CONTROL_1505_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE AFTER_GPT RND HUMAN" }
+ }
+ 
+ }
+}
+country_event = {
+ id = labmove.2
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+ 
+ GPT = {
+ log = "MOVE BEFORE_RND GPT owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1504 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1504 } } log = "MOVE BEFORE_RND GPT HOSTED" }
+ if = { limit = { owns_state = 1503 controls_state = 1503 capital_scope = { state = 1503 } 1503 = { is_core_of = GPT } } log = "MOVE BEFORE_RND GPT CAPITAL_OWN_CONTROL_CORE_1503" }
+ if = { limit = { MSX = { owns_state = 1504 controls_state = 1504 } 1504 = { NOT = { is_core_of = GPT } } } log = "MOVE BEFORE_RND MSX OWN_CONTROL_1504_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE BEFORE_RND GPT HUMAN" }
+ }
+ 
+ RND = {
+ log = "MOVE BEFORE_RND RND owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1505 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1505 } } log = "MOVE BEFORE_RND RND HOSTED" }
+ if = { limit = { owns_state = 932 controls_state = 932 capital_scope = { state = 932 } 932 = { is_core_of = RND } } log = "MOVE BEFORE_RND RND CAPITAL_OWN_CONTROL_CORE_932" }
+ if = { limit = { MSX = { owns_state = 1505 controls_state = 1505 } 1505 = { NOT = { is_core_of = RND } } } log = "MOVE BEFORE_RND MSX OWN_CONTROL_1505_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE BEFORE_RND RND HUMAN" }
+ }
+ 
+ RND = {
+ add_state_core = 932
+ transfer_state = 932
+ set_capital = { state = 932 }
+ }
+ if = { limit = { RND = { owns_state = 932 controls_state = 932 capital_scope = { state = 932 } } }
+ MSX = { transfer_state = 1505 }
+ RND = { remove_state_core = 1505 }
+ }
+ 
+ GPT = {
+ log = "MOVE AFTER_RND GPT owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1504 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1504 } } log = "MOVE AFTER_RND GPT HOSTED" }
+ if = { limit = { owns_state = 1503 controls_state = 1503 capital_scope = { state = 1503 } 1503 = { is_core_of = GPT } } log = "MOVE AFTER_RND GPT CAPITAL_OWN_CONTROL_CORE_1503" }
+ if = { limit = { MSX = { owns_state = 1504 controls_state = 1504 } 1504 = { NOT = { is_core_of = GPT } } } log = "MOVE AFTER_RND MSX OWN_CONTROL_1504_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE AFTER_RND GPT HUMAN" }
+ }
+ 
+ RND = {
+ log = "MOVE AFTER_RND RND owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1505 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1505 } } log = "MOVE AFTER_RND RND HOSTED" }
+ if = { limit = { owns_state = 932 controls_state = 932 capital_scope = { state = 932 } 932 = { is_core_of = RND } } log = "MOVE AFTER_RND RND CAPITAL_OWN_CONTROL_CORE_932" }
+ if = { limit = { MSX = { owns_state = 1505 controls_state = 1505 } 1505 = { NOT = { is_core_of = RND } } } log = "MOVE AFTER_RND MSX OWN_CONTROL_1505_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE AFTER_RND RND HUMAN" }
+ }
+ 
+ }
+}

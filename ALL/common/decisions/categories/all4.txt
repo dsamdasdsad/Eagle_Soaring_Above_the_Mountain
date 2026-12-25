@@ -1,0 +1,6 @@
+all4_sector = {
+ icon = generic_political_discourse
+ priority = 300
+ allowed = { original_tag = GPT }
+ visible = { is_ai = no has_country_flag = all4_open country_exists = WQX }
+}

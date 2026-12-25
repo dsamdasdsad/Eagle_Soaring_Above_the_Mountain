@@ -1,0 +1,8 @@
+claude_apla_grid_category = {
+	icon = generic_political_discourse
+	priority = 38
+	# Shares the live gate with the cabinet line.
+	allowed = { tag = CLD }
+	visible = { claude_apla_grid_live = yes }
+	visible_when_empty = yes
+}

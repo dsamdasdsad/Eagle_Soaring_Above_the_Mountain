@@ -1,0 +1,624 @@
+add_namespace = claude_apla_charter
+
+country_event = {
+	id = claude_apla_charter.1
+	title = claude_apla_charter.1.t
+	desc = claude_apla_charter.1.d
+	picture = GFX_SOV_empty_office
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.1.a
+		add_stability = 0.015
+		set_country_flag = claude_apla_charter_keys_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		country_event = { id = claude_apla_charter.19 days = 21 }
+		
+	}
+	option = {
+		name = claude_apla_charter.1.b
+		add_political_power = 35
+		set_country_flag = claude_apla_charter_keys_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		country_event = { id = claude_apla_charter.19 days = 21 }
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.2
+	title = claude_apla_charter.2.t
+	desc = claude_apla_charter.2.d
+	picture = GFX_PRC_factory
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.2.a
+		add_stability = 0.02
+		set_country_flag = claude_apla_charter_feeder_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		country_event = { id = claude_apla_charter.20 days = 21 }
+		
+	}
+	option = {
+		name = claude_apla_charter.2.b
+		add_timed_idea = { idea = claude_apla_charter_mill_idea days = 70 }
+		set_country_flag = claude_apla_charter_feeder_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		country_event = { id = claude_apla_charter.20 days = 21 }
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.3
+	title = claude_apla_charter.3.t
+	desc = claude_apla_charter.3.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.3.a
+		add_political_power = -15
+		add_stability = 0.025
+		set_country_flag = claude_apla_charter_roll_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		country_event = { id = claude_apla_charter.21 days = 21 }
+		
+	}
+	option = {
+		name = claude_apla_charter.3.b
+		add_manpower = 900
+		add_command_power = 10
+		set_country_flag = claude_apla_charter_roll_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		country_event = { id = claude_apla_charter.21 days = 21 }
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.4
+	title = claude_apla_charter.4.t
+	desc = claude_apla_charter.4.d
+	picture = GFX_SOV_empty_office
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.4.a
+		add_timed_idea = { idea = claude_apla_charter_shops_idea days = 70 }
+		set_country_flag = claude_apla_charter_bread_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.4.b
+		add_timed_idea = { idea = claude_apla_charter_freight_idea days = 70 }
+		set_country_flag = claude_apla_charter_bread_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.4.c
+		trigger = { has_country_flag = claude_apla_charter_keys_local_flag }
+		add_political_power = -30
+		set_country_flag = claude_apla_charter_bread_joint_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.5
+	title = claude_apla_charter.5.t
+	desc = claude_apla_charter.5.d
+	picture = GFX_PRC_factory
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.5.a
+		add_timed_idea = { idea = claude_apla_charter_shops_idea days = 70 }
+		set_country_flag = claude_apla_charter_siphon_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.5.b
+		add_timed_idea = { idea = claude_apla_charter_mill_idea days = 70 }
+		set_country_flag = claude_apla_charter_siphon_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.5.c
+		trigger = { has_country_flag = claude_apla_charter_feeder_local_flag }
+		add_political_power = -30
+		set_country_flag = claude_apla_charter_siphon_joint_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.6
+	title = claude_apla_charter.6.t
+	desc = claude_apla_charter.6.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.6.a
+		add_stability = 0.01
+		add_command_power = 12
+		set_country_flag = claude_apla_charter_radio_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.6.b
+		add_timed_idea = { idea = claude_apla_charter_column_idea days = 70 }
+		set_country_flag = claude_apla_charter_radio_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.6.c
+		trigger = { has_country_flag = claude_apla_dispatch_operator_hold }
+		add_political_power = -30
+		set_country_flag = claude_apla_charter_radio_joint_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.7
+	title = claude_apla_charter.7.t
+	desc = claude_apla_charter.7.d
+	picture = GFX_SOV_empty_office
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.7.a
+		add_political_power = -20
+		add_stability = 0.03
+		set_country_flag = claude_apla_charter_debt_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.7.b
+		add_war_support = 0.02
+		add_command_power = 15
+		set_country_flag = claude_apla_charter_debt_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.7.c
+		trigger = { has_country_flag = claude_apla_circle_public_ledger_flag }
+		add_political_power = -30
+		set_country_flag = claude_apla_charter_debt_joint_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.8
+	title = claude_apla_charter.8.t
+	desc = claude_apla_charter.8.d
+	picture = GFX_PRC_factory
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.8.a
+		add_political_power = 40
+		set_country_flag = claude_apla_charter_offline_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.8.b
+		add_timed_idea = { idea = claude_apla_charter_mill_idea days = 70 }
+		set_country_flag = claude_apla_charter_offline_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.8.c
+		trigger = { has_country_flag = claude_apla_charter_feeder_union_flag }
+		add_political_power = -30
+		set_country_flag = claude_apla_charter_offline_joint_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.9
+	title = claude_apla_charter.9.t
+	desc = claude_apla_charter.9.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.9.a
+		add_timed_idea = { idea = claude_apla_charter_works_idea days = 70 }
+		set_country_flag = claude_apla_charter_bridge_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.9.b
+		add_timed_idea = { idea = claude_apla_charter_freight_idea days = 70 }
+		set_country_flag = claude_apla_charter_bridge_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.9.c
+		trigger = { has_country_flag = claude_apla_dispatch_convoy_closed }
+		add_political_power = -30
+		set_country_flag = claude_apla_charter_bridge_joint_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.10
+	title = claude_apla_charter.10.t
+	desc = claude_apla_charter.10.d
+	picture = GFX_SOV_empty_office
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.10.a
+		add_stability = 0.025
+		set_country_flag = claude_apla_charter_ballot_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.10.b
+		add_political_power = 55
+		set_country_flag = claude_apla_charter_ballot_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.10.c
+		trigger = { has_country_flag = claude_apla_charter_debt_local_flag }
+		add_political_power = -30
+		set_country_flag = claude_apla_charter_ballot_joint_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.11
+	title = claude_apla_charter.11.t
+	desc = claude_apla_charter.11.d
+	picture = GFX_PRC_factory
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.11.a
+		add_stability = 0.015
+		add_political_power = 20
+		set_country_flag = claude_apla_charter_breaker_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.11.b
+		add_timed_idea = { idea = claude_apla_charter_mill_idea days = 70 }
+		set_country_flag = claude_apla_charter_breaker_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.11.c
+		trigger = { has_country_flag = claude_apla_circle_oversight_changed_execution_flag }
+		add_political_power = -30
+		set_country_flag = claude_apla_charter_breaker_joint_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.12
+	title = claude_apla_charter.12.t
+	desc = claude_apla_charter.12.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.12.a
+		add_stability = 0.02
+		add_manpower = 500
+		set_country_flag = claude_apla_charter_standdown_local_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.12.b
+		add_timed_idea = { idea = claude_apla_charter_column_idea days = 70 }
+		set_country_flag = claude_apla_charter_standdown_union_flag
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+	option = {
+		name = claude_apla_charter.12.c
+		trigger = { has_country_flag = claude_apla_dispatch_command_signoff }
+		add_political_power = -30
+		set_country_flag = claude_apla_charter_standdown_joint_flag
+		add_to_variable = { var = claude_apla_charter_local value = 1 }
+		custom_effect_tooltip = claude_apla_charter_local_tt
+		add_to_variable = { var = claude_apla_charter_union value = 1 }
+		custom_effect_tooltip = claude_apla_charter_union_tt
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.13
+	title = claude_apla_charter.13.t
+	desc = claude_apla_charter.13.d
+	picture = GFX_Continental_Congress
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.13.a
+		trigger = { check_variable = { var = claude_apla_charter_local value = 8 compare = greater_than_or_equals } }
+		set_country_flag = claude_apla_charter_settled_flag
+		set_country_flag = claude_apla_charter_civic_flag
+		country_event = { id = claude_apla_charter.14 }
+		
+	}
+	option = {
+		name = claude_apla_charter.13.b
+		trigger = { check_variable = { var = claude_apla_charter_union value = 8 compare = greater_than_or_equals } }
+		set_country_flag = claude_apla_charter_settled_flag
+		set_country_flag = claude_apla_charter_central_flag
+		country_event = { id = claude_apla_charter.15 }
+		
+	}
+	option = {
+		name = claude_apla_charter.13.c
+		trigger = { check_variable = { var = claude_apla_charter_local value = 5 compare = greater_than_or_equals } check_variable = { var = claude_apla_charter_union value = 5 compare = greater_than_or_equals } }
+		set_country_flag = claude_apla_charter_settled_flag
+		set_country_flag = claude_apla_charter_joint_flag
+		country_event = { id = claude_apla_charter.16 }
+		
+	}
+	option = {
+		name = claude_apla_charter.13.defer
+		set_country_flag = claude_apla_charter_settled_flag
+		set_country_flag = claude_apla_charter_interim_flag
+		country_event = { id = claude_apla_charter.17 }
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.14
+	title = claude_apla_charter.14.t
+	desc = claude_apla_charter.14.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.14.a
+		add_ideas = claude_apla_charter_civic_idea
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.15
+	title = claude_apla_charter.15.t
+	desc = claude_apla_charter.15.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.15.a
+		add_ideas = claude_apla_charter_central_idea
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.16
+	title = claude_apla_charter.16.t
+	desc = claude_apla_charter.16.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.16.a
+		add_ideas = claude_apla_charter_joint_idea
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.17
+	title = claude_apla_charter.17.t
+	desc = claude_apla_charter.17.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.17.a
+		add_political_power = 75
+		add_timed_idea = { idea = claude_apla_charter_works_idea days = 180 }
+		country_event = { id = claude_apla_charter.18 days = 180 }
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.18
+	title = claude_apla_charter.18.t
+	desc = claude_apla_charter.18.d
+	picture = GFX_SOV_empty_office
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.18.a
+		add_political_power = -50
+		add_ideas = claude_apla_charter_joint_idea
+		set_country_flag = claude_apla_charter_joint_flag
+		
+	}
+	option = {
+		name = claude_apla_charter.18.b
+		add_stability = 0.02
+		add_political_power = 25
+		set_country_flag = claude_apla_charter_limited_flag
+		
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.19
+	title = claude_apla_charter.19.t
+	desc = claude_apla_charter.19.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.19.a
+		add_political_power = -5 add_stability = 0.005
+	}
+	option = {
+		name = claude_apla_charter.19.b
+		trigger = { has_country_flag = claude_apla_charter_keys_local_flag }
+		add_political_power = -15 add_stability = 0.015
+	}
+	option = {
+		name = claude_apla_charter.19.c
+		trigger = { has_country_flag = claude_apla_charter_keys_union_flag }
+		add_command_power = 10
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.20
+	title = claude_apla_charter.20.t
+	desc = claude_apla_charter.20.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.20.a
+		add_political_power = 10
+	}
+	option = {
+		name = claude_apla_charter.20.b
+		trigger = { has_country_flag = claude_apla_charter_feeder_local_flag }
+		add_stability = 0.01 add_manpower = 250
+	}
+	option = {
+		name = claude_apla_charter.20.c
+		trigger = { has_country_flag = claude_apla_charter_feeder_union_flag }
+		add_political_power = -10 add_timed_idea = { idea = claude_apla_charter_shops_idea days = 35 }
+	}
+}
+
+country_event = {
+	id = claude_apla_charter.21
+	title = claude_apla_charter.21.t
+	desc = claude_apla_charter.21.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_charter.21.a
+		add_war_support = 0.005
+	}
+	option = {
+		name = claude_apla_charter.21.b
+		trigger = { has_country_flag = claude_apla_charter_roll_local_flag }
+		add_political_power = -10 add_stability = 0.015
+	}
+	option = {
+		name = claude_apla_charter.21.c
+		trigger = { has_country_flag = claude_apla_charter_roll_union_flag }
+		add_command_power = 15 add_war_support = 0.01
+	}
+}

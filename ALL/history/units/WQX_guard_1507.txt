@@ -1,0 +1,7 @@
+division_template = {
+ name = "Town Guard 1507"
+ regiments = { infantry = { x = 0 y = 0 } }
+}
+units = {
+ division = { name = "Watch 1507" location = 15079 division_template = "Town Guard 1507" start_equipment_factor = 0.8 start_experience_factor = 0.1 }
+}

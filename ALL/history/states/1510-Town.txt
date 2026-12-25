@@ -1,0 +1,14 @@
+state = {
+ id = 1510
+ name = "STATE_1510"
+ manpower = 600
+ state_category = town
+ history = {
+  owner = WQX
+  add_core_of = USA 
+  add_core_of = WQX
+  victory_points = { 15082 1 }
+  buildings = { infrastructure = 4 }
+ }
+ provinces = { 15082 }
+}

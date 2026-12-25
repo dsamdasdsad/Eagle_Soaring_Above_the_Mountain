@@ -1,0 +1,73 @@
+on_actions = { on_startup = { effect = { USA = { country_event = { id = labmove.1 days = 4 } }
+ USA = { country_event = { id = labmove.2 days = 7 } }
+
+ GPT = {
+ log = "MOVE START GPT owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1504 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1504 } } log = "MOVE START GPT HOSTED" }
+ if = { limit = { owns_state = 1503 controls_state = 1503 capital_scope = { state = 1503 } 1503 = { is_core_of = GPT } } log = "MOVE START GPT CAPITAL_OWN_CONTROL_CORE_1503" }
+ if = { limit = { MSX = { owns_state = 1504 controls_state = 1504 } 1504 = { NOT = { is_core_of = GPT } } } log = "MOVE START MSX OWN_CONTROL_1504_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE START GPT HUMAN" }
+ }
+ 
+ RND = {
+ log = "MOVE START RND owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1505 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1505 } } log = "MOVE START RND HOSTED" }
+ if = { limit = { owns_state = 932 controls_state = 932 capital_scope = { state = 932 } 932 = { is_core_of = RND } } log = "MOVE START RND CAPITAL_OWN_CONTROL_CORE_932" }
+ if = { limit = { MSX = { owns_state = 1505 controls_state = 1505 } 1505 = { NOT = { is_core_of = RND } } } log = "MOVE START MSX OWN_CONTROL_1505_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE START RND HUMAN" }
+ }
+  MSX = {
+ log = "TEAMTEST START MSX owns=[?num_owned_states]"
+ if = { limit = { is_faction_leader = yes is_in_faction_with = GPT is_in_faction_with = RND } log = "TEAMTEST START MSX BOTH_MEMBERS" }
+ if = { limit = { owns_state = 1506 controls_state = 1506 controls_state = 1504 controls_state = 1505 } log = "TEAMTEST START MSX CONTROLS_ALL" }
+ }
+GPT = {
+ log = "TEAMTEST START GPT owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1504 NOT = { any_controlled_state = { always = yes } } } log = "TEAMTEST START GPT OWNS_1504 ZERO_CONTROL" }
+ if = { limit = { controls_state = 1504 } log = "TEAMTEST START GPT SELF_CONTROL" }
+ if = { limit = { is_government_in_exile = yes } log = "TEAMTEST START GPT EXILED" }
+ if = { limit = { is_ai = no } log = "TEAMTEST START GPT HUMAN" }
+ }
+RND = {
+ log = "TEAMTEST START RND owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1505 NOT = { any_controlled_state = { always = yes } } } log = "TEAMTEST START RND OWNS_1505 ZERO_CONTROL" }
+ if = { limit = { controls_state = 1505 } log = "TEAMTEST START RND SELF_CONTROL" }
+ if = { limit = { is_government_in_exile = yes } log = "TEAMTEST START RND EXILED" }
+ if = { limit = { is_ai = no } log = "TEAMTEST START RND HUMAN" }
+ }
+ } } on_daily_USA = { effect = {
+ GPT = {
+ log = "MOVE DAY GPT owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1504 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1504 } } log = "MOVE DAY GPT HOSTED" }
+ if = { limit = { owns_state = 1503 controls_state = 1503 capital_scope = { state = 1503 } 1503 = { is_core_of = GPT } } log = "MOVE DAY GPT CAPITAL_OWN_CONTROL_CORE_1503" }
+ if = { limit = { MSX = { owns_state = 1504 controls_state = 1504 } 1504 = { NOT = { is_core_of = GPT } } } log = "MOVE DAY MSX OWN_CONTROL_1504_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE DAY GPT HUMAN" }
+ }
+ 
+ RND = {
+ log = "MOVE DAY RND owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1505 NOT = { any_controlled_state = { always = yes } } MSX = { controls_state = 1505 } } log = "MOVE DAY RND HOSTED" }
+ if = { limit = { owns_state = 932 controls_state = 932 capital_scope = { state = 932 } 932 = { is_core_of = RND } } log = "MOVE DAY RND CAPITAL_OWN_CONTROL_CORE_932" }
+ if = { limit = { MSX = { owns_state = 1505 controls_state = 1505 } 1505 = { NOT = { is_core_of = RND } } } log = "MOVE DAY MSX OWN_CONTROL_1505_OLD_CORE_REMOVED" }
+ if = { limit = { is_ai = no } log = "MOVE DAY RND HUMAN" }
+ }
+  MSX = {
+ log = "TEAMTEST DAY MSX owns=[?num_owned_states]"
+ if = { limit = { is_faction_leader = yes is_in_faction_with = GPT is_in_faction_with = RND } log = "TEAMTEST DAY MSX BOTH_MEMBERS" }
+ if = { limit = { owns_state = 1506 controls_state = 1506 controls_state = 1504 controls_state = 1505 } log = "TEAMTEST DAY MSX CONTROLS_ALL" }
+ }
+GPT = {
+ log = "TEAMTEST DAY GPT owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1504 NOT = { any_controlled_state = { always = yes } } } log = "TEAMTEST DAY GPT OWNS_1504 ZERO_CONTROL" }
+ if = { limit = { controls_state = 1504 } log = "TEAMTEST DAY GPT SELF_CONTROL" }
+ if = { limit = { is_government_in_exile = yes } log = "TEAMTEST DAY GPT EXILED" }
+ if = { limit = { is_ai = no } log = "TEAMTEST DAY GPT HUMAN" }
+ }
+RND = {
+ log = "TEAMTEST DAY RND owns=[?num_owned_states]"
+ if = { limit = { owns_state = 1505 NOT = { any_controlled_state = { always = yes } } } log = "TEAMTEST DAY RND OWNS_1505 ZERO_CONTROL" }
+ if = { limit = { controls_state = 1505 } log = "TEAMTEST DAY RND SELF_CONTROL" }
+ if = { limit = { is_government_in_exile = yes } log = "TEAMTEST DAY RND EXILED" }
+ if = { limit = { is_ai = no } log = "TEAMTEST DAY RND HUMAN" }
+ }
+ } } }

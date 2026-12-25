@@ -1,0 +1,19 @@
+defined_text = {
+	name = claude_apla_continuity_hearing_status
+	text = {
+		trigger = {
+			original_tag = APA
+			has_country_flag = APA_politics_unlocked_flag
+			has_country_flag = claude_apla_ledger_published_flag
+			check_variable = {
+				var = claude_apla_influence_var
+				value = 60
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = claude_apla_continuity_hearing_status_ready
+	}
+	text = {
+		localization_key = claude_apla_continuity_hearing_status_none
+	}
+}

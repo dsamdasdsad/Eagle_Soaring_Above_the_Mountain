@@ -1,0 +1,79 @@
+defined_text = {
+	name = GetClaudeAplaDeskReport
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_reconcile_unlocked }
+		localization_key = claude_apla_switchboard_report_reconcile_unlocked
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_escort_unlocked }
+		localization_key = claude_apla_switchboard_report_escort_unlocked
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_relay_unlocked }
+		localization_key = claude_apla_switchboard_report_relay_unlocked
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_convoy_opened }
+		localization_key = claude_apla_switchboard_report_convoy_opened
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_operator_hold }
+		localization_key = claude_apla_switchboard_report_operator_hold
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_command_signoff }
+		localization_key = claude_apla_switchboard_report_command_signoff
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_case_opened }
+		localization_key = claude_apla_switchboard_report_case_opened
+	}
+	text = {
+		localization_key = claude_apla_switchboard_report_start
+	}
+}
+defined_text = {
+	name = GetClaudeAplaDeskStory
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_reconcile_unlocked }
+		localization_key = claude_apla_switchboard_story_reconcile_unlocked
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_escort_unlocked }
+		localization_key = claude_apla_switchboard_story_escort_unlocked
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_relay_unlocked }
+		localization_key = claude_apla_switchboard_story_relay_unlocked
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_convoy_opened }
+		localization_key = claude_apla_switchboard_story_convoy_opened
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_operator_hold }
+		localization_key = claude_apla_switchboard_story_operator_hold
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_command_signoff }
+		localization_key = claude_apla_switchboard_story_command_signoff
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_dispatch_case_opened }
+		localization_key = claude_apla_switchboard_story_case_opened
+	}
+	text = {
+		localization_key = claude_apla_switchboard_story_start
+	}
+}
+
+defined_text = {
+	name = GetClaudeAplaMandate
+	text = { trigger = { has_country_flag = claude_apla_charter_limited_flag } localization_key = claude_apla_charter_report_limited }
+	text = { trigger = { has_country_flag = claude_apla_charter_joint_flag } localization_key = claude_apla_charter_report_joint }
+	text = { trigger = { has_country_flag = claude_apla_charter_civic_flag } localization_key = claude_apla_charter_report_civic }
+	text = { trigger = { has_country_flag = claude_apla_charter_central_flag } localization_key = claude_apla_charter_report_central }
+	text = { trigger = { has_country_flag = claude_apla_charter_interim_flag } localization_key = claude_apla_charter_report_interim }
+	text = { trigger = { has_variable = claude_apla_charter_local } localization_key = claude_apla_charter_report_tally }
+	text = { localization_key = claude_apla_charter_report_wait }
+}

@@ -1,0 +1,43 @@
+# Claude: Temporary Authority - takeover helper triggers.
+# Used by the migration effect gate and available for future integrations.
+
+# Core eligibility to hand the country to Claude. Does not check the one-shot
+# "started" lock, because the takeover event itself runs while that lock is set.
+claude_apla_takeover_eligible_trigger = {
+	tag = APA
+	is_ai = no
+	has_country_flag = APA_politics_unlocked_flag
+	has_country_flag = claude_apla_ledger_published_flag
+	has_country_flag = claude_apla_event3_fired_flag
+	check_variable = {
+		var = claude_apla_influence_var
+		value = 60
+		compare = greater_than_or_equals
+	}
+	NOT = { country_exists = CLD }
+	NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+	check_variable = { num_owned_states > 1 }
+	any_owned_state = { is_controlled_by = APA }
+}
+
+# Final-hearing decision availability: eligibility plus the one-shot lock.
+claude_apla_takeover_ready_trigger = {
+	claude_apla_takeover_eligible_trigger = yes
+	NOT = { has_country_flag = claude_apla_takeover_started_flag }
+}
+
+# Preparation decision availability: unified APA, ledger public, influence < 60.
+claude_apla_takeover_prepare_ready_trigger = {
+	tag = APA
+	is_ai = no
+	has_country_flag = APA_politics_unlocked_flag
+	has_country_flag = claude_apla_ledger_published_flag
+	check_variable = {
+		var = claude_apla_influence_var
+		value = 60
+		compare = less_than
+	}
+	NOT = { country_exists = CLD }
+	NOT = { has_country_flag = claude_apla_takeover_started_flag }
+	NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+}

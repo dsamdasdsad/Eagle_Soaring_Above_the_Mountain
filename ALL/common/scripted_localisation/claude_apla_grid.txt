@@ -1,0 +1,57 @@
+defined_text = {
+	name = GetClaudeAplaGridPlant
+	# A built site can lose service when occupied and reconnect on recapture.
+	text = {
+		trigger = { has_country_flag = claude_apla_grid_building }
+		localization_key = claude_apla_grid_underway
+	}
+	text = {
+		trigger = { claude_apla_grid_powered = yes }
+		localization_key = claude_apla_grid_up
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_grid_built }
+		localization_key = claude_apla_grid_down
+	}
+	text = {
+		localization_key = claude_apla_grid_absent
+	}
+}
+
+defined_text = {
+	name = GetClaudeAplaGridNotice
+	text = {
+		trigger = { has_country_flag = claude_apla_grid_built NOT = { claude_apla_grid_powered = yes } }
+		localization_key = claude_apla_grid_cut
+	}
+	text = {
+		trigger = { check_variable = { var = claude_apla_grid_charge value = 12 compare = less_than } }
+		localization_key = claude_apla_grid_thin
+	}
+	text = {
+		trigger = { has_war = yes surrender_progress > 0.15 }
+		localization_key = claude_apla_grid_retreat
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_grid_busy }
+		localization_key = claude_apla_grid_inuse
+	}
+	text = {
+		localization_key = claude_apla_grid_free
+	}
+}
+
+defined_text = {
+	name = GetClaudeAplaGridArchive
+	text = {
+		trigger = { has_country_flag = claude_apla_grid_local_copy }
+		localization_key = claude_apla_grid_copies
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_ledger_published_flag }
+		localization_key = claude_apla_grid_public
+	}
+	text = {
+		localization_key = claude_apla_grid_sealed_copy
+	}
+}

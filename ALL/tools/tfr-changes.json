@@ -1,0 +1,475 @@
+{
+  "common/bookmarks/TFR_the_fire_rises.txt": {
+    "source": "87aa369920e4bd015d96bcb175c8a86d7c83ce567c03e18a25cd26bca792dea1",
+    "target": "704e9d5556481c6edb1db50b9b754dcbf6325d2fb869ce6e537ff7b1d5e7c8d3",
+    "encoding": "utf8",
+    "edits": [
+      [
+        136,
+        27,
+        "\t\tdefault_country = \"GPT\"\r\n"
+      ],
+      [
+        229,
+        13,
+        "\t\t \"GPT\" = { minor = no history = \"LAB_GPT\" ideology = social_liberal version = base_game available = { always = yes } ideas = { } focuses = { } }\r\n \"RND\" = { minor = no history = \"LAB_RND\" ideology = social_liberal version = base_game available = { always = yes } ideas = { } focuses = { } }\r\n \"USA\" = {\r\n"
+      ],
+      [
+        3350,
+        66,
+        "\t\t\tMSX = { create_faction = \"Microsoft\" add_to_faction = GPT add_to_faction = RND set_state_controller = 1504 set_state_controller = 1505 }\r\nGPT = { become_exiled_in = { target = MSX legitimacy = 80 } }\r\nRND = { become_exiled_in = { target = MSX legitimacy = 80 } }\r\nMSX = {\r\n log = \"TEAMTEST SELECT MSX owns=[?num_owned_states]\"\r\n if = { limit = { is_faction_leader = yes is_in_faction_with = GPT is_in_faction_with = RND } log = \"TEAMTEST SELECT MSX BOTH_MEMBERS\" }\r\n if = { limit = { owns_state = 1506 controls_state = 1506 controls_state = 1504 controls_state = 1505 } log = \"TEAMTEST SELECT MSX CONTROLS_ALL\" }\r\n }\r\nGPT = {\r\n log = \"TEAMTEST SELECT GPT owns=[?num_owned_states]\"\r\n if = { limit = { owns_state = 1504 NOT = { any_controlled_state = { always = yes } } } log = \"TEAMTEST SELECT GPT OWNS_1504 ZERO_CONTROL\" }\r\n if = { limit = { controls_state = 1504 } log = \"TEAMTEST SELECT GPT SELF_CONTROL\" }\r\n if = { limit = { is_government_in_exile = yes } log = \"TEAMTEST SELECT GPT EXILED\" }\r\n if = { limit = { is_ai = no } log = \"TEAMTEST SELECT GPT HUMAN\" }\r\n }\r\nRND = {\r\n log = \"TEAMTEST SELECT RND owns=[?num_owned_states]\"\r\n if = { limit = { owns_state = 1505 NOT = { any_controlled_state = { always = yes } } } log = \"TEAMTEST SELECT RND OWNS_1505 ZERO_CONTROL\" }\r\n if = { limit = { controls_state = 1505 } log = \"TEAMTEST SELECT RND SELF_CONTROL\" }\r\n if = { limit = { is_government_in_exile = yes } log = \"TEAMTEST SELECT RND EXILED\" }\r\n if = { limit = { is_ai = no } log = \"TEAMTEST SELECT RND HUMAN\" }\r\n }\r\nGPT = {\r\n log = \"TEAMTEST BOOK GPT [GetDateText] states=[?num_owned_states]\"\r\n if = { limit = { is_government_in_exile = yes } log = \"TEAMTEST BOOK GPT EXILED\" }\r\n if = { limit = { NOT = { any_owned_state = { always = yes } } } log = \"TEAMTEST BOOK GPT ZERO\" }\r\n if = { limit = { is_ai = no } log = \"TEAMTEST BOOK GPT HUMAN\" }\r\n }\r\nRND = {\r\n log = \"TEAMTEST BOOK RND [GetDateText] states=[?num_owned_states]\"\r\n if = { limit = { is_government_in_exile = yes } log = \"TEAMTEST BOOK RND EXILED\" }\r\n if = { limit = { NOT = { any_owned_state = { always = yes } } } log = \"TEAMTEST BOOK RND ZERO\" }\r\n if = { limit = { is_ai = no } log = \"TEAMTEST BOOK RND HUMAN\" }\r\n }\r\nrandomize_weather = 22345 # <- Obligatory in every bookmark !\r\n"
+      ]
+    ]
+  },
+  "history/states/1036-Seattle.txt": {
+    "source": "1e876746d404d78171ee2ebc4f7c5cb0dd68b63e771f898e49b7582b66da740a",
+    "target": "301745030c5205b49cc02468772b1f8c5e70146ab576b2957d76f51227f3c260",
+    "encoding": "utf8",
+    "edits": [
+      [
+        152,
+        79,
+        "\r\n\r\n"
+      ],
+      [
+        394,
+        32,
+        "\t\t13677 7315\r\n"
+      ],
+      [
+        430,
+        21,
+        "\tmanpower = 2322023\r\n"
+      ]
+    ]
+  },
+  "history/states/1134-Des Moines.txt": {
+    "source": "e707a18ae251708fc12e42de56ce147f0397e893f881c9f52891979ef7c34426",
+    "target": "4d0af2c19bc450607f16457c83b06c0ba6c7cfd973dab4e0741cedb2847fcf1f",
+    "encoding": "utf8",
+    "edits": [
+      [
+        45,
+        21,
+        "\tmanpower = 1495327\r\n"
+      ],
+      [
+        255,
+        53,
+        "\t\t12646 11788 1770 10666 1586 9892 1678 14827\r\n"
+      ]
+    ]
+  },
+  "map/buildings.txt": {
+    "source": "e163f17f4111998110700da2f37c28a2d3d303217d0acaadbdd8a65cd832200f",
+    "target": "282f52b849a3f962b140c835c649bab6192404aacb37783a34cf1d86e5ef836d",
+    "encoding": "utf8",
+    "edits": [
+      [
+        670053,
+        283,
+        "1505;arms_factory;903.00;10.53;1689.00;4.24;0\r\n1504;arms_factory;899.00;9.62;1700.00;0.62;0\r\n1504;arms_factory;901.00;9.60;1699.00;3.64;0\r\n1505;arms_factory;903.00;9.85;1693.00;4.84;0\r\n1506;arms_factory;902.00;9.65;1697.00;2.69;0\r\n1506;industrial_complex;903.00;9.82;1696.00;0.53;0\r\n"
+      ],
+      [
+        670388,
+        292,
+        "1505;industrial_complex;900.00;9.65;1689.00;4.75;0\r\n1506;industrial_complex;903.00;10.00;1698.00;1.13;0\r\n1504;industrial_complex;899.00;9.55;1699.00;5.25;0\r\n1505;industrial_complex;904.00;10.18;1692.00;5.36;0\r\n1505;air_base;900.00;9.60;1690.00;3.20;0\r\n1504;bunker;902.00;9.75;1699.00;4.91;0\r\n"
+      ],
+      [
+        670823,
+        247,
+        "1505;anti_air_building;903.00;10.28;1690.00;2.76;0\r\n1506;anti_air_building;904.00;10.60;1700.00;5.42;0\r\n1504;synthetic_refinery;901.00;9.62;1700.00;3.27;0\r\n1505;fuel_silo;904.00;10.18;1692.00;5.93;0\r\n1505;radar_station;901.00;9.60;1693.00;4.61;0\r\n"
+      ],
+      [
+        740884,
+        48,
+        ""
+      ],
+      [
+        741444,
+        42,
+        ""
+      ],
+      [
+        741592,
+        53,
+        ""
+      ],
+      [
+        741699,
+        45,
+        ""
+      ],
+      [
+        1594289,
+        49,
+        "1505;nuclear_reactor;901.00;9.68;1690.00;2.34;0\r\n"
+      ],
+      [
+        2342641,
+        136,
+        "1504;supply_node;898.00;9.50;1698.00;4.94;0\r\n1506;supply_node;904.00;10.28;1697.00;1.60;0\r\n1505;supply_node;902.00;9.90;1690.00;4.18;0\r\n"
+      ],
+      [
+        2342822,
+        82,
+        "1505;bunker;904.00;10.70;1690.00;2.10;0\r\n1506;bunker;904.00;10.60;1700.00;4.78;0\r\n"
+      ],
+      [
+        2342984,
+        49,
+        "1504;coastal_bunker;897.00;9.50;1696.00;-1.57;0\r\n"
+      ],
+      [
+        2380311,
+        47,
+        ""
+      ],
+      [
+        3229632,
+        250,
+        "1506;nuclear_reactor_spawn;903.00;10.12;1699.00;2.98;0\r\n1504;special_project_facility_spawn;899.00;9.50;1698.00;4.18;0\r\n1506;special_project_facility_spawn;903.00;10.12;1699.00;2.02;0\r\n1505;special_project_facility_spawn;904.00;10.00;1693.00;4.69;0\r\n"
+      ],
+      [
+        3230010,
+        106,
+        "1505;rocket_site_spawn;905.00;10.40;1692.00;0.47;0\r\n1504;naval_base_spawn;897.00;9.50;1695.00;-1.57;5257\r\n"
+      ],
+      [
+        3274302,
+        66,
+        ""
+      ],
+      [
+        3812362,
+        43,
+        "1292;fuel_silo;2734.00;10.77;1265.00;2.52;0\r\n1036;air_base;899.00;9.60;1690.00;0.00;0\r\n1036;rocket_site_spawn;899.00;9.60;1690.00;0.00;0\r\n1504;air_base;899.00;9.60;1699.00;0.00;0\r\n1504;rocket_site_spawn;899.00;9.60;1699.00;0.00;0\r\n1506;air_base;903.00;9.60;1698.00;0.00;0\r\n1506;rocket_site_spawn;903.00;9.60;1698.00;0.00;0\r\n1503;arms_factory;1323.45;10.65;1577.09;2.70;0\r\n1503;bunker;1326.17;11.00;1576.41;0.60;0\r\n1503;anti_air_building;1321.71;10.53;1580.19;1.21;0\r\n1503;fuel_silo;1322.77;10.57;1579.13;5.43;0\r\n1503;supply_node;1323.45;10.60;1578.45;2.58;0\r\n1503;special_project_facility_spawn;1324.97;10.55;1576.27;6.16;0\r\n1503;air_base;1320.73;10.50;1578.45;0.00;0\r\n1503;industrial_complex;1325.49;10.50;1578.45;0.00;0\r\n1503;nuclear_reactor;1322.63;10.50;1580.35;0.00;0\r\n1503;nuclear_reactor_spawn;1324.47;10.50;1579.81;0.00;0\r\n1503;radar_station;1321.41;10.50;1579.81;0.00;0\r\n1503;rocket_site_spawn;1324.81;10.50;1576.07;0.00;0\r\n1503;synthetic_refinery;1322.09;10.50;1578.11;0.00;0\r\n1507;arms_factory;1316.45;10.65;1580.09;2.70;0\r\n1507;bunker;1319.17;11.00;1579.41;0.60;0\r\n1507;anti_air_building;1314.27;10.53;1583.63;1.21;0\r\n1507;fuel_silo;1315.77;10.57;1582.13;5.43;0\r\n1507;supply_node;1316.45;10.60;1581.45;2.58;0\r\n1507;special_project_facility_spawn;1318.83;10.55;1578.05;6.16;0\r\n1507;air_base;1314.27;10.50;1581.45;0.00;0\r\n1507;industrial_complex;1318.49;10.50;1581.45;0.00;0\r\n1507;nuclear_reactor;1315.43;10.50;1583.83;0.00;0\r\n1507;nuclear_reactor_spawn;1317.47;10.50;1582.81;0.00;0\r\n1507;radar_station;1314.41;10.50;1582.81;0.00;0\r\n1507;rocket_site_spawn;1317.81;10.50;1579.07;0.00;0\r\n1507;synthetic_refinery;1315.09;10.50;1581.11;0.00;0\r\n1508;arms_factory;1326.45;10.65;1582.09;2.70;0\r\n1508;bunker;1328.19;11.00;1582.14;0.60;0\r\n1508;anti_air_building;1325.56;10.53;1584.34;1.21;0\r\n1508;fuel_silo;1325.77;10.57;1584.13;5.43;0\r\n1508;supply_node;1326.45;10.60;1583.45;2.58;0\r\n1508;special_project_facility_spawn;1327.97;10.55;1581.27;6.16;0\r\n1508;air_base;1323.73;10.50;1583.45;0.00;0\r\n1508;industrial_complex;1328.49;10.50;1583.45;0.00;0\r\n1508;nuclear_reactor;1326.03;10.50;1584.42;0.00;0\r\n1508;nuclear_reactor_spawn;1327.47;10.50;1584.81;0.00;0\r\n1508;radar_station;1324.41;10.50;1584.81;0.00;0\r\n1508;rocket_site_spawn;1327.81;10.50;1581.07;0.00;0\r\n1508;synthetic_refinery;1325.09;10.50;1583.11;0.00;0\r\n1509;arms_factory;1331.45;10.65;1578.09;2.70;0\r\n1509;bunker;1332.34;11.00;1578.78;0.60;0\r\n1509;anti_air_building;1329.27;10.53;1581.63;1.21;0\r\n1509;fuel_silo;1330.77;10.57;1580.13;5.43;0\r\n1509;supply_node;1331.45;10.60;1579.45;2.58;0\r\n1509;special_project_facility_spawn;1332.97;10.55;1577.27;6.16;0\r\n1509;air_base;1328.73;10.50;1579.45;0.00;0\r\n1509;industrial_complex;1332.49;10.50;1579.45;0.00;0\r\n1509;nuclear_reactor;1330.43;10.50;1581.83;0.00;0\r\n1509;nuclear_reactor_spawn;1332.10;10.50;1580.32;0.00;0\r\n1509;radar_station;1329.41;10.50;1580.81;0.00;0\r\n1509;rocket_site_spawn;1332.81;10.50;1577.07;0.00;0\r\n1509;synthetic_refinery;1330.09;10.50;1579.11;0.00;0\r\n1510;arms_factory;1327.45;10.65;1572.09;2.70;0\r\n1510;bunker;1330.17;11.00;1571.41;0.60;0\r\n1510;anti_air_building;1325.71;10.53;1575.19;1.21;0\r\n1510;fuel_silo;1326.77;10.57;1574.13;5.43;0\r\n1510;supply_node;1327.45;10.60;1573.45;2.58;0\r\n1510;special_project_facility_spawn;1329.83;10.55;1570.05;6.16;0\r\n1510;air_base;1324.73;10.50;1573.45;0.00;0\r\n1510;industrial_complex;1329.49;10.50;1573.45;0.00;0\r\n1510;nuclear_reactor;1327.03;10.50;1574.42;0.00;0\r\n1510;nuclear_reactor_spawn;1328.10;10.50;1574.32;0.00;0\r\n1510;radar_station;1325.41;10.50;1574.81;0.00;0\r\n1510;rocket_site_spawn;1328.81;10.50;1571.07;0.00;0\r\n1510;synthetic_refinery;1326.09;10.50;1573.11;0.00;0\r\n"
+      ]
+    ]
+  },
+  "map/definition.csv": {
+    "source": "6415b20dfb9f19279a01e291b52cd13408fc35abc290cd49d2ea1387500ad820",
+    "target": "d034d7e2b9c815f741143315c14e923ba7097b29a40e1a12488aaf0c821394c9",
+    "encoding": "utf8",
+    "edits": [
+      [
+        541869,
+        0,
+        "15079;201;111;81;land;false;plains;2\r\n15080;111;211;79;land;false;plains;2\r\n15081;51;191;213;land;false;plains;2\r\n15082;169;39;97;land;false;plains;2\r\n"
+      ]
+    ]
+  },
+  "map/provinces.bmp": {
+    "source": "a844cd93051ee7504e2b4dbf19196350b373535446641f9353509149135ad420",
+    "target": "e0719569071d04e549c9ff9e389712e5794e44521e0c829ed484f9ba330932db",
+    "encoding": "base64",
+    "edits": [
+      [
+        26496975,
+        12,
+        "YSepYSepYSepYSep"
+      ],
+      [
+        26513856,
+        27,
+        "YSepYSepYSepYSepYSepYSepYSepYSepYSep"
+      ],
+      [
+        26530749,
+        30,
+        "YSepYSepYSepYSepYSepYSepYSepYSepYSepYSep"
+      ],
+      [
+        26547645,
+        30,
+        "YSepYSepYSepYSepYSepYSepYSepYSepYSepYSep"
+      ],
+      [
+        26564538,
+        33,
+        "YSepYSepYSepYSepYSepYSepYSepYSepYSepYSepYSep"
+      ],
+      [
+        26581434,
+        33,
+        "YSepYSepYSepYSepYSepYSepYSepYSepYSepYSepYSep"
+      ],
+      [
+        26598318,
+        45,
+        "YSepYSepYSepYSepYSepYSepYSepYSepYSepYSepYSepYSepYSepYSepYSep"
+      ],
+      [
+        26615208,
+        51,
+        "UW/JUW/JUW/JYSepYSepYSepYSepYSepYSep1b8z1b8z1b8zYSepYSepYSepYSepYSep"
+      ],
+      [
+        26632089,
+        24,
+        "UW/JUW/JUW/JUW/JUW/JUW/JUW/JUW/J"
+      ],
+      [
+        26632131,
+        21,
+        "1b8z1b8z1b8z1b8z1b8z1b8zYSep"
+      ],
+      [
+        26648985,
+        21,
+        "UW/JUW/JUW/JUW/JUW/JUW/JUW/J"
+      ],
+      [
+        26649027,
+        21,
+        "1b8z1b8z1b8z1b8z1b8z1b8z1b8z"
+      ],
+      [
+        26665881,
+        21,
+        "UW/JUW/JUW/JUW/JUW/JUW/JUW/J"
+      ],
+      [
+        26665923,
+        18,
+        "1b8z1b8z1b8z1b8z1b8z1b8z"
+      ],
+      [
+        26682777,
+        21,
+        "UW/JUW/JUW/JUW/JUW/JUW/JUW/J"
+      ],
+      [
+        26682819,
+        18,
+        "1b8z1b8z1b8z1b8z1b8z1b8z"
+      ],
+      [
+        26699676,
+        18,
+        "UW/JUW/JUW/JUW/JUW/JUW/J"
+      ],
+      [
+        26699715,
+        18,
+        "1b8z1b8z1b8z1b8z1b8z1b8z"
+      ],
+      [
+        26716572,
+        54,
+        "UW/JUW/JUW/JUW/JUW/JUW/JUW/JT9NvT9NvT9NvT9NvT9NvT9NvT9NvT9Nv1b8z1b8z1b8z"
+      ],
+      [
+        26733468,
+        54,
+        "UW/JUW/JUW/JUW/JUW/JUW/JT9NvT9NvT9NvT9NvT9NvT9NvT9NvT9NvT9Nv1b8z1b8z1b8z"
+      ],
+      [
+        26750364,
+        51,
+        "UW/JUW/JUW/JUW/JUW/JUW/JT9NvT9NvT9NvT9NvT9NvT9NvT9NvT9NvT9NvT9Nv1b8z"
+      ],
+      [
+        26767260,
+        48,
+        "UW/JUW/JUW/JUW/JUW/JUW/JT9NvT9NvT9NvT9NvT9NvT9NvT9NvT9NvT9NvT9Nv"
+      ],
+      [
+        26784159,
+        45,
+        "UW/JUW/JUW/JUW/JT9NvT9NvT9NvT9NvT9NvT9NvmD+sT9NvT9NvT9NvT9Nv"
+      ],
+      [
+        26801055,
+        27,
+        "UW/JUW/JUW/JUW/JT9NvT9NvT9NvT9NvT9Nv"
+      ],
+      [
+        26817954,
+        24,
+        "UW/JUW/JUW/JT9NvT9NvT9NvT9NvT9Nv"
+      ]
+    ]
+  },
+  "map/railways.txt": {
+    "source": "550a4ef1d436bded675b3bc25c3f194fb58b9a6a4d60a91e21e31f2d18c111f2",
+    "target": "e9f01c85b240c228970460e5f7c4181b9771d2cf6c6cb989a27f4bfa6ef0265d",
+    "encoding": "utf8",
+    "edits": [
+      [
+        40695,
+        40,
+        "1 7 7852 14065 12586 10666 15079 15080 1770 \r\n"
+      ]
+    ]
+  },
+  "map/strategicregions/198-Midwest.txt": {
+    "source": "a78a071c0791d4c80cfd6d56f0fa2d3b830ff9937b32321343c95be75aa3b0fd",
+    "target": "3fa562c3381589cedff830e049c8ab80ae019054711259c98a2858b30acc230d",
+    "encoding": "utf8",
+    "edits": [
+      [
+        72,
+        865,
+        "\t\t703 709 720 751 926 954 1441 1523 1527 1534 1560 1564 1586 1604 1621 1655 1678 1719 1734 1760 1770 1831 1849 1866 1867 3699 4029 4166 4449 4508 4540 4569 4590 4664 4691 4738 4807 4834 4854 5205 6737 6752 6767 6827 7306 7449 7458 7536 7539 7607 7611 7626 7776 7829 7831 7896 9450 9657 9678 9682 9880 9892 9910 10333 10339 10341 10370 10391 10393 10457 10461 10478 10516 10526 10599 10618 10666 10717 10719 11589 11667 11788 11971 12305 12312 12346 12357 12361 12365 12368 12418 12456 12463 12497 12550 12577 12588 12597 12646 12693 12697 13154 13155 13199 13200 13201 13815 13816 13817 13818 13819 13867 13868 13869 13870 13871 13872 13873 13874 13875 13876 13877 14107 14108 14109 14110 14111 14112 14113 14114 14115 14116 14117 14118 14119 14120 14121 14122 14123 14124 14125 14126 14127 14826 14827 14830 15079 15080 15081 15082 14831 14838 14849 14850 14852 14853 14856 14857 14859 \r\n"
+      ]
+    ]
+  },
+  "map/unitstacks.txt": {
+    "source": "3b1a6a5a2cf743a256bf13cf2308c64bbfb31de848871017fc47f49ba4dd5fae",
+    "target": "e446ff3dc766b8a0891172dda6c407d489cb4add8bc6e2721f0d0581fa7b9e96",
+    "encoding": "utf8",
+    "edits": [
+      [
+        579572,
+        41,
+        "14830;0;1323.45;10.60;1578.45;0.00;0.40\r\n"
+      ],
+      [
+        589467,
+        0,
+        "15079;0;1316.45;10.60;1581.45;0.00;0.40\r\n15080;0;1326.45;10.60;1583.45;0.00;0.40\r\n15081;0;1331.45;10.60;1579.45;0.00;0.40\r\n15082;0;1327.45;10.60;1573.45;0.00;0.40\r\n"
+      ],
+      [
+        1176359,
+        41,
+        "14830;1;1324.41;10.95;1576.29;0.41;0.40\r\n"
+      ],
+      [
+        1186355,
+        0,
+        "15079;1;1317.41;10.95;1579.29;0.41;0.40\r\n15080;1;1327.41;10.95;1581.29;0.41;0.40\r\n15081;1;1332.41;10.95;1577.29;0.41;0.40\r\n15082;1;1328.41;10.95;1571.29;0.41;0.40\r\n"
+      ],
+      [
+        1768590,
+        41,
+        "14830;2;1325.61;11.15;1578.45;1.57;0.40\r\n"
+      ],
+      [
+        1778145,
+        0,
+        "15079;2;1318.61;11.15;1581.45;1.57;0.40\r\n15080;2;1328.61;11.15;1583.45;1.57;0.40\r\n15081;2;1332.33;11.15;1579.45;1.57;0.40\r\n15082;2;1329.61;11.15;1573.45;1.57;0.40\r\n"
+      ],
+      [
+        2355333,
+        42,
+        "14830;3;1321.77;10.50;1577.73;-1.16;0.40\r\n"
+      ],
+      [
+        2364752,
+        0,
+        "15079;3;1314.77;10.50;1580.73;-1.16;0.40\r\n15080;3;1324.77;10.50;1582.73;-1.16;0.40\r\n15081;3;1329.77;10.50;1578.73;-1.16;0.40\r\n15082;3;1325.77;10.50;1572.73;-1.16;0.40\r\n"
+      ],
+      [
+        2930854,
+        41,
+        "14830;4;1321.53;10.55;1579.89;4.06;0.40\r\n"
+      ],
+      [
+        2939806,
+        0,
+        "15079;4;1314.53;10.55;1582.89;4.06;0.40\r\n15080;4;1325.22;10.55;1584.37;4.06;0.40\r\n15081;4;1329.53;10.55;1580.89;4.06;0.40\r\n15082;4;1325.53;10.55;1574.89;4.06;0.40\r\n"
+      ],
+      [
+        3463698,
+        41,
+        "14830;5;1323.93;10.85;1580.37;2.89;0.40\r\n"
+      ],
+      [
+        3470954,
+        0,
+        "15079;5;1316.93;10.85;1583.37;2.89;0.40\r\n15080;5;1326.93;10.85;1585.37;2.89;0.40\r\n15081;5;1331.70;10.85;1580.43;2.89;0.40\r\n15082;5;1327.70;10.85;1574.43;2.89;0.40\r\n"
+      ],
+      [
+        4636715,
+        41,
+        "14830;9;1321.38;10.50;1578.45;1.57;0.40\r\n"
+      ],
+      [
+        4646609,
+        0,
+        "15079;9;1314.38;10.50;1581.45;1.57;0.40\r\n15080;9;1324.38;10.50;1583.45;1.57;0.40\r\n15081;9;1329.38;10.50;1579.45;1.57;0.40\r\n15082;9;1325.38;10.50;1573.45;1.57;0.40\r\n"
+      ],
+      [
+        5255551,
+        43,
+        "14830;10;1325.52;11.09;1578.45;-1.57;0.40\r\n"
+      ],
+      [
+        5265937,
+        0,
+        "15079;10;1318.52;11.09;1581.45;-1.57;0.40\r\n15080;10;1328.52;11.09;1583.45;-1.57;0.40\r\n15081;10;1332.30;11.09;1579.45;-1.57;0.40\r\n15082;10;1329.52;11.09;1573.45;-1.57;0.40\r\n"
+      ],
+      [
+        6626423,
+        42,
+        "14830;21;1322.01;10.50;1578.45;0.00;0.40\r\n"
+      ],
+      [
+        6636559,
+        0,
+        "15079;21;1315.01;10.50;1581.45;0.00;0.40\r\n15080;21;1325.01;10.50;1583.45;0.00;0.40\r\n15081;21;1330.01;10.50;1579.45;0.00;0.40\r\n15082;21;1326.01;10.50;1573.45;0.00;0.40\r\n"
+      ],
+      [
+        7238148,
+        42,
+        "14830;22;1324.41;10.95;1576.29;0.41;0.40\r\n"
+      ],
+      [
+        7248391,
+        0,
+        "15079;22;1317.41;10.95;1579.29;0.41;0.40\r\n15080;22;1327.41;10.95;1581.29;0.41;0.40\r\n15081;22;1332.41;10.95;1577.29;0.41;0.40\r\n15082;22;1328.41;10.95;1571.29;0.41;0.40\r\n"
+      ],
+      [
+        7845265,
+        42,
+        "14830;23;1325.61;11.15;1578.45;1.57;0.40\r\n"
+      ],
+      [
+        7855056,
+        0,
+        "15079;23;1318.61;11.15;1581.45;1.57;0.40\r\n15080;23;1328.61;11.15;1583.45;1.57;0.40\r\n15081;23;1332.33;11.15;1579.45;1.57;0.40\r\n15082;23;1329.61;11.15;1573.45;1.57;0.40\r\n"
+      ],
+      [
+        8446786,
+        43,
+        "14830;24;1321.77;10.50;1577.73;-1.16;0.40\r\n"
+      ],
+      [
+        8456438,
+        0,
+        "15079;24;1314.77;10.50;1580.73;-1.16;0.40\r\n15080;24;1324.77;10.50;1582.73;-1.16;0.40\r\n15081;24;1329.77;10.50;1578.73;-1.16;0.40\r\n15082;24;1325.77;10.50;1572.73;-1.16;0.40\r\n"
+      ],
+      [
+        9036859,
+        42,
+        "14830;25;1321.53;10.55;1579.89;4.06;0.40\r\n"
+      ],
+      [
+        9046033,
+        0,
+        "15079;25;1314.53;10.55;1582.89;4.06;0.40\r\n15080;25;1325.22;10.55;1584.37;4.06;0.40\r\n15081;25;1329.53;10.55;1580.89;4.06;0.40\r\n15082;25;1325.53;10.55;1574.89;4.06;0.40\r\n"
+      ],
+      [
+        9583200,
+        42,
+        "14830;26;1323.93;10.85;1580.37;2.89;0.40\r\n"
+      ],
+      [
+        9590636,
+        0,
+        "15079;26;1316.93;10.85;1583.37;2.89;0.40\r\n15080;26;1326.93;10.85;1585.37;2.89;0.40\r\n15081;26;1331.70;10.85;1580.43;2.89;0.40\r\n15082;26;1327.70;10.85;1574.43;2.89;0.40\r\n"
+      ],
+      [
+        11567309,
+        43,
+        "14830;38;1325.52;11.09;1578.45;-1.57;0.40\r\n"
+      ],
+      [
+        11577695,
+        0,
+        "15079;38;1318.52;11.09;1581.45;-1.57;0.40\r\n15080;38;1328.52;11.09;1583.45;-1.57;0.40\r\n15081;38;1332.30;11.09;1579.45;-1.57;0.40\r\n15082;38;1329.52;11.09;1573.45;-1.57;0.40\r\n"
+      ]
+    ]
+  }
+}

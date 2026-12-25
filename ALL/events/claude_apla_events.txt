@@ -1,0 +1,202 @@
+# Claude: Temporary Authority - Phase 1 narrative events.
+# Only the first three events are implemented here. National takeover, a new
+# country tag, national focuses and the core circle are Phase-2 work.
+add_namespace = claude_apla
+
+# Event 1: one-time introduction; opens the Wartime Technical Cooperation category.
+country_event = {
+	id = claude_apla.1
+	title = claude_apla.1.t
+	desc = claude_apla.1.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = APA
+		is_ai = no
+		has_global_flag = USA_american_civil_war_global
+		NOT = {
+			has_global_flag = USA_american_civil_war_over_global
+		}
+		country_exists = APA
+	}
+	immediate = {
+		set_global_flag = claude_apla_intro_fired_global
+		set_country_flag = claude_apla_intro_fired_flag
+		if = {
+			limit = {
+				NOT = {
+					has_variable = claude_apla_influence_var
+				}
+			}
+			set_variable = {
+				var = claude_apla_influence_var
+				value = 0
+			}
+		}
+	}
+	option = {
+		name = claude_apla.1.a
+		custom_effect_tooltip = claude_apla.1.a_effect_tt
+		set_country_flag = claude_apla_cooperation_open_flag
+		set_country_flag = claude_apla_limited_authorization_flag
+		hidden_effect = {
+			set_variable = {
+				var = claude_apla_influence_var
+				value = 20
+			}
+			clamp_variable = {
+				var = claude_apla_influence_var
+				min = 0
+				max = 100
+			}
+		}
+		add_timed_idea = {
+			idea = claude_apla_limited_authority_idea
+			days = 90
+		}
+		
+	}
+	option = {
+		name = claude_apla.1.b
+		custom_effect_tooltip = claude_apla.1.b_effect_tt
+		set_country_flag = claude_apla_cooperation_open_flag
+		set_country_flag = claude_apla_pilot_rescue_flag
+		hidden_effect = {
+			set_variable = {
+				var = claude_apla_influence_var
+				value = 10
+			}
+			clamp_variable = {
+				var = claude_apla_influence_var
+				min = 0
+				max = 100
+			}
+		}
+		add_timed_idea = {
+			idea = claude_apla_pilot_rescue_idea
+			days = 60
+		}
+		
+	}
+}
+
+# Event 2: first expansion report; the two options have real, different numbers.
+country_event = {
+	id = claude_apla.2
+	title = claude_apla.2.t
+	desc = claude_apla.2.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = APA
+		is_ai = no
+		has_country_flag = claude_apla_cooperation_open_flag
+	}
+	immediate = {
+		set_country_flag = claude_apla_event2_fired_flag
+	}
+	option = {
+		name = claude_apla.2.a
+		trigger = {
+			NOT = {
+				has_country_flag = APA_politics_unlocked_flag
+			}
+			NOT = {
+				has_global_flag = USA_american_civil_war_over_global
+			}
+		}
+		custom_effect_tooltip = claude_apla.2.a_effect_tt
+		set_country_flag = claude_apla_automation_route_flag
+		add_timed_idea = {
+			idea = claude_apla_automation_efficiency_idea
+			days = 180
+		}
+		hidden_effect = {
+			add_to_variable = {
+				var = claude_apla_influence_var
+				value = 10
+			}
+			clamp_variable = {
+				var = claude_apla_influence_var
+				min = 0
+				max = 100
+			}
+		}
+	
+	}
+	option = {
+		name = claude_apla.2.b
+		trigger = {
+			NOT = {
+				has_country_flag = APA_politics_unlocked_flag
+			}
+			NOT = {
+				has_global_flag = USA_american_civil_war_over_global
+			}
+		}
+		custom_effect_tooltip = claude_apla.2.b_effect_tt
+		set_country_flag = claude_apla_human_review_route_flag
+		add_stability = 0.03
+		add_timed_idea = {
+			idea = claude_apla_limited_automation_idea
+			days = 180
+		}
+		hidden_effect = {
+			add_to_variable = {
+				var = claude_apla_influence_var
+				value = 4
+			}
+			clamp_variable = {
+				var = claude_apla_influence_var
+				min = 0
+				max = 100
+			}
+		}
+		
+	}
+	option = {
+		name = claude_apla.2.c
+		trigger = {
+			OR = {
+				has_country_flag = APA_politics_unlocked_flag
+				has_global_flag = USA_american_civil_war_over_global
+			}
+		}
+		custom_effect_tooltip = claude_apla.2.c_effect_tt
+		
+	}
+}
+
+# Event 3: speaker is not the board; one-time, requires a public ledger and
+# mid-tier influence. It does not change the country tag or seize power.
+country_event = {
+	id = claude_apla.3
+	title = claude_apla.3.t
+	desc = claude_apla.3.d
+	picture = GFX_Continental_Congress
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = APA
+		is_ai = no
+		has_country_flag = claude_apla_cooperation_open_flag
+		has_country_flag = claude_apla_ledger_published_flag
+		check_variable = {
+			var = claude_apla_influence_var
+			value = 50
+			compare = greater_than_or_equals
+		}
+	}
+	immediate = {
+		set_global_flag = claude_apla_event3_fired_global
+		set_country_flag = claude_apla_event3_fired_flag
+	}
+	option = {
+		name = claude_apla.3.a
+		custom_effect_tooltip = claude_apla.3.a_effect_tt
+		set_country_flag = claude_apla_identity_public_flag
+	
+	}
+}

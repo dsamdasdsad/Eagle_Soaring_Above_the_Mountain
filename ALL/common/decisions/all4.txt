@@ -1,0 +1,62 @@
+all4_sector = {
+ all4_status = {
+  icon = generic_decision
+  cost = 0
+  allowed = { original_tag = GPT }
+  visible = { always = yes }
+  available = { NOT = { has_country_flag = all4_busy } }
+  complete_effect = { country_event = { id = alltowns.10 } }
+  ai_will_do = { factor = 0 }
+  fire_only_once = no
+ }
+ all4_incoming = {
+  icon = generic_decision
+  cost = 0
+  allowed = { original_tag = GPT }
+  visible = { WQX = { check_variable = { all_towns_unrest = 5 } } }
+  available = { custom_trigger_tooltip = { tooltip = all4_ready all4_ready_to_act = yes } }
+  complete_effect = { country_event = { id = ringfour.2 } }
+  ai_will_do = { factor = 0 }
+  fire_only_once = no
+ }
+ all4_take_1507 = {
+  icon = generic_decision
+  cost = 0
+  allowed = { original_tag = GPT }
+  visible = { WQX = { owns_state = 1507 controls_state = 1507 controls_province = 15079 } }
+  available = { custom_trigger_tooltip = { tooltip = all4_ready all4_ready_to_act = yes } custom_trigger_tooltip = { tooltip = all4_agitated WQX = { check_variable = { all_towns_unrest > 2 } } } }
+  complete_effect = { all4_prepare_1507 = yes }
+  ai_will_do = { factor = 0 }
+  fire_only_once = no
+ }
+ all4_take_1508 = {
+  icon = generic_decision
+  cost = 0
+  allowed = { original_tag = GPT }
+  visible = { WQX = { owns_state = 1508 controls_state = 1508 controls_province = 15080 } }
+  available = { custom_trigger_tooltip = { tooltip = all4_ready all4_ready_to_act = yes } custom_trigger_tooltip = { tooltip = all4_agitated WQX = { check_variable = { all_towns_unrest > 2 } } } }
+  complete_effect = { all4_prepare_1508 = yes }
+  ai_will_do = { factor = 0 }
+  fire_only_once = no
+ }
+ all4_take_1509 = {
+  icon = generic_decision
+  cost = 0
+  allowed = { original_tag = GPT }
+  visible = { WQX = { owns_state = 1509 controls_state = 1509 controls_province = 15081 } }
+  available = { custom_trigger_tooltip = { tooltip = all4_ready all4_ready_to_act = yes } custom_trigger_tooltip = { tooltip = all4_agitated WQX = { check_variable = { all_towns_unrest > 2 } } } }
+  complete_effect = { all4_prepare_1509 = yes }
+  ai_will_do = { factor = 0 }
+  fire_only_once = no
+ }
+ all4_take_1510 = {
+  icon = generic_decision
+  cost = 0
+  allowed = { original_tag = GPT }
+  visible = { WQX = { owns_state = 1510 controls_state = 1510 controls_province = 15082 } }
+  available = { custom_trigger_tooltip = { tooltip = all4_ready all4_ready_to_act = yes } custom_trigger_tooltip = { tooltip = all4_agitated WQX = { check_variable = { all_towns_unrest > 2 } } } }
+  complete_effect = { all4_prepare_1510 = yes }
+  ai_will_do = { factor = 0 }
+  fire_only_once = no
+ }
+}

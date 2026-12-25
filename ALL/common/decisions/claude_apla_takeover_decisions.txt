@@ -1,0 +1,83 @@
+# Claude: Temporary Authority - national takeover decisions.
+# This file does NOT modify phase 1's claude_apla_wartime_cooperation_category.
+claude_apla_takeover_category = {
+	# Remedial preparation after California re-unification: only while influence < 60.
+	claude_apla_takeover_prepare_hearing_decision = {
+		icon = generic_decision
+		cost = 30
+		days_remove = 0
+		days_re_enable = 14
+		cancel_if_not_visible = yes
+		allowed = {
+			original_tag = APA
+		}
+		visible = {
+			has_country_flag = APA_politics_unlocked_flag
+		}
+		available = {
+			tag = APA
+			is_ai = no
+			has_country_flag = claude_apla_ledger_published_flag
+			check_variable = {
+				var = claude_apla_influence_var
+				value = 60
+				compare = less_than
+			}
+			NOT = { country_exists = CLD }
+			NOT = { has_country_flag = claude_apla_takeover_started_flag }
+			NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+		}
+		ai_will_do = {
+			base = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = claude_apla_takeover_prepare_hearing_effect_tt
+			add_to_variable = { var = claude_apla_influence_var value = 10 }
+			clamp_variable = { var = claude_apla_influence_var min = 0 max = 100 }
+		}
+	}
+
+	# Final hearing: needs the public ledger, the phase 1 identity event on record,
+	# influence >= 60, a human APA that owns two states and controls at least one, CLD absent,
+	# and the one-shot lock clear.
+	claude_apla_takeover_authorization_hearing_decision = {
+		icon = generic_decision
+		cost = 0
+		days_remove = 0
+		days_re_enable = 30
+		cancel_if_not_visible = yes
+		allowed = {
+			original_tag = APA
+		}
+		visible = {
+			has_country_flag = APA_politics_unlocked_flag
+		}
+		available = {
+			tag = APA
+			is_ai = no
+			has_country_flag = claude_apla_ledger_published_flag
+			has_country_flag = claude_apla_event3_fired_flag
+			check_variable = {
+				var = claude_apla_influence_var
+				value = 60
+				compare = greater_than_or_equals
+			}
+			NOT = { country_exists = CLD }
+			NOT = { has_country_flag = claude_apla_takeover_started_flag }
+			NOT = { has_global_flag = claude_apla_dispatch_claimed }
+			NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+			check_variable = { num_owned_states > 1 }
+			any_owned_state = { is_controlled_by = APA }
+		}
+		ai_will_do = {
+			base = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = claude_apla_takeover_hearing_effect_tt
+			hidden_effect = {
+				set_country_flag = claude_apla_takeover_started_flag
+				country_event = { id = claude_apla_takeover.1 }
+			}
+		}
+	}
+}

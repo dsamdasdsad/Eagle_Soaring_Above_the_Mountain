@@ -1,0 +1,160 @@
+# Claude: Temporary Authority - Phase 1 decisions.
+# All values are debug-visible and tunable; they are not a balance claim.
+claude_apla_wartime_cooperation_category = {
+	# 1. Integrate ration dispatch: timed small supply benefit + influence.
+	claude_apla_ration_dispatch_decision = {
+		icon = generic_decision
+		cost = 0
+		days_remove = 0
+		days_re_enable = 30
+		cancel_if_not_visible = yes
+		allowed = {
+			original_tag = APA
+		}
+		visible = {
+			has_country_flag = claude_apla_cooperation_open_flag
+		}
+		available = {
+			has_country_flag = claude_apla_cooperation_open_flag
+			NOT = { has_country_flag = APA_politics_unlocked_flag }
+			NOT = {
+				has_global_flag = USA_american_civil_war_over_global
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = claude_apla_ration_dispatch_effect_tt
+			add_timed_idea = {
+				idea = claude_apla_ration_schedule_idea
+				days = 120
+			}
+			hidden_effect = {
+				add_to_variable = {
+					var = claude_apla_influence_var
+					value = 8
+				}
+				clamp_variable = {
+					var = claude_apla_influence_var
+					min = 0
+					max = 100
+				}
+			}
+			claude_apla_queue_event2 = yes
+		}
+	}
+
+	# 2. Open infrastructure dispatch: influence + a real production opportunity cost.
+	claude_apla_infrastructure_dispatch_decision = {
+		icon = generic_decision
+		cost = 0
+		days_remove = 0
+		days_re_enable = 45
+		cancel_if_not_visible = yes
+		allowed = {
+			original_tag = APA
+		}
+		visible = {
+			has_country_flag = claude_apla_cooperation_open_flag
+		}
+		available = {
+			has_country_flag = claude_apla_cooperation_open_flag
+			NOT = { has_country_flag = APA_politics_unlocked_flag }
+			NOT = {
+				has_global_flag = USA_american_civil_war_over_global
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = claude_apla_infrastructure_dispatch_effect_tt
+			add_timed_idea = {
+				idea = claude_apla_infrastructure_cost_idea
+				days = 180
+			}
+			hidden_effect = {
+				add_to_variable = {
+					var = claude_apla_influence_var
+					value = 10
+				}
+				clamp_variable = {
+					var = claude_apla_influence_var
+					min = 0
+					max = 100
+				}
+			}
+			claude_apla_queue_event2 = yes
+		}
+	}
+
+	# 3. Retain human review: spend PP, reduce influence, buy stability.
+	claude_apla_human_review_decision = {
+		icon = generic_decision
+		cost = 25
+		days_remove = 0
+		days_re_enable = 30
+		cancel_if_not_visible = yes
+		allowed = {
+			original_tag = APA
+		}
+		visible = {
+			has_country_flag = claude_apla_cooperation_open_flag
+		}
+		available = {
+			has_country_flag = claude_apla_cooperation_open_flag
+			check_variable = {
+				var = claude_apla_influence_var
+				value = 6
+				compare = greater_than_or_equals
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = claude_apla_human_review_effect_tt
+			add_stability = 0.04
+			hidden_effect = {
+				add_to_variable = {
+					var = claude_apla_influence_var
+					value = -6
+				}
+				clamp_variable = {
+					var = claude_apla_influence_var
+					min = 0
+					max = 100
+				}
+			}
+		}
+	}
+
+	# 4. Publish the operating ledger: one-time identity disclosure.
+	claude_apla_publish_ledger_decision = {
+		icon = generic_decision
+		cost = 0
+		days_remove = 0
+		fire_only_once = yes
+		cancel_if_not_visible = yes
+		allowed = {
+			original_tag = APA
+		}
+		visible = {
+			has_country_flag = claude_apla_cooperation_open_flag
+			NOT = {
+				has_country_flag = claude_apla_ledger_published_flag
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = claude_apla_publish_ledger_effect_tt
+			hidden_effect = {
+				set_country_flag = claude_apla_ledger_published_flag
+				set_country_flag = claude_apla_identity_public_flag
+			}
+		}
+	}
+}

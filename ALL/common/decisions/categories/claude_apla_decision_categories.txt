@@ -1,0 +1,14 @@
+# Claude: Temporary Authority - Phase 1 decision category.
+claude_apla_wartime_cooperation_category = {
+	icon = generic_political_discourse
+	priority = 30
+	visible_when_empty = yes
+	allowed = {
+		original_tag = APA
+	}
+	visible = {
+		is_ai = no
+		has_country_flag = claude_apla_cooperation_open_flag
+		NOT = { has_country_flag = claude_apla_dispatch_active }
+	}
+}

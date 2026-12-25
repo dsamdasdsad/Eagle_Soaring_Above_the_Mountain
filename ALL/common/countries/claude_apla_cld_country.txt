@@ -1,0 +1,7 @@
+# Claude: Temporary Authority - American Continuity Administration country definition.
+# Flag art is not included yet. Do not claim the flag displays until a valid
+# flags/CLD.tga is made and checked in a running game.
+graphical_culture = USA
+graphical_culture_2d = USA
+
+color = { 24 83 148 }

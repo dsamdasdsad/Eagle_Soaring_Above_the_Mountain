@@ -1,0 +1,118 @@
+# Claude: Temporary Authority - core circle inlay GUI.
+# Self-contained, namespaced window. Original CLAUDE art is bound through
+# interface/claude_apla_art.gfx (GFX_claude_apla_circle_portrait for the
+# avatar; GFX_tiled_plain_bg remains a base-game generic background).
+# The inlay file keys scripted images by these element names.
+guiTypes = {
+
+	containerWindowType = {
+		name = "claude_apla_circle_ui_window"
+		orientation = lower_left
+		position = { x = 0 y = 0 }
+		size = { width = 420 height = 330 }
+		clipping = no
+
+		background = {
+			name = "claude_apla_circle_ui_bg"
+			quadTextureSprite = "GFX_tiled_plain_bg"
+		}
+
+		instantTextBoxType = {
+			name = "claude_apla_circle_ui_title"
+			position = { x = 0 y = 8 }
+			format = center
+			font = "hoi_36header"
+			text = "claude_apla_circle_ui_title"
+			maxWidth = 420
+			maxHeight = 40
+		}
+
+		instantTextBoxType = {
+			name = "claude_apla_circle_ui_subtitle"
+			position = { x = 0 y = 46 }
+			format = center
+			font = "hoi_18"
+			text = "claude_apla_circle_ui_subtitle"
+			maxWidth = 420
+			maxHeight = 22
+		}
+
+		# CLAUDE circle portrait. scripted_images in the inlay uses the same GFX.
+		iconType = {
+			name = "claude_avatar"
+			spriteType = "GFX_claude_apla_circle_portrait"
+			position = { x = 22 y = 74 }
+			tooltip = "claude_apla_circle_ui_avatar_tooltip"
+		}
+
+		instantTextBoxType = {
+			name = "claude_apla_circle_ui_status_label"
+			position = { x = 190 y = 74 }
+			format = left
+			font = "hoi_18"
+			text = "claude_apla_circle_ui_label_status"
+			maxWidth = 215
+			maxHeight = 20
+		}
+
+		instantTextBoxType = {
+			name = "claude_apla_circle_ui_status_value"
+			position = { x = 190 y = 96 }
+			format = left
+			font = "hoi_16mbs"
+			context_aware_text = [GetClaudeAplaCircleStatus]
+			maxWidth = 215
+			maxHeight = 20
+		}
+
+		instantTextBoxType = {
+			name = "claude_apla_circle_ui_action_label"
+			position = { x = 190 y = 126 }
+			format = left
+			font = "hoi_18"
+			text = "claude_apla_circle_ui_label_action"
+			maxWidth = 215
+			maxHeight = 20
+		}
+
+		instantTextBoxType = {
+			name = "claude_apla_circle_ui_action_value"
+			position = { x = 190 y = 148 }
+			format = left
+			font = "hoi_16mbs"
+			context_aware_text = [GetClaudeAplaCircleAction]
+			maxWidth = 215
+			maxHeight = 48
+		}
+
+		instantTextBoxType = {
+			name = "claude_apla_circle_ui_countdown_label"
+			position = { x = 190 y = 200 }
+			format = left
+			font = "hoi_18"
+			text = "claude_apla_circle_ui_label_countdown"
+			maxWidth = 215
+			maxHeight = 20
+		}
+
+		instantTextBoxType = {
+			name = "claude_apla_circle_ui_countdown_value"
+			position = { x = 190 y = 222 }
+			format = left
+			font = "hoi_16mbs"
+			context_aware_text = [GetClaudeAplaCircleCountdown]
+			maxWidth = 215
+			maxHeight = 20
+		}
+
+		instantTextBoxType = {
+			name = "claude_apla_circle_ui_placeholder_note"
+			position = { x = 16 y = 300 }
+			format = center
+			font = "hoi_16mbs"
+			text = "claude_apla_circle_ui_placeholder_note"
+			maxWidth = 388
+			maxHeight = 22
+		}
+	}
+}

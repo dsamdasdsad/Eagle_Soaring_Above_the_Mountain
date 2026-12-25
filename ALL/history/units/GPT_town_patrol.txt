@@ -1,0 +1,7 @@
+division_template = {
+ name = "Town Patrol"
+ regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } }
+}
+units = {
+ division = { name = "Patrol 01" location = 14830 division_template = "Town Patrol" start_equipment_factor = 1 start_experience_factor = 0.65 }
+}

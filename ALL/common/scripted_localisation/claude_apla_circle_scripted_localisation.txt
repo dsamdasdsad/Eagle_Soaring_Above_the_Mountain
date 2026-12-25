@@ -1,0 +1,126 @@
+# Claude: Temporary Authority - core circle scripted localisation.
+# Used by interface/claude_apla_circle_scripted_gui.gui (context_aware_text)
+# and by the Claude-focus tooltip (claude_apla_circle_backend_only_tt).
+# Scope = the focus tree's country (CLD).
+
+# Which Claude action is currently being worked on (step var is kept by
+# claude_apla_circle_events.txt; 0/absent means no active step).
+defined_text = {
+	name = GetClaudeAplaCircleAction
+	text = {
+		trigger = {
+			has_country_flag = claude_apla_circle_running_flag
+			has_variable = claude_apla_circle_step_var
+			check_variable = { var = claude_apla_circle_step_var value = 1 compare = equals }
+		}
+		localization_key = claude_apla_circle_action_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = claude_apla_circle_running_flag
+			has_variable = claude_apla_circle_step_var
+			check_variable = { var = claude_apla_circle_step_var value = 2 compare = equals }
+		}
+		localization_key = claude_apla_circle_action_2
+	}
+	text = {
+		trigger = {
+			has_country_flag = claude_apla_circle_running_flag
+			has_variable = claude_apla_circle_step_var
+			check_variable = { var = claude_apla_circle_step_var value = 3 compare = equals }
+		}
+		localization_key = claude_apla_circle_action_3
+	}
+	text = {
+		trigger = {
+			has_country_flag = claude_apla_circle_running_flag
+			has_variable = claude_apla_circle_step_var
+			check_variable = { var = claude_apla_circle_step_var value = 4 compare = equals }
+		}
+		localization_key = claude_apla_circle_action_4
+	}
+	text = {
+		trigger = {
+			has_country_flag = claude_apla_circle_running_flag
+			has_variable = claude_apla_circle_step_var
+			check_variable = { var = claude_apla_circle_step_var value = 5 compare = equals }
+		}
+		localization_key = claude_apla_circle_action_5
+	}
+	text = {
+		trigger = {
+			has_country_flag = claude_apla_circle_running_flag
+			has_variable = claude_apla_circle_step_var
+			check_variable = { var = claude_apla_circle_step_var value = 6 compare = equals }
+		}
+		localization_key = claude_apla_circle_action_6
+	}
+	text = {
+		localization_key = claude_apla_circle_action_none
+	}
+}
+
+# Start / running / paused / finished state.
+defined_text = {
+	name = GetClaudeAplaCircleStatus
+	text = {
+		trigger = { has_country_flag = claude_apla_circle_running_flag }
+		localization_key = claude_apla_circle_status_running
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_circle_finished_flag }
+		localization_key = claude_apla_circle_status_finished
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_circle_paused_flag }
+		localization_key = claude_apla_circle_status_paused
+	}
+	text = {
+		localization_key = claude_apla_circle_status_idle
+	}
+}
+
+# Text countdown only (no fake continuous progress bar). The timed flag is
+# set to exactly the focus duration in days, so the number matches the cost.
+defined_text = {
+	name = GetClaudeAplaCircleCountdown
+	text = {
+		trigger = {
+			has_country_flag = claude_apla_circle_running_flag
+			has_country_flag = claude_apla_circle_active_flag
+		}
+		localization_key = claude_apla_circle_countdown_running
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_circle_paused_flag }
+		localization_key = claude_apla_circle_countdown_paused
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_circle_finished_flag }
+		localization_key = claude_apla_circle_countdown_finished
+	}
+	text = {
+		localization_key = claude_apla_circle_countdown_idle
+	}
+}
+
+# Text used inside the Claude focuses' custom tooltip. It always states that
+# the player cannot click them and that only Claude itself can advance them.
+defined_text = {
+	name = GetClaudeAplaCircleBackendStatus
+	text = {
+		trigger = { has_country_flag = claude_apla_circle_finished_flag }
+		localization_key = claude_apla_circle_backend_done_tt
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_circle_paused_flag }
+		localization_key = claude_apla_circle_backend_paused_tt
+	}
+	text = {
+		trigger = { has_country_flag = claude_apla_circle_running_flag }
+		localization_key = claude_apla_circle_backend_running_tt
+	}
+	text = {
+		localization_key = claude_apla_circle_backend_waiting_tt
+	}
+}

@@ -1,0 +1,533 @@
+add_namespace = ringfour
+country_event = {
+ id = ringfour.51
+ title = ringfour.41.t
+ desc = ringfour.51.d
+ is_triggered_only = yes
+ option = { name = ringfour.ok }
+}
+country_event = {
+ id = ringfour.52
+ title = ringfour.41.t
+ desc = ringfour.52.d
+ is_triggered_only = yes
+ option = { name = ringfour.ok }
+}
+country_event = {
+ id = ringfour.53
+ title = ringfour.41.t
+ desc = ringfour.53.d
+ is_triggered_only = yes
+ option = { name = ringfour.ok }
+}
+country_event = {
+ id = ringfour.54
+ title = ringfour.41.t
+ desc = ringfour.54.d
+ is_triggered_only = yes
+ option = { name = ringfour.ok }
+}
+country_event = {
+ id = ringfour.1
+ title = ringfour.1.t
+ desc = ringfour.1.d
+ is_triggered_only = yes
+ trigger = { tag = GPT is_ai = no }
+ immediate = { set_country_flag = all4_open goto_province = 14830 log = "FIVE04 MENU 1 [WQX.GetName]" }
+ option = { name = all4_take_1507 trigger = { WQX = { owns_state = 1507 controls_state = 1507 controls_province = 15079 } all4_ready_to_act = yes WQX = { check_variable = { all_towns_unrest > 2 } } } all4_prepare_1507 = yes }
+ option = { name = all4_take_1508 trigger = { WQX = { owns_state = 1508 controls_state = 1508 controls_province = 15080 } all4_ready_to_act = yes WQX = { check_variable = { all_towns_unrest > 2 } } } all4_prepare_1508 = yes }
+ option = { name = all4_take_1509 trigger = { WQX = { owns_state = 1509 controls_state = 1509 controls_province = 15081 } all4_ready_to_act = yes WQX = { check_variable = { all_towns_unrest > 2 } } } all4_prepare_1509 = yes }
+ option = { name = all4_take_1510 trigger = { WQX = { owns_state = 1510 controls_state = 1510 controls_province = 15082 } all4_ready_to_act = yes WQX = { check_variable = { all_towns_unrest > 2 } } } all4_prepare_1510 = yes }
+ option = { name = ringfour.1.wait }
+}
+country_event = {
+ id = ringfour.2
+ title = ringfour.2.t
+ desc = ringfour.2.d
+ is_triggered_only = yes
+ trigger = { tag = GPT is_ai = no }
+ immediate = { set_country_flag = all4_open goto_province = 14830 log = "FIVE04 MENU 2 [WQX.GetName]" }
+ option = { name = all4_from_1507 trigger = { WQX = { owns_state = 1507 controls_state = 1507 controls_province = 15079 } all4_ready_to_act = yes WQX = { check_variable = { all_towns_unrest = 5 } } } set_country_flag = all4_raid all4_prepare_1507 = yes }
+ option = { name = all4_from_1508 trigger = { WQX = { owns_state = 1508 controls_state = 1508 controls_province = 15080 } all4_ready_to_act = yes WQX = { check_variable = { all_towns_unrest = 5 } } } set_country_flag = all4_raid all4_prepare_1508 = yes }
+ option = { name = all4_from_1509 trigger = { WQX = { owns_state = 1509 controls_state = 1509 controls_province = 15081 } all4_ready_to_act = yes WQX = { check_variable = { all_towns_unrest = 5 } } } set_country_flag = all4_raid all4_prepare_1509 = yes }
+ option = { name = all4_from_1510 trigger = { WQX = { owns_state = 1510 controls_state = 1510 controls_province = 15082 } all4_ready_to_act = yes WQX = { check_variable = { all_towns_unrest = 5 } } } set_country_flag = all4_raid all4_prepare_1510 = yes }
+ option = { name = ringfour.1.wait }
+}
+country_event = {
+ id = ringfour.10
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+  if = {
+   limit = { has_country_flag = all4_target_1507 }
+   if = {
+    limit = { tag = GPT is_ai = no has_country_flag = all4_home owns_state = 1503 controls_state = 1503 controls_province = 14830
+ has_war = no has_border_war = no
+ divisions_in_state = { state = 1503 size > 0 }
+ WQX = { has_war = no has_border_war = no } WQX = { owns_state = 1507 controls_state = 1507 controls_province = 15079 }
+     WQX = { divisions_in_state = { state = 1507 size > 0 } }
+     has_country_flag = all4_busy
+     NOT = { has_country_flag = all4_started }
+    }
+    log = "FIVE04 BOTH_IN_PLACE 1507"
+    set_country_flag = { flag = all4_grace days = 3 }
+    set_country_flag = all4_started
+    if = { limit = { has_country_flag = all4_raid } log = "FIVE04 START 1507 vs 1503"
+ start_border_war = {
+  change_state_after_war = no
+  combat_width = 20
+  minimum_duration_in_days = 3
+  attacker = {
+   state = 1507
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.32
+   on_lose = ringfour.31
+   on_cancel = ringfour.33
+  }
+  defender = {
+   state = 1503
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.31
+   on_lose = ringfour.32
+   on_cancel = ringfour.33
+  }
+ } }
+    else = { log = "FIVE04 START 1503 vs 1507"
+ start_border_war = {
+  change_state_after_war = no
+  combat_width = 20
+  minimum_duration_in_days = 3
+  attacker = {
+   state = 1503
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.31
+   on_lose = ringfour.32
+   on_cancel = ringfour.33
+  }
+  defender = {
+   state = 1507
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.32
+   on_lose = ringfour.31
+   on_cancel = ringfour.33
+  }
+ } }
+   }
+   else = { country_event = { id = ringfour.33 } }
+  }
+  if = {
+   limit = { has_country_flag = all4_target_1508 }
+   if = {
+    limit = { tag = GPT is_ai = no has_country_flag = all4_home owns_state = 1503 controls_state = 1503 controls_province = 14830
+ has_war = no has_border_war = no
+ divisions_in_state = { state = 1503 size > 0 }
+ WQX = { has_war = no has_border_war = no } WQX = { owns_state = 1508 controls_state = 1508 controls_province = 15080 }
+     WQX = { divisions_in_state = { state = 1508 size > 0 } }
+     has_country_flag = all4_busy
+     NOT = { has_country_flag = all4_started }
+    }
+    log = "FIVE04 BOTH_IN_PLACE 1508"
+    set_country_flag = { flag = all4_grace days = 3 }
+    set_country_flag = all4_started
+    if = { limit = { has_country_flag = all4_raid } log = "FIVE04 START 1508 vs 1503"
+ start_border_war = {
+  change_state_after_war = no
+  combat_width = 20
+  minimum_duration_in_days = 3
+  attacker = {
+   state = 1508
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.32
+   on_lose = ringfour.31
+   on_cancel = ringfour.33
+  }
+  defender = {
+   state = 1503
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.31
+   on_lose = ringfour.32
+   on_cancel = ringfour.33
+  }
+ } }
+    else = { log = "FIVE04 START 1503 vs 1508"
+ start_border_war = {
+  change_state_after_war = no
+  combat_width = 20
+  minimum_duration_in_days = 3
+  attacker = {
+   state = 1503
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.31
+   on_lose = ringfour.32
+   on_cancel = ringfour.33
+  }
+  defender = {
+   state = 1508
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.32
+   on_lose = ringfour.31
+   on_cancel = ringfour.33
+  }
+ } }
+   }
+   else = { country_event = { id = ringfour.33 } }
+  }
+  if = {
+   limit = { has_country_flag = all4_target_1509 }
+   if = {
+    limit = { tag = GPT is_ai = no has_country_flag = all4_home owns_state = 1503 controls_state = 1503 controls_province = 14830
+ has_war = no has_border_war = no
+ divisions_in_state = { state = 1503 size > 0 }
+ WQX = { has_war = no has_border_war = no } WQX = { owns_state = 1509 controls_state = 1509 controls_province = 15081 }
+     WQX = { divisions_in_state = { state = 1509 size > 0 } }
+     has_country_flag = all4_busy
+     NOT = { has_country_flag = all4_started }
+    }
+    log = "FIVE04 BOTH_IN_PLACE 1509"
+    set_country_flag = { flag = all4_grace days = 3 }
+    set_country_flag = all4_started
+    if = { limit = { has_country_flag = all4_raid } log = "FIVE04 START 1509 vs 1503"
+ start_border_war = {
+  change_state_after_war = no
+  combat_width = 20
+  minimum_duration_in_days = 3
+  attacker = {
+   state = 1509
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.32
+   on_lose = ringfour.31
+   on_cancel = ringfour.33
+  }
+  defender = {
+   state = 1503
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.31
+   on_lose = ringfour.32
+   on_cancel = ringfour.33
+  }
+ } }
+    else = { log = "FIVE04 START 1503 vs 1509"
+ start_border_war = {
+  change_state_after_war = no
+  combat_width = 20
+  minimum_duration_in_days = 3
+  attacker = {
+   state = 1503
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.31
+   on_lose = ringfour.32
+   on_cancel = ringfour.33
+  }
+  defender = {
+   state = 1509
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.32
+   on_lose = ringfour.31
+   on_cancel = ringfour.33
+  }
+ } }
+   }
+   else = { country_event = { id = ringfour.33 } }
+  }
+  if = {
+   limit = { has_country_flag = all4_target_1510 }
+   if = {
+    limit = { tag = GPT is_ai = no has_country_flag = all4_home owns_state = 1503 controls_state = 1503 controls_province = 14830
+ has_war = no has_border_war = no
+ divisions_in_state = { state = 1503 size > 0 }
+ WQX = { has_war = no has_border_war = no } WQX = { owns_state = 1510 controls_state = 1510 controls_province = 15082 }
+     WQX = { divisions_in_state = { state = 1510 size > 0 } }
+     has_country_flag = all4_busy
+     NOT = { has_country_flag = all4_started }
+    }
+    log = "FIVE04 BOTH_IN_PLACE 1510"
+    set_country_flag = { flag = all4_grace days = 3 }
+    set_country_flag = all4_started
+    if = { limit = { has_country_flag = all4_raid } log = "FIVE04 START 1510 vs 1503"
+ start_border_war = {
+  change_state_after_war = no
+  combat_width = 20
+  minimum_duration_in_days = 3
+  attacker = {
+   state = 1510
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.32
+   on_lose = ringfour.31
+   on_cancel = ringfour.33
+  }
+  defender = {
+   state = 1503
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.31
+   on_lose = ringfour.32
+   on_cancel = ringfour.33
+  }
+ } }
+    else = { log = "FIVE04 START 1503 vs 1510"
+ start_border_war = {
+  change_state_after_war = no
+  combat_width = 20
+  minimum_duration_in_days = 3
+  attacker = {
+   state = 1503
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.31
+   on_lose = ringfour.32
+   on_cancel = ringfour.33
+  }
+  defender = {
+   state = 1510
+   num_provinces = 1
+   overlord_fights = no
+   on_win = ringfour.32
+   on_lose = ringfour.31
+   on_cancel = ringfour.33
+  }
+ } }
+   }
+   else = { country_event = { id = ringfour.33 } }
+  }
+ }
+}
+country_event = {
+ id = ringfour.31
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+ log = "FIVE04 CALLBACK won [Root.GetTag]"
+ GPT = {
+  if = {
+   limit = { has_country_flag = all4_busy NOT = { has_country_flag = all4_finishing } }
+   set_country_flag = all4_finishing
+   set_country_flag = all4_won
+   country_event = { id = ringfour.34 hours = 3 }
+  }
+ }
+ }
+}
+country_event = {
+ id = ringfour.32
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+ log = "FIVE04 CALLBACK lost [Root.GetTag]"
+ GPT = {
+  if = {
+   limit = { has_country_flag = all4_busy NOT = { has_country_flag = all4_finishing } }
+   set_country_flag = all4_finishing
+   set_country_flag = all4_lost
+   country_event = { id = ringfour.34 hours = 3 }
+  }
+ }
+ }
+}
+country_event = {
+ id = ringfour.33
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+ log = "FIVE04 CALLBACK cancel [Root.GetTag]"
+ GPT = {
+  if = {
+   limit = { has_country_flag = all4_busy NOT = { has_country_flag = all4_finishing } }
+   set_country_flag = all4_finishing
+   set_country_flag = all4_cancel
+   country_event = { id = ringfour.34 hours = 3 }
+  }
+ }
+ }
+}
+country_event = {
+ id = ringfour.34
+ hidden = yes
+ is_triggered_only = yes
+ immediate = {
+ if = {
+  limit = { has_country_flag = all4_finishing }
+  if = {
+   limit = { has_country_flag = all4_target_1507 }
+   WQX = { delete_unit_template_and_units = { division_template = "Town Guard 1507" disband = no } }
+   if = {
+    limit = { has_country_flag = all4_won NOT = { has_country_flag = all4_raid }
+       owns_state = 1503 controls_state = 1503 controls_province = 14830 WQX = { owns_state = 1507 controls_state = 1507 controls_province = 15079 } has_war = no WQX = { has_war = no } }
+    WQX = {
+ if = {
+  limit = { capital_scope = { state = 1507 } }
+  if = { limit = { owns_state = 1508 controls_state = 1508 controls_province = 15080 } set_capital = { state = 1508 remember_old_capital = no } }
+  else_if = { limit = { owns_state = 1509 controls_state = 1509 controls_province = 15081 } set_capital = { state = 1509 remember_old_capital = no } }
+  else_if = { limit = { owns_state = 1510 controls_state = 1510 controls_province = 15082 } set_capital = { state = 1510 remember_old_capital = no } }
+ }
+}
+    transfer_state = 1507
+    if = {
+     limit = { owns_state = 1507 controls_state = 1507 controls_province = 15079 }
+     log = "FIVE04 TRANSFER_OK 1507 15079"
+     goto_province = 15079
+     country_event = { id = ringfour.51 }
+    }
+    else = { log = "FIVE04 TRANSFER_FAILED 1507" country_event = { id = ringfour.43 } }
+   }
+   else_if = { limit = { has_country_flag = all4_raid has_country_flag = all4_won }
+    WQX = { all_towns_stage_3 = yes } country_event = { id = ringfour.44 } }
+   else_if = { limit = { has_country_flag = all4_lost }
+    WQX = { all_towns_stage_5 = yes }
+    if = { limit = { has_country_flag = all4_raid } country_event = { id = ringfour.45 } }
+    else = { country_event = { id = ringfour.42 } }
+   }
+   else = { country_event = { id = ringfour.43 } }
+   clr_country_flag = all4_target_1507
+  }
+  if = {
+   limit = { has_country_flag = all4_target_1508 }
+   WQX = { delete_unit_template_and_units = { division_template = "Town Guard 1508" disband = no } }
+   if = {
+    limit = { has_country_flag = all4_won NOT = { has_country_flag = all4_raid }
+       owns_state = 1503 controls_state = 1503 controls_province = 14830 WQX = { owns_state = 1508 controls_state = 1508 controls_province = 15080 } has_war = no WQX = { has_war = no } }
+    WQX = {
+ if = {
+  limit = { capital_scope = { state = 1508 } }
+  if = { limit = { owns_state = 1507 controls_state = 1507 controls_province = 15079 } set_capital = { state = 1507 remember_old_capital = no } }
+  else_if = { limit = { owns_state = 1509 controls_state = 1509 controls_province = 15081 } set_capital = { state = 1509 remember_old_capital = no } }
+  else_if = { limit = { owns_state = 1510 controls_state = 1510 controls_province = 15082 } set_capital = { state = 1510 remember_old_capital = no } }
+ }
+}
+    transfer_state = 1508
+    if = {
+     limit = { owns_state = 1508 controls_state = 1508 controls_province = 15080 }
+     log = "FIVE04 TRANSFER_OK 1508 15080"
+     goto_province = 15080
+     country_event = { id = ringfour.52 }
+    }
+    else = { log = "FIVE04 TRANSFER_FAILED 1508" country_event = { id = ringfour.43 } }
+   }
+   else_if = { limit = { has_country_flag = all4_raid has_country_flag = all4_won }
+    WQX = { all_towns_stage_3 = yes } country_event = { id = ringfour.44 } }
+   else_if = { limit = { has_country_flag = all4_lost }
+    WQX = { all_towns_stage_5 = yes }
+    if = { limit = { has_country_flag = all4_raid } country_event = { id = ringfour.45 } }
+    else = { country_event = { id = ringfour.42 } }
+   }
+   else = { country_event = { id = ringfour.43 } }
+   clr_country_flag = all4_target_1508
+  }
+  if = {
+   limit = { has_country_flag = all4_target_1509 }
+   WQX = { delete_unit_template_and_units = { division_template = "Town Guard 1509" disband = no } }
+   if = {
+    limit = { has_country_flag = all4_won NOT = { has_country_flag = all4_raid }
+       owns_state = 1503 controls_state = 1503 controls_province = 14830 WQX = { owns_state = 1509 controls_state = 1509 controls_province = 15081 } has_war = no WQX = { has_war = no } }
+    WQX = {
+ if = {
+  limit = { capital_scope = { state = 1509 } }
+  if = { limit = { owns_state = 1507 controls_state = 1507 controls_province = 15079 } set_capital = { state = 1507 remember_old_capital = no } }
+  else_if = { limit = { owns_state = 1508 controls_state = 1508 controls_province = 15080 } set_capital = { state = 1508 remember_old_capital = no } }
+  else_if = { limit = { owns_state = 1510 controls_state = 1510 controls_province = 15082 } set_capital = { state = 1510 remember_old_capital = no } }
+ }
+}
+    transfer_state = 1509
+    if = {
+     limit = { owns_state = 1509 controls_state = 1509 controls_province = 15081 }
+     log = "FIVE04 TRANSFER_OK 1509 15081"
+     goto_province = 15081
+     country_event = { id = ringfour.53 }
+    }
+    else = { log = "FIVE04 TRANSFER_FAILED 1509" country_event = { id = ringfour.43 } }
+   }
+   else_if = { limit = { has_country_flag = all4_raid has_country_flag = all4_won }
+    WQX = { all_towns_stage_3 = yes } country_event = { id = ringfour.44 } }
+   else_if = { limit = { has_country_flag = all4_lost }
+    WQX = { all_towns_stage_5 = yes }
+    if = { limit = { has_country_flag = all4_raid } country_event = { id = ringfour.45 } }
+    else = { country_event = { id = ringfour.42 } }
+   }
+   else = { country_event = { id = ringfour.43 } }
+   clr_country_flag = all4_target_1509
+  }
+  if = {
+   limit = { has_country_flag = all4_target_1510 }
+   WQX = { delete_unit_template_and_units = { division_template = "Town Guard 1510" disband = no } }
+   if = {
+    limit = { has_country_flag = all4_won NOT = { has_country_flag = all4_raid }
+       owns_state = 1503 controls_state = 1503 controls_province = 14830 WQX = { owns_state = 1510 controls_state = 1510 controls_province = 15082 } has_war = no WQX = { has_war = no } }
+    WQX = {
+ if = {
+  limit = { capital_scope = { state = 1510 } }
+  if = { limit = { owns_state = 1507 controls_state = 1507 controls_province = 15079 } set_capital = { state = 1507 remember_old_capital = no } }
+  else_if = { limit = { owns_state = 1508 controls_state = 1508 controls_province = 15080 } set_capital = { state = 1508 remember_old_capital = no } }
+  else_if = { limit = { owns_state = 1509 controls_state = 1509 controls_province = 15081 } set_capital = { state = 1509 remember_old_capital = no } }
+ }
+}
+    transfer_state = 1510
+    if = {
+     limit = { owns_state = 1510 controls_state = 1510 controls_province = 15082 }
+     log = "FIVE04 TRANSFER_OK 1510 15082"
+     goto_province = 15082
+     country_event = { id = ringfour.54 }
+    }
+    else = { log = "FIVE04 TRANSFER_FAILED 1510" country_event = { id = ringfour.43 } }
+   }
+   else_if = { limit = { has_country_flag = all4_raid has_country_flag = all4_won }
+    WQX = { all_towns_stage_3 = yes } country_event = { id = ringfour.44 } }
+   else_if = { limit = { has_country_flag = all4_lost }
+    WQX = { all_towns_stage_5 = yes }
+    if = { limit = { has_country_flag = all4_raid } country_event = { id = ringfour.45 } }
+    else = { country_event = { id = ringfour.42 } }
+   }
+   else = { country_event = { id = ringfour.43 } }
+   clr_country_flag = all4_target_1510
+  }
+  clr_country_flag = all4_busy
+  clr_country_flag = all4_grace
+  clr_country_flag = all4_started
+  clr_country_flag = all4_finishing
+  clr_country_flag = all4_won
+  clr_country_flag = all4_lost
+  clr_country_flag = all4_cancel
+  clr_country_flag = all4_raid
+  log = "FIVE04 SETTLED GPT=[?num_owned_states] WQX=[?WQX.num_owned_states]"
+ }
+ }
+}
+country_event = {
+ id = ringfour.42
+ title = ringfour.42.t
+ desc = ringfour.42.d
+ is_triggered_only = yes
+ option = { name = ringfour.ok }
+}
+country_event = {
+ id = ringfour.43
+ title = ringfour.43.t
+ desc = ringfour.43.d
+ is_triggered_only = yes
+ option = { name = ringfour.ok }
+}
+country_event = {
+ id = ringfour.44
+ title = ringfour.44.t
+ desc = ringfour.44.d
+ is_triggered_only = yes
+ option = { name = ringfour.ok }
+}
+country_event = {
+ id = ringfour.45
+ title = ringfour.45.t
+ desc = ringfour.45.d
+ is_triggered_only = yes
+ option = { name = ringfour.ok }
+}

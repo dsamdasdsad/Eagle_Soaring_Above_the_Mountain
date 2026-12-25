@@ -1,0 +1,5 @@
+WQX = "countries/ALL_WQX.txt"
+GPT = "countries/ALL_GPT.txt"
+RND = "countries/ALL_RND.txt"
+
+MSX = "countries/ALL_MSX.txt"

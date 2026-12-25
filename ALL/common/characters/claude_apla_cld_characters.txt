@@ -1,0 +1,13 @@
+# Claude: Temporary Authority - Claude character.
+# The supplied Dario Amodei portrait is bound through interface/claude_apla_art.gfx
+# (GFX_claude_apla_leader_portrait, 156x210 DDS).
+characters = {
+	claude_apla_claude = {
+		# name comes from localisation key claude_apla_claude
+		portraits = {
+			civilian = {
+				large = GFX_claude_apla_leader_portrait
+			}
+		}
+	}
+}

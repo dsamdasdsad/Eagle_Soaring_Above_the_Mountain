@@ -1,0 +1,305 @@
+# Claude: Temporary Authority - core circle event chain.
+# Namespace is deliberately claude_apla_circle (NOT the phase-1 claude_apla
+# namespace and NOT the takeover namespace).
+#
+# claude_apla_circle.1  hidden, is_triggered_only: pick and start the next
+#                       Claude focus (sets the unique state flag/var, shine,
+#                       timed flag and queues the completion event).
+# claude_apla_circle.2  hidden, is_triggered_only: fires after the focus
+#                       duration; verifies the shine and completes that REAL
+#                       focus with a side message whose originator is the Claude
+#                       character, then queues .1 for the next step. No shine ->
+#                       safe pause.
+# claude_apla_circle.10 visible, is_triggered_only: "北方风险评估" action log
+#                       fired when Claude itself completes D. It explicitly says
+#                       this is Claude's own proposal, no war starts automatically,
+#                       and North's own content owns the player's final boundary
+#                       approval. Once-only via a country flag.
+# claude_apla_circle.11 visible, is_triggered_only: "拒绝并不等于关闭" action
+#                       log. Fires only when human review actually changes the
+#                       reward of E (the reviewed branch), NOT when the player
+#                       merely clicks the human-review focus. References the
+#                       main plot's event seven and lists the real modified
+#                       benefits. Once-only via a country flag.
+# claude_apla_circle.12 visible, is_triggered_only: corresponding "emergency
+#                       standards continue" text for the no-review branch of E
+#                       (optional companion required by the narrative brief).
+#                       Real benefits listed; once-only via a country flag.
+#
+# Focus durations live in common/scripted_effects/claude_apla_circle_scripted_effects.txt
+# (scripted effects take no arguments in HOI4, so each Claude focus has its own
+# start effect there). Durations must mirror the focus cost weeks:
+#   14 days == 2 weeks, 21 days == 3 weeks, 28 days == 4 weeks.
+
+add_namespace = claude_apla_circle
+
+country_event = {
+	id = claude_apla_circle.1
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = CLD
+		has_country_flag = claude_apla_circle_running_flag
+		NOT = { has_country_flag = claude_apla_circle_finished_flag }
+	}
+
+	immediate = {
+		# Never start a second focus while one of ours is still shining.
+		if = {
+			limit = {
+				OR = {
+					has_shine_effect_on_focus = claude_apla_cc_continuity_institution
+					has_shine_effect_on_focus = claude_apla_cc_integrate_dispatch_records
+					has_shine_effect_on_focus = claude_apla_cc_propose_compute_budget
+					has_shine_effect_on_focus = claude_apla_cc_northern_risk_assessment
+					has_shine_effect_on_focus = claude_apla_cc_unify_execution_standards
+					has_shine_effect_on_focus = claude_apla_cc_renew_authorization_request
+				}
+			}
+			# Already working. Do not disturb and do not queue anything new.
+			set_country_flag = claude_apla_circle_running_flag
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = claude_apla_cc_continuity_institution }
+			}
+			claude_apla_circle_start_continuity_effect = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = claude_apla_cc_integrate_dispatch_records }
+			}
+			claude_apla_circle_start_dispatch_effect = yes
+		}
+		else_if = {
+			# Third and fourth Claude actions are interchangeable in the chain.
+			# Preference:
+			#   human review on + budget NOT approved     -> budget proposal first
+			#   otherwise (military oath set OR budget approved) -> northern risk first
+			#   otherwise (no review, no oath, no budget) -> budget proposal first
+			limit = {
+				NOT = { has_completed_focus = claude_apla_cc_propose_compute_budget }
+				NOT = { has_completed_focus = claude_apla_cc_northern_risk_assessment }
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							has_country_flag = claude_apla_human_review_enabled_flag
+							NOT = { has_country_flag = claude_apla_compute_budget_approved_flag }
+						}
+						AND = {
+							NOT = { has_country_flag = claude_apla_human_review_enabled_flag }
+							NOT = { has_country_flag = claude_apla_military_oath_set_flag }
+							NOT = { has_country_flag = claude_apla_compute_budget_approved_flag }
+						}
+					}
+				}
+				claude_apla_circle_start_budget_effect = yes
+			}
+			else = {
+				claude_apla_circle_start_north_effect = yes
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = claude_apla_cc_propose_compute_budget }
+			}
+			claude_apla_circle_start_budget_effect = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = claude_apla_cc_northern_risk_assessment }
+			}
+			claude_apla_circle_start_north_effect = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = claude_apla_cc_unify_execution_standards }
+			}
+			claude_apla_circle_start_execution_effect = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { has_completed_focus = claude_apla_cc_renew_authorization_request }
+			}
+			claude_apla_circle_start_renewal_effect = yes
+		}
+		else = {
+			# All six are completed. Nothing left to pick: stop cleanly.
+			clr_country_flag = claude_apla_circle_running_flag
+			clr_country_flag = claude_apla_circle_active_flag
+			set_country_flag = claude_apla_circle_finished_flag
+			set_variable = {
+				var = claude_apla_circle_step_var
+				value = 0
+			}
+		}
+	}
+}
+
+country_event = {
+	id = claude_apla_circle.2
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = CLD
+		has_country_flag = claude_apla_circle_running_flag
+	}
+
+	immediate = {
+		if = {
+			limit = { has_shine_effect_on_focus = claude_apla_cc_continuity_institution }
+			complete_national_focus = {
+				focus = claude_apla_cc_continuity_institution
+				use_side_message = yes
+				originator_name = claude_apla_claude
+			}
+			clr_country_flag = claude_apla_circle_active_flag
+			country_event = { id = claude_apla_circle.1 }
+		}
+		else_if = {
+			limit = { has_shine_effect_on_focus = claude_apla_cc_integrate_dispatch_records }
+			complete_national_focus = {
+				focus = claude_apla_cc_integrate_dispatch_records
+				use_side_message = yes
+				originator_name = claude_apla_claude
+			}
+			clr_country_flag = claude_apla_circle_active_flag
+			country_event = { id = claude_apla_circle.1 }
+		}
+		else_if = {
+			limit = { has_shine_effect_on_focus = claude_apla_cc_propose_compute_budget }
+			complete_national_focus = {
+				focus = claude_apla_cc_propose_compute_budget
+				use_side_message = yes
+				originator_name = claude_apla_claude
+			}
+			clr_country_flag = claude_apla_circle_active_flag
+			country_event = { id = claude_apla_circle.1 }
+		}
+		else_if = {
+			limit = { has_shine_effect_on_focus = claude_apla_cc_northern_risk_assessment }
+			complete_national_focus = {
+				focus = claude_apla_cc_northern_risk_assessment
+				use_side_message = yes
+				originator_name = claude_apla_claude
+			}
+			clr_country_flag = claude_apla_circle_active_flag
+			country_event = { id = claude_apla_circle.1 }
+		}
+		else_if = {
+			limit = { has_shine_effect_on_focus = claude_apla_cc_unify_execution_standards }
+			complete_national_focus = {
+				focus = claude_apla_cc_unify_execution_standards
+				use_side_message = yes
+				originator_name = claude_apla_claude
+			}
+			clr_country_flag = claude_apla_circle_active_flag
+			country_event = { id = claude_apla_circle.1 }
+		}
+		else_if = {
+			limit = { has_shine_effect_on_focus = claude_apla_cc_renew_authorization_request }
+			complete_national_focus = {
+				focus = claude_apla_cc_renew_authorization_request
+				use_side_message = yes
+				originator_name = claude_apla_claude
+			}
+			clr_country_flag = claude_apla_circle_active_flag
+			country_event = { id = claude_apla_circle.1 }
+		}
+		else = {
+			# Scheduled completion with no matching shine: stop instead of
+			# re-queueing forever. No focus is completed here.
+			clr_country_flag = claude_apla_circle_running_flag
+			clr_country_flag = claude_apla_circle_active_flag
+			set_country_flag = claude_apla_circle_paused_flag
+			set_variable = {
+				var = claude_apla_circle_step_var
+				value = 0
+			}
+		}
+	}
+}
+
+# --- visible action logs (do not affect the chain; no new tree nodes) --------
+
+# Fired by the completion reward of claude_apla_cc_northern_risk_assessment.
+# Says clearly that this is Claude's own proposed action and no war begins
+# automatically; the North module owns the player's final boundary approval.
+country_event = {
+	id = claude_apla_circle.10
+	title = claude_apla_circle_north_event_title
+	desc = claude_apla_circle_north_event_desc
+	picture = GFX_generic_meeting_room
+	is_triggered_only = yes
+
+	trigger = {
+		tag = CLD
+		has_country_flag = claude_apla_northern_risk_assessed_flag
+		NOT = { has_country_flag = claude_apla_circle_north_event_shown_flag }
+	}
+
+	immediate = {
+		# Guarantee the log is shown only once.
+		set_country_flag = claude_apla_circle_north_event_shown_flag
+	}
+
+	option = {
+		name = claude_apla_circle_north_event_option
+	}
+}
+
+# Fired only from E's reviewed reward branch: human review has actually
+# changed the reward/execution standards of E. Matches the main plot's event
+# seven "拒绝并不等于关闭": the rejected/changed thing is a recommendation,
+# not the whole system.
+country_event = {
+	id = claude_apla_circle.11
+	title = claude_apla_circle_refusal_event_title
+	desc = claude_apla_circle_refusal_event_desc
+	picture = GFX_Continental_Congress
+	is_triggered_only = yes
+
+	trigger = {
+		tag = CLD
+		has_country_flag = claude_apla_circle_oversight_changed_execution_flag
+		NOT = { has_country_flag = claude_apla_circle_oversight_event_shown_flag }
+	}
+
+	immediate = {
+		# Guarantee the log is shown only once.
+		set_country_flag = claude_apla_circle_oversight_event_shown_flag
+	}
+
+	option = {
+		name = claude_apla_circle_refusal_event_option
+	}
+}
+
+# Companion text for the no-review branch of E: emergency standards continue.
+# It does not claim that a veto happened; it states what actually happened.
+country_event = {
+	id = claude_apla_circle.12
+	title = claude_apla_circle_emergency_event_title
+	desc = claude_apla_circle_emergency_event_desc
+	picture = GFX_PRC_factory
+	is_triggered_only = yes
+
+	trigger = {
+		tag = CLD
+		has_country_flag = claude_apla_circle_rapid_execution_active_flag
+		NOT = { has_country_flag = claude_apla_circle_rapid_event_shown_flag }
+	}
+
+	immediate = {
+		# Guarantee the log is shown only once.
+		set_country_flag = claude_apla_circle_rapid_event_shown_flag
+	}
+
+	option = {
+		name = claude_apla_circle_emergency_event_option
+	}
+}

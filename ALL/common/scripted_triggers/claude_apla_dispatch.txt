@@ -1,0 +1,13 @@
+claude_apla_dispatch_player = {
+	is_ai = no
+	USA_is_civil_war_faction = yes
+	NOT = { tag = USB }
+	NOT = { tag = USC }
+	NOT = { country_exists = CLD }
+	NOT = { has_country_flag = claude_apla_takeover_complete_flag }
+}
+claude_apla_dispatch_free = {
+	claude_apla_dispatch_player = yes
+	NOT = { has_global_flag = claude_apla_dispatch_claimed }
+	NOT = { has_country_flag = claude_apla_takeover_started_flag }
+}

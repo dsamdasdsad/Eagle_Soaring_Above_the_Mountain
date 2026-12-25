@@ -1,0 +1,26 @@
+all_towns_stage_1 = {
+ set_variable = { all_towns_unrest = 1 }
+ set_cosmetic_tag = WQX_stage_1
+ log = "ALL_TOWNS stage 1 [WQX.GetName]"
+}
+all_towns_stage_2 = {
+ set_variable = { all_towns_unrest = 2 }
+ set_cosmetic_tag = WQX_stage_2
+ log = "ALL_TOWNS stage 2 [WQX.GetName]"
+}
+all_towns_stage_3 = {
+ set_variable = { all_towns_unrest = 3 }
+ set_cosmetic_tag = WQX_stage_3
+ log = "ALL_TOWNS stage 3 [WQX.GetName]"
+}
+all_towns_stage_4 = {
+ set_variable = { all_towns_unrest = 4 }
+ set_cosmetic_tag = WQX_stage_4
+ log = "ALL_TOWNS stage 4 [WQX.GetName]"
+}
+all_towns_stage_5 = {
+ set_variable = { all_towns_unrest = 5 }
+ set_cosmetic_tag = WQX_stage_5
+ log = "ALL_TOWNS stage 5 [WQX.GetName]"
+}
+

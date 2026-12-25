@@ -1,0 +1,214 @@
+add_namespace = claude_apla_switchboard
+
+country_event = {
+	id = claude_apla_switchboard.1
+
+	title = claude_apla_switchboard.1.t
+	desc = claude_apla_switchboard.1.d
+	picture = GFX_claude_apla_switchboard_call
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	fire_only_once = yes
+	option = {
+		name = claude_apla_switchboard_on
+		set_country_flag = claude_apla_switchboard_human
+		clr_country_flag = claude_apla_switchboard_hidden
+
+		country_event = { id = claude_apla_switchboard.2 }
+	}
+	option = {
+		name = claude_apla_switchboard_off
+		clr_country_flag = claude_apla_switchboard_human
+		clr_country_flag = claude_apla_switchboard_hidden
+
+		country_event = { id = claude_apla_switchboard.3 }
+	}
+}
+
+country_event = {
+	id = claude_apla_switchboard.2
+
+	title = claude_apla_switchboard.2.t
+	desc = claude_apla_switchboard.2.d
+	picture = GFX_claude_apla_switchboard_call
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_switchboard_status
+		country_event = { id = claude_apla_switchboard.4 }
+	}
+	option = {
+		name = claude_apla_switchboard_story
+		country_event = { id = claude_apla_switchboard.5 }
+	}
+	option = {
+		name = claude_apla_switchboard_change
+		country_event = { id = claude_apla_switchboard.6 }
+	}
+	option = {
+		name = claude_apla_switchboard_bye
+	}
+}
+
+country_event = {
+	id = claude_apla_switchboard.3
+
+	title = claude_apla_switchboard.3.t
+	desc = claude_apla_switchboard.3.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_switchboard_status
+		country_event = { id = claude_apla_switchboard.4 }
+	}
+	option = {
+		name = claude_apla_switchboard_story
+		country_event = { id = claude_apla_switchboard.5 }
+	}
+	option = {
+		name = claude_apla_switchboard_change
+		country_event = { id = claude_apla_switchboard.6 }
+	}
+	option = {
+		name = claude_apla_switchboard_bye
+	}
+}
+
+country_event = {
+	id = claude_apla_switchboard.4
+
+	title = claude_apla_switchboard.4.t
+	desc = claude_apla_switchboard.4.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_grid_line
+		trigger = { claude_apla_grid_live = yes }
+		claude_apla_grid_open_line = yes
+	}
+	option = {
+		name = claude_apla_switchboard_back
+		if = {
+				limit = { has_country_flag = claude_apla_switchboard_human }
+				country_event = { id = claude_apla_switchboard.2 }
+			}
+			else = { country_event = { id = claude_apla_switchboard.3 } }
+	}
+	option = {
+		name = claude_apla_switchboard_bye
+	}
+}
+
+country_event = {
+	id = claude_apla_switchboard.5
+
+	title = claude_apla_switchboard.5.t
+	desc = claude_apla_switchboard.5.d
+	picture = GFX_SOV_empty_office
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_switchboard_recording
+		trigger = { has_country_flag = claude_apla_switchboard_human }
+		country_event = { id = claude_apla_switchboard.7 }
+	}
+	option = {
+		name = claude_apla_switchboard_back
+		if = {
+				limit = { has_country_flag = claude_apla_switchboard_human }
+				country_event = { id = claude_apla_switchboard.2 }
+			}
+			else = { country_event = { id = claude_apla_switchboard.3 } }
+	}
+	option = {
+		name = claude_apla_switchboard_bye
+	}
+}
+
+country_event = {
+	id = claude_apla_switchboard.6
+
+	title = claude_apla_switchboard.6.t
+	desc = claude_apla_switchboard.6.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag }
+	option = {
+		name = claude_apla_switchboard_on
+		set_country_flag = claude_apla_switchboard_human
+		clr_country_flag = claude_apla_switchboard_hidden
+
+		country_event = { id = claude_apla_switchboard.2 }
+	}
+	option = {
+		name = claude_apla_switchboard_off
+		clr_country_flag = claude_apla_switchboard_human
+		clr_country_flag = claude_apla_switchboard_hidden
+
+		country_event = { id = claude_apla_switchboard.3 }
+	}
+	option = {
+		name = claude_apla_switchboard_hide
+		set_country_flag = claude_apla_switchboard_hidden
+	}
+	option = {
+		name = claude_apla_switchboard_bye
+	}
+}
+
+country_event = {
+	id = claude_apla_switchboard.7
+	title = claude_apla_switchboard.7.t
+	desc = claude_apla_switchboard.7.d
+	picture = GFX_claude_apla_switchboard_call
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			AND = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag has_country_flag = claude_apla_switchboard_human }
+
+		}
+	}
+
+	option = { name = claude_apla_switchboard.7.a country_event = { id = claude_apla_switchboard.8 } }
+	option = { name = claude_apla_switchboard.7.b country_event = { id = claude_apla_switchboard.9 } }
+}
+
+country_event = {
+	id = claude_apla_switchboard.8
+	title = claude_apla_switchboard.8.t
+	desc = claude_apla_switchboard.8.d
+	picture = GFX_claude_apla_switchboard_call
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			AND = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag has_country_flag = claude_apla_switchboard_human }
+
+		}
+	}
+
+	option = { name = claude_apla_switchboard_recording_end trigger = { tag = CLD } country_event = { id = claude_apla_switchboard.2 } }
+	option = { name = claude_apla_switchboard_recording_close trigger = { tag = CLD } }
+
+	
+}
+
+country_event = {
+	id = claude_apla_switchboard.9
+	title = claude_apla_switchboard.9.t
+	desc = claude_apla_switchboard.9.d
+	picture = GFX_claude_apla_switchboard_call
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			AND = { tag = CLD is_ai = no has_country_flag = claude_apla_takeover_complete_flag has_country_flag = claude_apla_switchboard_human }
+
+		}
+	}
+
+	option = { name = claude_apla_switchboard_recording_end trigger = { tag = CLD } country_event = { id = claude_apla_switchboard.2 } }
+	option = { name = claude_apla_switchboard_recording_close trigger = { tag = CLD } }
+
+	
+}

@@ -1,0 +1,19 @@
+claude_apla_dispatch_category = {
+	icon = generic_political_discourse
+	priority = 39
+	visible = {
+		is_ai = no
+		OR = {
+			claude_apla_dispatch_player = yes
+			AND = {
+				tag = CLD
+				OR = {
+					has_country_flag = claude_apla_takeover_complete_flag
+					has_country_flag = claude_apla_receipt_wait
+					has_country_flag = claude_apla_receipt_failed
+				}
+				# Cabinet contact remains available throughout CLD play.
+			}
+		}
+	}
+}

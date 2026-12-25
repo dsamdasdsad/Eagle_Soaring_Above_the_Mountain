@@ -1,0 +1,1 @@
+state = { id = 1505 name = "TEAM_RND" manpower = 1000 state_category = town history = { owner = RND controller = MSX add_core_of = USA add_core_of = RND victory_points = { 13678 1 } buildings = { infrastructure = 4 } } provinces = { 13678 } }

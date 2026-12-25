@@ -1,0 +1,14 @@
+# Generated from the installed TFR.
+/common/bookmarks/TFR_the_fire_rises.txt
+/history/states/1036-Seattle.txt
+/history/states/1134-Des Moines.txt
+/map/buildings.txt
+/map/definition.csv
+/map/provinces.bmp
+/map/railways.txt
+/map/strategicregions/198-Midwest.txt
+/map/unitstacks.txt
+__pycache__/
+*.pyc
+*.log
+*.hoi4

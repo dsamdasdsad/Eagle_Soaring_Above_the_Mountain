@@ -1,0 +1,7 @@
+claude_apla_charter_category = {
+	icon = generic_political_discourse
+	priority = 38
+	allowed = { original_tag = CLD }
+	visible_when_empty = yes
+	visible = { tag = CLD is_ai = no has_variable = claude_apla_charter_local }
+}

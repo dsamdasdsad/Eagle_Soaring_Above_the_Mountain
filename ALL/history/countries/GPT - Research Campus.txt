@@ -1,0 +1,11 @@
+capital = 1504
+set_politics = { ruling_party = social_liberal elections_allowed = no }
+set_popularities = { social_liberal = 100 }
+create_country_leader = { name = "TEAM_GPT" ideology = centrist expire = "2099.1.1" traits = { } }
+
+GPT = {
+ log = "TEAMTEST HISTORY GPT [GetDateText] states=[?num_owned_states]"
+ if = { limit = { is_government_in_exile = yes } log = "TEAMTEST HISTORY GPT EXILED" }
+ if = { limit = { NOT = { any_owned_state = { always = yes } } } log = "TEAMTEST HISTORY GPT ZERO" }
+ if = { limit = { is_ai = no } log = "TEAMTEST HISTORY GPT HUMAN" }
+ }

@@ -1,0 +1,130 @@
+# Claude: Temporary Authority - North phase loop.
+# on_daily_CLD is a tag-specific vanilla on_action pattern
+# (vanilla 00_on_actions.txt uses on_daily_GER / on_daily_SWE;
+# TFR uses on_weekly_APA for the same tag-specific pattern).
+# North owns only claude_apla_north_* files.
+on_actions = {
+	on_daily_CLD = {
+		effect = {
+			# Fourteen-day preparation: a timed country flag replaces a scheduled
+			# country_event, so cancelling cannot leave a stale hidden .2 behind.
+			if = {
+				limit = {
+					tag = CLD
+					has_country_flag = claude_apla_north_pending_flag
+					has_country_flag = claude_apla_north_prep_flag
+					NOT = {
+						has_country_flag = claude_apla_north_prep_timer_flag
+					}
+					NOT = {
+						has_country_flag = claude_apla_north_started_flag
+					}
+					NOT = {
+						has_country_flag = claude_apla_north_completed_flag
+					}
+				}
+				country_event = {
+					id = claude_apla_north.2
+				}
+			}
+
+			# Completion detection: only this operation's marked target countries
+			# and objective states. It never requires the whole American civil war
+			# or the world to be at peace.
+			if = {
+				limit = {
+					tag = CLD
+					has_country_flag = claude_apla_north_started_flag
+					has_country_flag = claude_apla_north_has_targets_flag
+					NOT = {
+						has_country_flag = claude_apla_north_completed_flag
+					}
+					any_state = {
+						has_state_flag = claude_apla_north_objective_state_flag
+					}
+				}
+				# Evidence 1: formal territorial settlement. All objective states are owned
+				# by CLD, even if a target country is still at war / the wider war continues.
+				if = {
+					limit = {
+						NOT = {
+							any_state = {
+								has_state_flag = claude_apla_north_objective_state_flag
+								NOT = {
+									is_owned_by = CLD
+								}
+							}
+						}
+					}
+					set_country_flag = claude_apla_north_completed_flag
+					set_country_flag = claude_apla_north_outcome_success_flag
+					country_event = {
+						id = claude_apla_north.4
+					}
+				}
+				# Evidence 2: local military victory. All objective states are controlled by
+				# CLD and every still-existing marked opponent has capitulated. has_war_with
+				# may persist until a nationwide peace; this does not force peace or annexation.
+				else_if = {
+					limit = {
+						NOT = {
+							any_state = {
+								has_state_flag = claude_apla_north_objective_state_flag
+								NOT = {
+									is_controlled_by = CLD
+								}
+							}
+						}
+						NOT = {
+							any_other_country = {
+								has_country_flag = claude_apla_north_target_flag
+								NOT = {
+									has_capitulated = yes
+								}
+							}
+						}
+					}
+					set_country_flag = claude_apla_north_completed_flag
+					set_country_flag = claude_apla_north_outcome_military_victory_flag
+					country_event = {
+						id = claude_apla_north.4
+					}
+				}
+				# Otherwise, only after the target wars have actually ended: partial/failed.
+				else_if = {
+					limit = {
+						NOT = {
+							any_other_country = {
+								has_country_flag = claude_apla_north_target_flag
+								has_war_with = ROOT
+							}
+						}
+					}
+					set_country_flag = claude_apla_north_completed_flag
+					set_country_flag = claude_apla_north_outcome_setback_flag
+					if = {
+						limit = {
+							OR = {
+								any_state = {
+									has_state_flag = claude_apla_north_objective_state_flag
+									is_owned_by = CLD
+								}
+								any_state = {
+									has_state_flag = claude_apla_north_objective_state_flag
+									is_controlled_by = CLD
+								}
+							}
+						}
+						set_country_flag = claude_apla_north_outcome_partial_flag
+					}
+					else = {
+						set_country_flag = claude_apla_north_outcome_failed_flag
+					}
+					country_event = {
+						id = claude_apla_north.5
+					}
+				}
+			}
+		}
+	}
+}

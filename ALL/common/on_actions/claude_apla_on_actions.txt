@@ -1,0 +1,63 @@
+# Claude: Temporary Authority - Phase 1 additive on_actions hooks.
+# on_daily_APA is a tag-specific vanilla on_action (vanilla 00_on_actions.txt
+# uses on_daily_GER / on_daily_SWE; TFR uses on_weekly_APA for the same tag pattern); it runs in APA country scope.
+on_actions = {
+	on_daily_APA = {
+		effect = {
+			# One-time introduction: only after TFR sets its civil-war global flag
+			# and the APA country exists. Both a global flag and a country flag
+			# prevent a replay if the country is recreated later.
+			if = {
+				limit = {
+					tag = APA
+					is_ai = no
+					has_global_flag = USA_american_civil_war_global
+					NOT = {
+						has_global_flag = USA_american_civil_war_over_global
+					}
+					country_exists = APA
+					NOT = { has_global_flag = claude_apla_dispatch_claimed }
+					NOT = {
+						has_global_flag = claude_apla_intro_fired_global
+					}
+					NOT = {
+						has_country_flag = claude_apla_intro_fired_flag
+					}
+				}
+				set_global_flag = claude_apla_intro_fired_global
+				set_country_flag = claude_apla_intro_fired_flag
+				country_event = {
+					id = claude_apla.1
+				}
+			}
+
+			# One-time identity event: ledger is public and influence is mid-tier.
+			if = {
+				limit = {
+					tag = APA
+					is_ai = no
+					country_exists = APA
+					NOT = { has_global_flag = claude_apla_dispatch_claimed }
+					has_country_flag = claude_apla_cooperation_open_flag
+					has_country_flag = claude_apla_ledger_published_flag
+					NOT = {
+						has_global_flag = claude_apla_event3_fired_global
+					}
+					NOT = {
+						has_country_flag = claude_apla_event3_fired_flag
+					}
+					check_variable = {
+						var = claude_apla_influence_var
+						value = 50
+						compare = greater_than_or_equals
+					}
+				}
+				set_global_flag = claude_apla_event3_fired_global
+				set_country_flag = claude_apla_event3_fired_flag
+				country_event = {
+					id = claude_apla.3
+				}
+			}
+		}
+	}
+}

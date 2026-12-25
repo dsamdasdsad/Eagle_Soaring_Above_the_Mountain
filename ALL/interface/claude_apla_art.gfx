@@ -1,0 +1,153 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_claude_apla_switchboard_leader"
+		texturefile = "gfx/leaders/CLD/claude_apla_dario.dds"
+	}
+	spriteType = {
+		name = "GFX_claude_apla_switchboard_face"
+		texturefile = "gfx/interface/claude_apla/claude_apla_switchboard_face.dds"
+	}
+	spriteType = {
+		name = "GFX_claude_apla_switchboard_circle"
+		texturefile = "gfx/interface/claude_apla/claude_apla_switchboard_circle.dds"
+	}
+	spriteType = {
+		name = "GFX_claude_apla_switchboard_call"
+		texturefile = "gfx/interface/claude_apla/claude_apla_switchboard_call.dds"
+	}
+
+
+	# Claude: Temporary Authority - original art GFX bindings.
+	# All texturefile paths below are mod-owned files in this mod (see docs/ART_MANIFEST.json).
+	# Focus shine sprites follow the base-game goals_shine.gfx generic pattern and
+	# reference the existing base-game shine_overlay.dds and the same effectFile path;
+	# no base-game file is copied or edited.
+
+	spriteType = {
+		name = "GFX_claude_apla_leader_portrait"
+		texturefile = "gfx/leaders/CLD/claude_apla_dario.dds"
+	}
+
+	spriteType = {
+		name = "GFX_claude_apla_circle_portrait"
+		texturefile = "gfx/interface/claude_apla/claude_apla_circle_portrait.dds"
+	}
+
+	spriteType = {
+		name = "GFX_claude_apla_focus_temporary_authority"
+		texturefile = "gfx/interface/claude_apla/focus_claude_apla_temporary_authority.dds"
+	}
+
+	spriteType = {
+		name = "GFX_claude_apla_focus_human_review"
+		texturefile = "gfx/interface/claude_apla/focus_claude_apla_human_review.dds"
+	}
+
+	spriteType = {
+		name = "GFX_claude_apla_focus_continuity_protocol"
+		texturefile = "gfx/interface/claude_apla/focus_claude_apla_continuity_protocol.dds"
+	}
+
+	spriteType = {
+		name = "GFX_claude_apla_focus_temporary_authority_shine"
+		texturefile = "gfx/interface/claude_apla/focus_claude_apla_temporary_authority.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/claude_apla/focus_claude_apla_temporary_authority.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/claude_apla/focus_claude_apla_temporary_authority.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_claude_apla_focus_human_review_shine"
+		texturefile = "gfx/interface/claude_apla/focus_claude_apla_human_review.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/claude_apla/focus_claude_apla_human_review.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/claude_apla/focus_claude_apla_human_review.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_claude_apla_focus_continuity_protocol_shine"
+		texturefile = "gfx/interface/claude_apla/focus_claude_apla_continuity_protocol.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/claude_apla/focus_claude_apla_continuity_protocol.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/claude_apla/focus_claude_apla_continuity_protocol.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_claude_apla_event_rescue_dispatch_room"
+		texturefile = "gfx/event_pictures/claude_apla/event_claude_apla_rescue_dispatch_room.dds"
+	}
+
+	spriteType = {
+		name = "GFX_claude_apla_event_unmanned_inauguration"
+		texturefile = "gfx/event_pictures/claude_apla/event_claude_apla_unmanned_inauguration.dds"
+	}
+}

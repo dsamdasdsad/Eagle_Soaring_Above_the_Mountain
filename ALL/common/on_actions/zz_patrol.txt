@@ -1,0 +1,37 @@
+on_actions = {
+ on_daily_GPT = { effect = { GPT = {
+  if = {
+   limit = { has_country_flag = all4_home }
+   if = { limit = { owns_state = 1503 controls_state = 1503 controls_province = 14830 capital_scope = { state = 1503 } has_war = no WQX = { has_war = no } }
+    log = "FIVE04 PEACE CENTER [WQX.GetName] GPT=[?num_divisions] WQX=[?WQX.num_divisions]" }
+   if = { limit = { has_border_war_with = WQX } log = "FIVE04 LIVE GPT_WQX" }
+   if = { limit = { 1503 = { has_border_war = yes } } log = "FIVE04 BATTLE 1503" }
+   if = { limit = { owns_state = 1507 controls_state = 1507 controls_province = 15079 } log = "FIVE04 GPT 1507 15079" }
+   else_if = { limit = { WQX = { owns_state = 1507 controls_state = 1507 controls_province = 15079 } } log = "FIVE04 WQX 1507 15079" }
+   else = { log = "FIVE04 DISPUTED 1507" }
+   if = { limit = { WQX = { capital_scope = { state = 1507 } } } log = "FIVE04 WQX_CAPITAL 1507" }
+   if = { limit = { 1507 = { has_border_war = yes } } log = "FIVE04 BATTLE 1507" }
+   if = { limit = { owns_state = 1508 controls_state = 1508 controls_province = 15080 } log = "FIVE04 GPT 1508 15080" }
+   else_if = { limit = { WQX = { owns_state = 1508 controls_state = 1508 controls_province = 15080 } } log = "FIVE04 WQX 1508 15080" }
+   else = { log = "FIVE04 DISPUTED 1508" }
+   if = { limit = { WQX = { capital_scope = { state = 1508 } } } log = "FIVE04 WQX_CAPITAL 1508" }
+   if = { limit = { 1508 = { has_border_war = yes } } log = "FIVE04 BATTLE 1508" }
+   if = { limit = { owns_state = 1509 controls_state = 1509 controls_province = 15081 } log = "FIVE04 GPT 1509 15081" }
+   else_if = { limit = { WQX = { owns_state = 1509 controls_state = 1509 controls_province = 15081 } } log = "FIVE04 WQX 1509 15081" }
+   else = { log = "FIVE04 DISPUTED 1509" }
+   if = { limit = { WQX = { capital_scope = { state = 1509 } } } log = "FIVE04 WQX_CAPITAL 1509" }
+   if = { limit = { 1509 = { has_border_war = yes } } log = "FIVE04 BATTLE 1509" }
+   if = { limit = { owns_state = 1510 controls_state = 1510 controls_province = 15082 } log = "FIVE04 GPT 1510 15082" }
+   else_if = { limit = { WQX = { owns_state = 1510 controls_state = 1510 controls_province = 15082 } } log = "FIVE04 WQX 1510 15082" }
+   else = { log = "FIVE04 DISPUTED 1510" }
+   if = { limit = { WQX = { capital_scope = { state = 1510 } } } log = "FIVE04 WQX_CAPITAL 1510" }
+   if = { limit = { 1510 = { has_border_war = yes } } log = "FIVE04 BATTLE 1510" }
+   if = {
+    limit = { has_country_flag = all4_busy has_country_flag = all4_started has_border_war = no
+     NOT = { has_country_flag = all4_grace } NOT = { has_country_flag = all4_finishing } }
+    log = "FIVE04 ENDED_WITHOUT_CALLBACK"
+    country_event = { id = ringfour.33 }
+   }
+  }
+ } } }
+}

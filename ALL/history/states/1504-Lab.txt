@@ -1,0 +1,1 @@
+state = { id = 1504 name = "TEAM_GPT" manpower = 1000 state_category = town history = { owner = GPT controller = MSX add_core_of = USA add_core_of = GPT victory_points = { 13675 1 } buildings = { infrastructure = 4 } } provinces = { 13675 } }

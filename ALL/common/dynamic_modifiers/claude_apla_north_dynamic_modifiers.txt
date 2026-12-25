@@ -1,0 +1,8 @@
+# Claude: Temporary Authority - North post-war budget settlement modifier.
+# Applied by the post-war event only if claude_apla_compute_budget_approved_flag is set.
+claude_apla_north_compute_budget_dynamic = {
+	enable = {
+		always = yes
+	}
+	production_speed_buildings_factor = 0.05
+}

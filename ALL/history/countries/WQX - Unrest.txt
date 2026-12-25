@@ -1,0 +1,7 @@
+capital = 1508
+set_politics = { ruling_party = social_liberal elections_allowed = no }
+set_popularities = { social_liberal = 100 }
+create_country_leader = { name = "ALL_NO_LEADER" ideology = centrist expire = "2099.1.1" traits = { } }
+set_rule = { can_join_factions = no can_create_factions = no }
+
+

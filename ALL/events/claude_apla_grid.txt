@@ -1,0 +1,382 @@
+add_namespace = claude_apla_grid
+
+country_event = {
+	id = claude_apla_grid.1
+	title = claude_apla_grid.1.t
+	desc = claude_apla_grid.1.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.1.a
+		trigger = { claude_apla_grid_idle = yes claude_apla_grid_contact = yes check_variable = { var = claude_apla_grid_charge value = 19 compare = greater_than } }
+		country_event = { id = claude_apla_grid.2 }
+	}
+	option = {
+		name = claude_apla_grid.1.b
+		trigger = { claude_apla_grid_idle = yes check_variable = { var = claude_apla_grid_charge value = 14 compare = greater_than } }
+		if = {
+			limit = { claude_apla_grid_idle = yes check_variable = { var = claude_apla_grid_charge value = 14 compare = greater_than } }
+			add_to_variable = { var = claude_apla_grid_charge value = -15 }
+			claude_apla_grid_bound = yes
+			set_country_flag = { flag = claude_apla_grid_busy days = 21 }
+			add_timed_idea = { idea = claude_apla_grid_trucks days = 21 }
+		}
+	}
+	option = {
+		name = claude_apla_grid.1.c
+		trigger = { claude_apla_grid_idle = yes has_war = yes check_variable = { var = claude_apla_grid_charge value = 29 compare = greater_than } }
+		if = {
+			limit = { claude_apla_grid_idle = yes has_war = yes check_variable = { var = claude_apla_grid_charge value = 29 compare = greater_than } }
+			add_to_variable = { var = claude_apla_grid_charge value = -30 }
+			claude_apla_grid_bound = yes
+			set_country_flag = { flag = claude_apla_grid_busy days = 21 }
+			add_timed_idea = { idea = claude_apla_grid_relay days = 21 }
+		}
+	}
+	option = {
+		name = claude_apla_grid.1.close
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.2
+	title = claude_apla_grid.2.t
+	desc = claude_apla_grid.2.d
+	picture = GFX_PRC_factory
+	is_triggered_only = yes
+	trigger = { claude_apla_grid_live = yes  }
+	immediate = {
+		random_country = {
+			limit = { has_war_with = ROOT any_controlled_state = { OR = { arms_factory > 0 industrial_complex > 0 air_base > 0 infrastructure > 3 } } }
+			random_controlled_state = {
+				limit = { OR = { arms_factory > 0 industrial_complex > 0 air_base > 0 infrastructure > 3 } }
+				save_event_target_as = claude_apla_grid_target
+			}
+		}
+	}
+	option = {
+		name = claude_apla_grid.2.a
+		trigger = { claude_apla_grid_idle = yes check_variable = { var = claude_apla_grid_charge value = 19 compare = greater_than } has_event_target = claude_apla_grid_target event_target:claude_apla_grid_target = { controller = { has_war_with = ROOT } OR = { arms_factory > 0 industrial_complex > 0 air_base > 0 infrastructure > 3 } } }
+		if = { limit = { event_target:claude_apla_grid_target = { arms_factory > 0 } } custom_effect_tooltip = claude_apla_grid_found_arms }
+		if = { limit = { event_target:claude_apla_grid_target = { industrial_complex > 0 } } custom_effect_tooltip = claude_apla_grid_found_civil }
+		if = { limit = { event_target:claude_apla_grid_target = { air_base > 0 } } custom_effect_tooltip = claude_apla_grid_found_air }
+		if = { limit = { event_target:claude_apla_grid_target = { infrastructure > 3 } } custom_effect_tooltip = claude_apla_grid_found_link }
+		if = {
+			limit = { claude_apla_grid_idle = yes check_variable = { var = claude_apla_grid_charge value = 19 compare = greater_than } has_event_target = claude_apla_grid_target event_target:claude_apla_grid_target = { controller = { has_war_with = ROOT } OR = { arms_factory > 0 industrial_complex > 0 air_base > 0 infrastructure > 3 } } }
+			add_to_variable = { var = claude_apla_grid_charge value = -20 }
+				claude_apla_grid_bound = yes
+		set_country_flag = { flag = claude_apla_grid_busy days = 21 }
+		add_timed_idea = { idea = claude_apla_grid_recon days = 21 }
+		}
+	}
+	option = {
+		name = claude_apla_grid.2.b
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.3
+	title = claude_apla_grid.3.t
+	desc = claude_apla_grid.3.d
+	picture = GFX_PRC_factory
+	is_triggered_only = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.3.a
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.4
+	title = claude_apla_grid.4.t
+	desc = claude_apla_grid.4.d
+	picture = GFX_claude_apla_event_rescue_dispatch_room
+	is_triggered_only = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.4.a
+		claude_apla_grid_open_line = yes
+	}
+	option = {
+		name = claude_apla_grid.4.b
+	}
+	option = {
+		name = claude_apla_grid.4.c
+		set_country_flag = claude_apla_grid_quiet
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.5
+	title = claude_apla_grid.5.t
+	desc = claude_apla_grid.5.d
+	picture = GFX_PRC_factory
+	is_triggered_only = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.5.a
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.7
+	title = claude_apla_grid.7.t
+	desc = claude_apla_grid.7.d
+	picture = GFX_SOV_empty_office
+	is_triggered_only = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.7.a
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.8
+	title = claude_apla_grid.8.t
+	desc = claude_apla_grid.8.d
+	picture = GFX_PRC_factory
+	is_triggered_only = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.8.a
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.6
+	title = claude_apla_grid.6.t
+	desc = claude_apla_grid.6.d
+	picture = GFX_generic_meeting_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.6.a
+		add_political_power = -20
+		set_country_flag = claude_apla_grid_permits
+		if = { limit = { country_exists = CAN NOT = { has_war_with = CAN } } CAN = { add_opinion_modifier = { target = ROOT modifier = eased_border_tensions } } }
+		if = { limit = { country_exists = MEX NOT = { has_war_with = MEX } } MEX = { add_opinion_modifier = { target = ROOT modifier = eased_border_tensions } } }
+	}
+	option = {
+		name = claude_apla_grid.6.b
+		add_political_power = 15
+		if = { limit = { country_exists = CAN NOT = { has_war_with = CAN } } CAN = { add_opinion_modifier = { target = ROOT modifier = protest_action_light } } }
+		if = { limit = { country_exists = MEX NOT = { has_war_with = MEX } } MEX = { add_opinion_modifier = { target = ROOT modifier = protest_action_light } } }
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.11
+	title = claude_apla_grid.11.t
+	desc = claude_apla_grid.11.d
+	picture = GFX_APLA_Congress
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.11.a
+		if = { limit = { NOT = { has_country_flag = claude_apla_grid_local_copy } } add_political_power = -15 }
+		add_timed_idea = { idea = claude_apla_grid_road days = 60 }
+		set_country_flag = claude_apla_grid_paper
+	}
+	option = {
+		name = claude_apla_grid.11.b
+		add_to_variable = { var = claude_apla_grid_charge value = 12 }
+				claude_apla_grid_bound = yes
+		set_country_flag = claude_apla_grid_scan
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.12
+	title = claude_apla_grid.12.t
+	desc = claude_apla_grid.12.d
+	picture = GFX_ptf_patriot_congress
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.12.a
+		if = { limit = { NOT = { has_country_flag = claude_apla_grid_local_copy } } add_political_power = -15 }
+		add_timed_idea = { idea = claude_apla_grid_roster days = 60 }
+		set_country_flag = claude_apla_grid_paper
+	}
+	option = {
+		name = claude_apla_grid.12.b
+		add_to_variable = { var = claude_apla_grid_charge value = 12 }
+				claude_apla_grid_bound = yes
+		set_country_flag = claude_apla_grid_scan
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.13
+	title = claude_apla_grid.13.t
+	desc = claude_apla_grid.13.d
+	picture = GFX_ATW_hospital_bed
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.13.a
+		if = { limit = { NOT = { has_country_flag = claude_apla_grid_local_copy } } add_political_power = -15 }
+		add_timed_idea = { idea = claude_apla_grid_clinic days = 60 }
+		set_country_flag = claude_apla_grid_paper
+	}
+	option = {
+		name = claude_apla_grid.13.b
+		add_to_variable = { var = claude_apla_grid_charge value = 12 }
+				claude_apla_grid_bound = yes
+		set_country_flag = claude_apla_grid_scan
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.14
+	title = claude_apla_grid.14.t
+	desc = claude_apla_grid.14.d
+	picture = GFX_Generic_NSM_March
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.14.a
+		if = { limit = { NOT = { has_country_flag = claude_apla_grid_local_copy } } add_political_power = -15 }
+		add_timed_idea = { idea = claude_apla_grid_retool days = 60 }
+		set_country_flag = claude_apla_grid_paper
+	}
+	option = {
+		name = claude_apla_grid.14.b
+		add_to_variable = { var = claude_apla_grid_charge value = 12 }
+				claude_apla_grid_bound = yes
+		set_country_flag = claude_apla_grid_scan
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.15
+	title = claude_apla_grid.15.t
+	desc = claude_apla_grid.15.d
+	picture = GFX_generic_meeting_room
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.15.a
+		if = { limit = { NOT = { has_country_flag = claude_apla_grid_local_copy } } add_political_power = -15 }
+		add_timed_idea = { idea = claude_apla_grid_receipts days = 60 }
+		set_country_flag = claude_apla_grid_paper
+	}
+	option = {
+		name = claude_apla_grid.15.b
+		add_to_variable = { var = claude_apla_grid_charge value = 12 }
+				claude_apla_grid_bound = yes
+		set_country_flag = claude_apla_grid_scan
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.10
+	is_triggered_only = yes
+	hidden = yes
+	fire_only_once = yes
+	trigger = { claude_apla_grid_live = yes }
+	immediate = {
+		if = { limit = { has_country_flag = claude_apla_grid_origin_apa } country_event = { id = claude_apla_grid.11 } }
+		else_if = { limit = { has_country_flag = claude_apla_grid_origin_ptf } country_event = { id = claude_apla_grid.12 } }
+		else_if = { limit = { has_country_flag = claude_apla_grid_origin_atw } country_event = { id = claude_apla_grid.13 } }
+		else_if = { limit = { has_country_flag = claude_apla_grid_origin_nsm } country_event = { id = claude_apla_grid.14 } }
+		else = { country_event = { id = claude_apla_grid.15 } }
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.20
+	title = claude_apla_grid.20.t
+	desc = claude_apla_grid.20.d
+	picture = GFX_SOV_empty_office
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.20.a
+		trigger = { check_variable = { var = claude_apla_grid_charge value = 14 compare = greater_than } }
+		add_to_variable = { var = claude_apla_grid_charge value = -15 }
+				claude_apla_grid_bound = yes
+		set_country_flag = claude_apla_grid_shelter
+	}
+	option = {
+		name = claude_apla_grid.20.b
+		add_political_power = -25
+		set_country_flag = claude_apla_grid_watch
+	}
+	option = {
+		name = claude_apla_grid.20.c
+		add_political_power = 10
+		set_country_flag = claude_apla_grid_declined
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.21
+	title = claude_apla_grid.21.t
+	desc = claude_apla_grid.21.d
+	picture = GFX_ATW_hospital_bed
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.21.a
+		trigger = { has_country_flag = claude_apla_grid_shelter }
+		set_country_flag = claude_apla_grid_answered
+		add_stability = 0.02
+	}
+	option = {
+		name = claude_apla_grid.21.b
+		trigger = { has_country_flag = claude_apla_grid_watch }
+		set_country_flag = claude_apla_grid_answered
+		add_war_support = 0.02
+	}
+	option = {
+		name = claude_apla_grid.21.c
+		trigger = { claude_apla_grid_powered = yes check_variable = { var = claude_apla_grid_charge value = 9 compare = greater_than } }
+		add_to_variable = { var = claude_apla_grid_charge value = -10 }
+				claude_apla_grid_bound = yes
+		set_country_flag = claude_apla_grid_answered
+	}
+	option = {
+		name = claude_apla_grid.21.close
+		add_stability = -0.01
+		set_country_flag = claude_apla_grid_late
+	}
+}
+
+country_event = {
+	id = claude_apla_grid.22
+	title = claude_apla_grid.22.t
+	desc = claude_apla_grid.22.d
+	picture = GFX_claude_apla_event_unmanned_inauguration
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { claude_apla_grid_live = yes  }
+	option = {
+		name = claude_apla_grid.22.a
+		trigger = { has_country_flag = claude_apla_grid_answered }
+		add_timed_idea = { idea = claude_apla_grid_civic days = 180 }
+		set_country_flag = claude_apla_grid_civic_end
+	}
+	option = {
+		name = claude_apla_grid.22.b
+		trigger = { has_country_flag = claude_apla_grid_late }
+		add_political_power = -20
+		add_stability = 0.02
+		set_country_flag = claude_apla_grid_reform_end
+	}
+	option = {
+		name = claude_apla_grid.22.c
+		add_to_variable = { var = claude_apla_grid_charge value = 25 }
+				claude_apla_grid_bound = yes
+		set_country_flag = claude_apla_grid_desk_end
+	}
+}
